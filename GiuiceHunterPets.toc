@@ -1,11 +1,10 @@
-## Interface: 11508, 11507, 20505, 30405, 38001, 40402, 50503, 50502, 120001, 120005, 120000
+## Interface: 120105
 ## Title: GiuiceHunterPets
 ## Author: Giuice(Giuliano Lemes)
-## Version: 1.0
+## Version: 1.1
 ## Notes: Lists all hunter pets in a custom frame.
 ## SavedVariables: GHP_SavedVars
-## IconTexture: Interface\AddOns\GiuiceHunterPets\huntericon.blp  
-## Icon: huntericon.blp
+## IconTexture: Interface\AddOns\GiuiceHunterPets\huntericon.blp
 
 # Libraries
 Libs\LibStub\LibStub.lua
@@ -17,7 +16,7 @@ Libs\HereBeDragons\HereBeDragons-2.0.lua
 Libs\HereBeDragons\HereBeDragons-Pins-2.0.lua
 
 # Locales
-Locales\locales.xml
+locales\locales.xml
 
 # Addon Settings panel
 Settings.lua

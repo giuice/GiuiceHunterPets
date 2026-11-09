@@ -1,11 +1,11 @@
-_, GHP = ...
+local addonName, GHP = ...
 
 if UnitClass and select(3, UnitClass("player")) ~= 3 then
     return
 end
 
 
-GHP_SavedVars = GHP_SavedVars or {
+local defaults = {
     worldMapPins = 1, -- Default to "All Pets Pins"
     stableMasterPins = true,
     tooltips = true,
@@ -14,6 +14,30 @@ GHP_SavedVars = GHP_SavedVars or {
     minimap = { hide = false }
 }
 
+-- Fill keys missing from GHP_SavedVars (new install or a table saved by an older version)
+local function ApplySavedVarDefaults()
+    GHP_SavedVars = GHP_SavedVars or {}
+    for key, value in pairs(defaults) do
+        if GHP_SavedVars[key] == nil then
+            GHP_SavedVars[key] = type(value) == "table" and CopyTable(value) or value
+        end
+    end
+end
+
+ApplySavedVarDefaults()
+
+-- SavedVariables are loaded after all addon files run, replacing the table above,
+-- so apply defaults again once they are available. This file loads before the
+-- other files, so this handler is registered before their ADDON_LOADED handlers.
+local savedVarsFrame = CreateFrame("Frame")
+savedVarsFrame:RegisterEvent("ADDON_LOADED")
+savedVarsFrame:SetScript("OnEvent", function(self, event, loadedAddonName)
+    if loadedAddonName == addonName then
+        self:UnregisterEvent("ADDON_LOADED")
+        ApplySavedVarDefaults()
+    end
+end)
+
 -- Create settings category
 local category = Settings.RegisterVerticalLayoutCategory("Giuice Hunter Pets")
 GHP.category_id = category:GetID()
@@ -21,7 +45,7 @@ GHP.category_id = category:GetID()
 
 do
     local name = "Show Stable Master Pins"
-    local variableKey = "stableMasterPins"
+    local variable = "GHP_StableMasterPins"
     local defaultValue = true
 
     local function GetValue()
@@ -37,7 +61,7 @@ do
     end
 
     local setting = Settings.RegisterProxySetting(category,
-        variableKey,
+        variable,
         type(defaultValue),
         name,
         defaultValue,
@@ -105,7 +129,11 @@ do
     local defaultValue = true
 
     local function GetValue()
-        return GHP_SavedVars.minimapPins or defaultValue
+        if GHP_SavedVars.minimapPins == nil then
+            return defaultValue
+        end
+
+        return GHP_SavedVars.minimapPins
     end
 
     local function SetValue(value)
@@ -113,7 +141,7 @@ do
     end
 
     local setting = Settings.RegisterProxySetting(category,
-        variableKey,
+        variable,
         type(defaultValue),
         name,
         defaultValue,

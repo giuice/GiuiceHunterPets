@@ -75,3 +75,29 @@ function GHP.BuildTameableCreatureIndex(pets)
 
     return index
 end
+
+-- Map the player is on, for pin lookups in `index` (a table keyed by zone mapID).
+-- Returns nil inside instances: there is no pin data there, and in Midnight map and
+-- position APIs are restricted on instance maps, so pin code must do nothing there.
+-- Caves, buildings and city districts report a child map, so walk up to the first map
+-- that has entries in `index`, stopping at zone level.
+function GHP.GetPlayerPinMapID(index)
+    if IsInInstance() then
+        return nil
+    end
+
+    local mapID = C_Map.GetBestMapForUnit("player")
+    if not mapID or (issecretvalue and issecretvalue(mapID)) then
+        return nil
+    end
+
+    while not (index and index[mapID]) do
+        local info = C_Map.GetMapInfo(mapID)
+        if not info or info.mapType <= Enum.UIMapType.Zone or not info.parentMapID or info.parentMapID == 0 then
+            break
+        end
+        mapID = info.parentMapID
+    end
+
+    return mapID
+end

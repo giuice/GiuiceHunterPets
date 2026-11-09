@@ -4,9 +4,18 @@ local addonName, GHP = ...
 -- Check for Hunter class first
 if (select(3, UnitClass("player")) ~= 3) then return end
 
+-- Beast creature type ID from UnitCreatureType's second return (locale independent)
+local CREATURE_TYPE_BEAST = 1
+
+-- Midnight (12.0+) secret values: tainted code must not compare, index or
+-- parse them, so any secret value means "skip quietly".
+local function IsSecret(value)
+    return issecretvalue ~= nil and issecretvalue(value)
+end
+
 local function IsPlayerBeastMastery()
     -- Get current specialization
-    local currentSpec = GetSpecialization()
+    local currentSpec = C_SpecializationInfo.GetSpecialization()
     if not currentSpec then return false end
 
     -- Beast Mastery is spec 1 for hunters
@@ -32,13 +41,18 @@ end
 
 -- Function to enhance tooltip
 local function EnhanceTooltip(tooltip, data)
-    -- Get the unit directly from the tooltip
-    local _, unit = tooltip:GetUnit()
-    if not unit then return end
+    if tooltip ~= GameTooltip then return end
 
+    -- Get the unit directly from the tooltip (resolved from data.guid by Blizzard)
+    local _, unit = tooltip:GetUnit()
+    if not unit or IsSecret(unit) then return end
+
+    -- Inside instances creature identity is secret; skip instead of erroring
+    if C_Secrets and C_Secrets.ShouldUnitIdentityBeSecret(unit) then return end
 
     -- Get GUID and extract creature ID
     local guid = UnitGUID(unit)
+    if IsSecret(guid) then return end
     local creatureID
     if guid then
         local type, _, _, _, _, id = strsplit("-", guid)
@@ -48,15 +62,12 @@ local function EnhanceTooltip(tooltip, data)
     end
 
     -- Check if it's a beast
-    local creatureType = UnitCreatureType(unit)
-    local isValidBeast = creatureType == "Beast" or -- English
-        creatureType == "Fera" or                   -- Portuguese
-        creatureType == "Bestia"                    -- Spanish
-
-    if not isValidBeast then return end
+    local _, creatureTypeID = UnitCreatureType(unit)
+    if IsSecret(creatureTypeID) or creatureTypeID ~= CREATURE_TYPE_BEAST then return end
 
     -- Get family information
     local family = UnitCreatureFamily(unit)
+    if IsSecret(family) then return end
 
     -- Check if the creature is in our tameable list
     local isTameable = IsInTameableList(creatureID)

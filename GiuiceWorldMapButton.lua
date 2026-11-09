@@ -240,13 +240,74 @@ local function ShowFamilyInfoWindow(familyData, petData, anchor)
 end
 
 
--- Function to remove all existing pins
-local function RemoveAllPins()
-    petPins:RemoveAllWorldMapIcons("GiuiceHunterPetsIcons")
+local WORLD_MAP_PIN_KEY = "GiuiceHunterPetsIcons"
+local MINIMAP_PIN_KEY = "GiuiceHunterPetsMinimapIcons"
+local PET_ICON_PATH = "Interface\\AddOns\\GiuiceHunterPets\\icons\\PetIcons\\32x32\\"
+local PET_HIGHLIGHT_TEXTURE = PET_ICON_PATH .. "HighLight.blp"
+local FALLBACK_PET_ICON = "Interface\\Icons\\Ability_Hunter_BeastTaming"
+
+-- Families that have a file in icons/PetIcons/32x32. SetTexture cannot report a missing file,
+-- so families without one (e.g. Waterfowl, Hopper, Camel, Mammoth, Lesser Dragonkin) use the fallback.
+local PET_ICON_FAMILIES = {}
+for _, familyName in ipairs({
+    "Aqiri", "Basilisk", "Bat", "Bear", "Beetle", "Bird of Prey", "Blood Beast", "Boar", "Carapid",
+    "Carrion Bird", "Cat", "Chimaera", "Clefthoof", "Core Hound", "Courser", "Crab", "Crane", "Crocolisk",
+    "Devilsaur", "Direhorn", "Dog", "Dragonhawk", "Feathermane", "Fox", "Goat", "Gorilla", "Gruffhorn",
+    "Hound", "Hydra", "Hyena", "Krolusk", "Lizard", "Mechanical", "Monkey", "Moth", "Oxen", "Pterrordax",
+    "Quilen", "Raptor", "Ravager", "Ray", "Riverbeast", "Rodent", "Scalehide", "Scorpid", "Serpent",
+    "Shale Beast", "Shale Spider", "Silithid", "Spider", "Spirit Beast", "Sporebat", "Stag", "Stone Hound",
+    "Tallstrider", "Toad", "Turtle", "Warp Stalker", "Wasp", "Water Strider", "Wind Serpent", "Wolf", "Worm",
+}) do
+    PET_ICON_FAMILIES[familyName] = true
 end
 
+-- HereBeDragons reparents every minimap pin to Minimap, and a zone can have thousands of coordinates,
+-- so only pins around the player are registered (minimap button collectors iterate Minimap's children).
+local MINIMAP_PIN_RANGE = 500         -- yards; larger than the minimap view radius at any zoom
+local MINIMAP_RECENTER_DISTANCE = 150 -- yards the player moves before the nearby pins are rebuilt
+local MAX_MINIMAP_PINS = 300
+
+-- Pin frames are never garbage collected, so they are pooled and reused across refreshes.
+local worldMapPinPool, worldMapPinsUsed = {}, 0
+local minimapPinPool, minimapPinsUsed = {}, 0
+
+local function GetPetIconTexture(familyName)
+    if familyName and PET_ICON_FAMILIES[familyName] then
+        return PET_ICON_PATH .. familyName .. ".blp"
+    end
+    return FALLBACK_PET_ICON
+end
+
+-- Function to remove all existing pins
+local function RemoveAllPins()
+    petPins:RemoveAllWorldMapIcons(WORLD_MAP_PIN_KEY)
+    worldMapPinsUsed = 0
+end
+
+local petTooltipExtrasShown = false
+
+-- GameTooltip is shared: drop the model and minimum width as soon as it is cleared or hidden,
+-- so they never carry over to unit or item tooltips.
+local function ResetPetTooltipExtras()
+    if not petTooltipExtrasShown then
+        return
+    end
+    petTooltipExtrasShown = false
+    GameTooltip:SetMinimumWidth(0)
+    if petTooltipModel then
+        petTooltipModel:Hide()
+    end
+end
+
+GameTooltip:HookScript("OnTooltipCleared", ResetPetTooltipExtras)
+GameTooltip:HookScript("OnHide", ResetPetTooltipExtras)
+
 local function SetupTooltipModel(displayId)
-    if not displayId then
+    -- Most entries in Data.lua have displayId 0 (unknown model).
+    if not displayId or displayId == 0 then
+        if petTooltipModel then
+            petTooltipModel:Hide()
+        end
         return
     end
 
@@ -263,7 +324,7 @@ local function SetupTooltipModel(displayId)
 
     local actor = petTooltipModel:GetActorByTag("pet")
     if not actor then
-        actor = petTooltipModel:CreateActorByTag("pet")
+        actor = petTooltipModel:AcquireActor()
     end
 
     if actor then
@@ -283,94 +344,177 @@ local function GetTooltipPaddingForDiet(dietText)
 end
 
 local function getMinimapData()
-    
+
     local frameLevel = Minimap:GetFrameLevel() + 5
     local frameStrata = Minimap:GetFrameStrata()
     return frameLevel, frameStrata
 end
 
-local function showToolTip(pin, petName)
+local function PetPin_OnLeave()
+    GameTooltip:Hide()
+end
+
+local function MinimapPin_OnEnter(pin)
     local tooltip = GameTooltip
     tooltip:SetOwner(pin, "ANCHOR_TOP")
-    tooltip:SetText(petName)
+    tooltip:SetText(pin.petName)
     tooltip:Show()
 end
 
+local function WorldMapPin_OnEnter(self)
+    local petData = self.petData
+    if not petData then
+        return
+    end
+
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    -- Title with class color
+    local classColor = (petData.class == "Elite" or petData.class == "Rare Elite") and "|cFFFFD100" or "|cFFFFFFFF"
+    GameTooltip:SetText(classColor .. petData.name .. " (" .. petData.family[2] .. ")|r")
+
+    -- Basic info
+    GameTooltip:AddLine(string.format("Level %d-%d", petData.minlevel, petData.maxlevel), 1, 1, 1)
+    GameTooltip:AddLine(petData.class, 0.7, 0.7, 0.7)
+
+    -- Family info
+    local familyInfo = GHP.FAMILY_DATA and GHP.FAMILY_DATA[petData.family[1]]
+    if familyInfo then
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine("Type: " .. (familyInfo.pet_type or "Unknown"), 1, 1, 1)
+        local dietText = familyInfo.diet or "Unknown"
+        local dietPadding = GetTooltipPaddingForDiet(dietText)
+        GameTooltip:AddLine("Diet: " .. dietText .. dietPadding, 1, 1, 1)
+        if familyInfo.exotic == 1 then
+            GameTooltip:AddLine("Exotic Pet", 1, 0.8, 0)
+        end
+
+        -- Abilities
+        if familyInfo.abilities then
+            GameTooltip:AddLine("Abilities:")
+            for _, ability in ipairs(familyInfo.abilities) do
+                local spellInfo = C_Spell.GetSpellInfo(ability.spell_id)
+                if spellInfo then
+                    GameTooltip:AddLine(ability.name:gsub("^%l", string.upper), 1, 1, 1)
+                    GameTooltip:AddTexture(spellInfo.iconID)
+                end
+            end
+        end
+    end
+
+    -- Set after SetOwner/SetText, which clear the tooltip and reset these extras.
+    petTooltipExtrasShown = true
+    GameTooltip:SetMinimumWidth(350)
+    SetupTooltipModel(petData.displayId)
+    GameTooltip:Show()
+end
+
+local function AcquireWorldMapPin()
+    worldMapPinsUsed = worldMapPinsUsed + 1
+    local pin = worldMapPinPool[worldMapPinsUsed]
+    if not pin then
+        pin = CreateFrame("Button", nil, WorldMapFrame:GetCanvas())
+        pin:SetFrameLevel(2800)
+        pin:SetSize(24, 24)
+        pin.texture = pin:CreateTexture(nil, "OVERLAY")
+        pin.texture:SetAllPoints()
+        pin:SetHighlightTexture(PET_HIGHLIGHT_TEXTURE, "ADD")
+        pin:SetScript("OnEnter", WorldMapPin_OnEnter)
+        pin:SetScript("OnLeave", PetPin_OnLeave)
+        pin:Hide() -- HereBeDragons shows it when it is placed on the map
+        worldMapPinPool[worldMapPinsUsed] = pin
+    end
+    return pin
+end
+
+local function AcquireMinimapPin()
+    minimapPinsUsed = minimapPinsUsed + 1
+    local pin = minimapPinPool[minimapPinsUsed]
+    if not pin then
+        local frameLevel, frameStrata = getMinimapData()
+        -- Unnamed on purpose: minimap button collectors (e.g. MinimapButtonButton) look for named Minimap children.
+        pin = CreateFrame("Button", nil, Minimap)
+        pin:EnableMouse(true)
+        pin:SetSize(16, 16)
+        pin:SetFrameStrata(frameStrata)
+        pin:SetFrameLevel(frameLevel)
+        pin.texture = pin:CreateTexture(nil, "OVERLAY")
+        pin.texture:SetAllPoints()
+        pin:SetScript("OnEnter", MinimapPin_OnEnter)
+        pin:SetScript("OnLeave", PetPin_OnLeave)
+        pin:Hide() -- HereBeDragons shows it when it is in range
+        minimapPinPool[minimapPinsUsed] = pin
+    end
+    return pin
+end
+
+local lastMinimapMapID, lastMinimapSetting, lastMinimapX, lastMinimapY
+
 local function ClearMinimapPins()
-    petPins:RemoveAllMinimapIcons("GiuiceHunterPetsMinimapIcons")
+    petPins:RemoveAllMinimapIcons(MINIMAP_PIN_KEY)
+    minimapPinsUsed = 0
+    lastMinimapMapID = nil
 end
 
-local function getMinimapButton(name, familyName, mapId, frameStrata, frameLevel, x, y)
-    if not Minimap:IsVisible() then return end
-    if not mapId then return end
-
-    -- Create unique pin ID
-    local pinId = "GHP_Pin_" .. name .. x .. y
-    local pinFrame = CreateFrame("Button", pinId, Minimap)
-    
-    -- Frame setup
-    pinFrame:EnableMouse(true)
-    pinFrame:SetSize(16, 16) -- Consistent size
-    pinFrame:SetFrameStrata(frameStrata)
-    pinFrame:SetFrameLevel(frameLevel)
-    
-    -- Texture setup
-    local texture = pinFrame:CreateTexture(nil, "OVERLAY")
-    texture:SetTexture("Interface\\AddOns\\GiuiceHunterPets\\icons\\PetIcons\\32x32\\" .. familyName .. ".blp")
-    texture:SetAllPoints()
-    texture:SetTexCoord(0, 1, 0, 1)
-    
-    -- Mouse interactions
-    pinFrame:SetScript("OnEnter", function(pin)
-        showToolTip(pin, name)
-    end)
-    pinFrame:SetScript("OnLeave", function()
-        GameTooltip:Hide()
-    end)
-
-    -- Add to minimap
-    petPins:AddMinimapIconMap("GiuiceHunterPetsMinimapIcons", pinFrame, mapId, x, y, true)
-    
-    return pinFrame
+-- nil (never saved) means enabled, matching the default shown in the settings panel.
+local function IsMinimapPinsEnabled()
+    return GHP_SavedVars.minimapPins ~= false
 end
 
-
-local function UpdateMinimapPins()
-    -- Check settings
-    if not GHP_SavedVars.minimapPins then
+local function UpdateMinimapPins(force)
+    if not IsMinimapPinsEnabled() then
         ClearMinimapPins()
         return
     end
 
     if not Minimap:IsVisible() then return end
 
-    -- Get player's current map
-    local playerMapID = HBD:GetPlayerZone()
-    if not playerMapID then return end
-
     EnsurePetIndexes()
 
-    -- Clear existing pins
+    -- nil inside instances (no pet data there, and position/map APIs are restricted).
+    local playerMapID = GHP.GetPlayerPinMapID(GHP.mapPetIndex)
+    local playerX, playerY, instanceID
+    if playerMapID then
+        playerX, playerY, instanceID = HBD:GetPlayerWorldPosition()
+    end
+    if not playerX or not playerY then
+        ClearMinimapPins()
+        return
+    end
+
+    local currentSetting = GHP_SavedVars.worldMapPins or 1
+
+    -- Nothing relevant changed: keep the current pins.
+    if not force and lastMinimapMapID == playerMapID and lastMinimapSetting == currentSetting then
+        local dx, dy = playerX - lastMinimapX, playerY - lastMinimapY
+        if dx * dx + dy * dy < MINIMAP_RECENTER_DISTANCE * MINIMAP_RECENTER_DISTANCE then
+            return
+        end
+    end
+
     ClearMinimapPins()
+    lastMinimapMapID, lastMinimapSetting = playerMapID, currentSetting
+    lastMinimapX, lastMinimapY = playerX, playerY
 
-    -- Get minimap frame data
-    local frameLevel, frameStrata = getMinimapData()
+    local rangeSquared = MINIMAP_PIN_RANGE * MINIMAP_PIN_RANGE
+    local filteredPets = GHP.GetPetsForMap(GHP.mapPetIndex, playerMapID, currentSetting)
 
-    local filteredPets = GHP.GetPetsForMap(GHP.mapPetIndex, playerMapID, GHP_SavedVars.worldMapPins or 1)
-
-    -- Create minimap pins
     for _, petData in ipairs(filteredPets) do
+        local texturePath = GetPetIconTexture(petData.family[2])
         for _, coords in ipairs(petData.coords) do
-            local x, y = unpack(coords)
-            getMinimapButton(
-                petData.name,
-                petData.family[2],
-                playerMapID,
-                frameStrata,
-                frameLevel,
-                x/100,
-                y/100
-            )
+            local x, y, pinInstanceID = HBD:GetWorldCoordinatesFromZone(coords[1] / 100, coords[2] / 100, playerMapID)
+            if x and pinInstanceID == instanceID then
+                local dx, dy = x - playerX, y - playerY
+                if dx * dx + dy * dy <= rangeSquared then
+                    if minimapPinsUsed >= MAX_MINIMAP_PINS then
+                        return
+                    end
+                    local pin = AcquireMinimapPin()
+                    pin.petName = petData.name
+                    pin.texture:SetTexture(texturePath)
+                    -- World-coordinate version: no uiMapID, so pins stay visible inside caves and buildings (micro maps).
+                    petPins:AddMinimapIconWorld(MINIMAP_PIN_KEY, pin, instanceID, x, y)
+                end
+            end
         end
     end
 end
@@ -384,139 +528,68 @@ local function DisplayPetIcons()
         lastWorldMapPinKey = nil
         RemoveAllPins()
         return
-    end  
-
-    -- 2. Get current map ID
-    local playerMapID = C_Map.GetBestMapForUnit("player")
-    if not playerMapID then
-        --print("Could not determine player's zone ID.")
-        return
     end
 
     EnsurePetIndexes()
 
-    local pinKey = tostring(playerMapID) .. ":" .. tostring(currentSetting)
+    -- nil inside instances (no pet data there, and map APIs are restricted).
+    local playerMapID = GHP.GetPlayerPinMapID(GHP.mapPetIndex)
+    if not playerMapID then
+        return
+    end
+
+    local pinKey = playerMapID .. ":" .. currentSetting
     if lastWorldMapPinKey == pinKey then
         return
     end
-    lastWorldMapPinKey = pinKey
 
-    -- 1. Clear existing pins
-    petPins:RemoveAllWorldMapIcons("GiuiceHunterPetsIcons")
+    RemoveAllPins()
+    lastWorldMapPinKey = pinKey
 
     local filteredPets = GHP.GetPetsForMap(GHP.mapPetIndex, playerMapID, currentSetting)
 
-    -- 3. Add pins for each pet location
     for _, petData in ipairs(filteredPets) do
         if petData.zoneID == playerMapID then
+            local texturePath = GetPetIconTexture(petData.family[2])
             for _, coords in ipairs(petData.coords) do
                 local x, y = unpack(coords)
-                local familyName = petData.family[2];
+                local pin = AcquireWorldMapPin()
+                pin.petData = petData
+                pin.texture:SetTexture(texturePath)
 
-                -- 4. Create pin frame
-                --local pin = CreateFrame("Frame", nil, WorldMapFrame)
-                local pin = CreateFrame("Button", nil, WorldMapFrame:GetCanvas())
-                pin:SetFrameLevel(2800)
-                pin:SetSize(24, 24)
-
-                -- 5. Setup pin texture
-                local texture = pin:CreateTexture(nil, "OVERLAY")
-                texture:SetAllPoints()
-                local path = "Interface\\AddOns\\GiuiceHunterPets\\icons\\PetIcons\\32x32\\"
-                local texturePath = path .. familyName .. ".blp"
-                local highlightTexture = path .. "Highlight.blp"	
-                texture:SetTexture(texturePath)
-                pin:SetHighlightTexture(highlightTexture, "ADD");
-                if not texture:GetTexture() then
-                    local familyAtlasName = "Interface\\Icons\\Ability_Hunter_Pet_" ..
-                        familyName:gsub("(%a)([%w_']*)", function(first, rest)
-                            return first:upper() .. rest:lower()
-                        end):gsub("%s+", "")
-
-                    texture:SetTexture(familyAtlasName)
-                    -- if not texture:GetTexture() then
-                    --     texturePath = "Interface\\AddOns\\GiuiceHunterPets\\icons\\PetIcons\\32x32\\Unknown.blp"
-                    --     texture:SetTexture(texturePath)
-                    -- end
-                end
-
-                -- Modify DisplayPetIcons OnEnter script
-                pin:SetScript("OnEnter", function(self)
-                    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-                    GameTooltip:SetMinimumWidth(350)
-                    -- Title with class color
-                    local classColor = (petData.class == "Elite" or petData.class == "Rare Elite") and "|cFFFFD100" or "|cFFFFFFFF"
-                    GameTooltip:SetText(classColor .. petData.name .. " (" .. petData.family[2] .. ")|r")
-                    
-                    -- Basic info
-                    GameTooltip:AddLine(string.format("Level %d-%d", petData.minlevel, petData.maxlevel), 1, 1, 1)
-                    GameTooltip:AddLine(petData.class, 0.7, 0.7, 0.7)
-                    
-                    -- Family info
-                    local familyInfo = GHP.FAMILY_DATA and GHP.FAMILY_DATA[petData.family[1]]
-                    if familyInfo then
-                        GameTooltip:AddLine(" ")
-                        GameTooltip:AddLine("Type: " .. (familyInfo.pet_type or "Unknown"), 1, 1, 1)
-                        local dietText = familyInfo.diet or "Unknown"
-                        local dietPadding = GetTooltipPaddingForDiet(dietText)
-                        GameTooltip:AddLine("Diet: " .. dietText .. dietPadding, 1, 1, 1)
-                        if familyInfo.exotic == 1 then
-                            GameTooltip:AddLine("Exotic Pet", 1, 0.8, 0)
-                        end
-                        
-                        -- Abilities
-                        if familyInfo.abilities then
-                            --GameTooltip:AddLine("                                                                                                 ")
-                            GameTooltip:AddLine("Abilities:")
-                            for _, ability in ipairs(familyInfo.abilities) do
-                                local spellInfo = C_Spell.GetSpellInfo(ability.spell_id)
-                                if spellInfo then
-                                    GameTooltip:AddLine(ability.name:gsub("^%l", string.upper), 1, 1, 1)
-                                    GameTooltip:AddTexture(spellInfo.iconID)
-                                end
-                            end
-                        end
-                    end
-                    
-                    SetupTooltipModel(petData.displayId)
-                    GameTooltip:Show()
-                end)
-
-                pin:SetScript("OnLeave", function(self)
-                    GameTooltip:Hide()
-                    if petTooltipModel then
-                        petTooltipModel:Hide()
-                    end
-                end)
-
-                -- 7. Add the pin using HBD-Pins
-                petPins:AddWorldMapIconMap("GiuiceHunterPetsIcons", pin, playerMapID, tonumber(x) / 100, tonumber(y) /
-                    100, HBD_PINS_WORLDMAP_SHOW_WORLD)
+                -- Zone and parent zone maps only: on continent/world maps a zone's thousands of pins
+                -- would only form one unreadable blob while costing a pin each.
+                petPins:AddWorldMapIconMap(WORLD_MAP_PIN_KEY, pin, playerMapID, tonumber(x) / 100, tonumber(y) /
+                    100, HBD_PINS_WORLDMAP_SHOW_PARENT)
             end
         end
     end
 end
 
 
+-- Zone changes only rebuild while the map is open; otherwise the next OnShow does it.
+local worldMapEventFrame = CreateFrame("Frame")
+worldMapEventFrame:SetScript("OnEvent", function()
+    if WorldMapFrame:IsShown() then
+        DisplayPetIcons()
+    end
+end)
+
 -- Function to manage events based on setting
 local worldMapHooksRegistered = false
 
 local function ManageWorldMapEvents(value)
     if value ~= 4 then
-        WorldMapFrame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+        worldMapEventFrame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 
         if not worldMapHooksRegistered then
-            WorldMapFrame:HookScript("OnShow", DisplayPetIcons)
-            WorldMapFrame:HookScript("OnEvent", function(_, event)
-                if event == "ZONE_CHANGED_NEW_AREA" then
-                    lastWorldMapPinKey = nil
-                    DisplayPetIcons()
-                end
+            WorldMapFrame:HookScript("OnShow", function()
+                DisplayPetIcons()
             end)
             worldMapHooksRegistered = true
         end
-    elseif value == 4 then
-        WorldMapFrame:UnregisterEvent("ZONE_CHANGED_NEW_AREA")
+    else
+        worldMapEventFrame:UnregisterEvent("ZONE_CHANGED_NEW_AREA")
         lastWorldMapPinKey = nil
     end
 end
@@ -524,67 +597,55 @@ end
 -- Settings change handler
 GHP.OnWorldMapPinsSettingChanged = function(setting, value)
     GHP_SavedVars["worldMapPins"] = value
-    
-    if value == 4 or not value then
-        lastWorldMapPinKey = nil
-        RemoveAllPins()
-        ClearMinimapPins()
-    end
+
+    lastWorldMapPinKey = nil
+    RemoveAllPins()
     ManageWorldMapEvents(value)
-    -- If enabled and map is currently shown, refresh pins
-    if value and value ~= 4 then --and WorldMapFrame:IsVisible() then
+    if value ~= 4 and WorldMapFrame:IsShown() then
         DisplayPetIcons()
-        UpdateMinimapPins()
     end
+
+    -- Minimap pins use the same pet filter.
+    UpdateMinimapPins(true)
 end
 
--- Update minimap event handlers with additional events
+-- Minimap pins follow zone changes and, through the ticker, player movement.
 local minimapFrame = CreateFrame("Frame")
 minimapFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 minimapFrame:RegisterEvent("ZONE_CHANGED")
 minimapFrame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 minimapFrame:RegisterEvent("ZONE_CHANGED_INDOORS")
-minimapFrame:RegisterEvent("MINIMAP_UPDATE_ZOOM")
-minimapFrame:RegisterEvent("ADDON_LOADED")
+
+local minimapTicker
 
 minimapFrame:SetScript("OnEvent", function(self, event, ...)
-    if event == "ADDON_LOADED" and ... == "GiuiceHunterPets" then
-        -- Initial setup
-        if GHP_SavedVars.minimapPins then
-            print("Minimap pins enabled")
-            UpdateMinimapPins()
+    if event == "PLAYER_ENTERING_WORLD" then
+        if not minimapTicker then
+            -- Cheap no-op unless the player moved far enough or changed zone.
+            minimapTicker = C_Timer.NewTicker(2, function()
+                UpdateMinimapPins()
+            end)
         end
-    elseif event == "PLAYER_ENTERING_WORLD" then
+
         -- Delay slightly to ensure map data is ready
         C_Timer.After(4, function()
-            if GHP_SavedVars.minimapPins then
-                UpdateMinimapPins()
-            end
+            UpdateMinimapPins(true)
         end)
     else
-        -- All other events
-        if GHP_SavedVars.minimapPins then
-            UpdateMinimapPins()
-        end
-    end
-end)
-
--- Add minimap show/hide hooks
-Minimap:HookScript("OnShow", function()
-    if GHP_SavedVars.minimapPins then
         UpdateMinimapPins()
     end
 end)
 
-Minimap:HookScript("OnHide", function()
-    ClearMinimapPins()
+-- Add minimap show hook
+Minimap:HookScript("OnShow", function()
+    UpdateMinimapPins()
 end)
 
 -- Update minimap setting handler
 function GHP.OnMinimapPinsSettingChanged(setting, value)
     GHP_SavedVars["minimapPins"] = value
     if value then
-        UpdateMinimapPins()
+        UpdateMinimapPins(true)
     else
         ClearMinimapPins()
     end
@@ -595,7 +656,7 @@ local function InitializeWorldMapPins()
     -- Setup initial state based on saved setting
     local currentSetting = GHP_SavedVars.worldMapPins or 1
     ManageWorldMapEvents(currentSetting)
-    if WorldMapFrame:IsVisible() then
+    if WorldMapFrame:IsShown() then
         DisplayPetIcons()
     end
 end

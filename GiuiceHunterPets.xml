@@ -72,6 +72,14 @@
 					</Anchors>
 				</Texture>
 			</Layer>
+			<Layer level="BACKGROUND" textureSubLevel="1">
+				<Texture parentKey="Selected" hidden="true">
+					<Anchors>
+						<Anchor point="TOPLEFT" />
+						<Anchor point="BOTTOMRIGHT" />
+					</Anchors>
+				</Texture>
+			</Layer>
 			<Layer level="ARTWORK">
 				<FontString parentKey="Name" inherits="GameFontNormal">
 					<Anchors>
@@ -96,8 +104,8 @@
 		</Scripts>
 	</Button>
 	<!-- Add this to your XML file -->
-	<Button name="GiuiceHunterActivePetButtonTemplate" mixin="GiuiceHunterActivePetButtonMixin" 
-		virtual="true">
+	<Button name="GiuiceHunterActivePetButtonTemplate" mixin="GiuiceHunterActivePetButtonMixin"
+		motionScriptsWhileDisabled="true" virtual="true">
 		<Size x="60" y="60"/>
 		<Layers>
 			<Layer level="BACKGROUND" textureSubLevel="0">
@@ -152,7 +160,10 @@
 			</Layer>
 		</Layers>
 		<Scripts>
-			<OnLoad method="OnLoad"/>			
+			<OnLoad method="OnLoad"/>
+			<OnEnter method="OnEnter"/>
+			<OnLeave method="OnLeave"/>
+			<OnClick method="OnClick"/>
 		</Scripts>
 	</Button>
 	<!-- <Button name="GiuiceHunterActivePetButtonTemplate" mixin="GiuiceHunterActivePetButtonMixin"
@@ -297,6 +308,9 @@
 		</Frames>
 		<Scripts>
 			<OnLoad method="OnLoad" />
+			<OnShow method="OnShow" />
+			<OnHide method="OnHide" />
+			<OnEvent method="OnEvent" />
 		</Scripts>
 	</Frame>
 </Ui>

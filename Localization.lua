@@ -11,6 +11,7 @@ local L = {
         ["Aqiri"] = "Aqiri",
         ["Carapid"] = "Carapid",
         ["Chimaera"] = "Chimaera",
+        ["Clefthoof"] = "Clefthoof",
         ["Core Hound"] = "Core Hound",
         ["Devilsaur"] = "Devilsaur",
         ["Pterrordax"] = "Pterrordax",
@@ -18,6 +19,7 @@ local L = {
         ["Spirit Beast"] = "Spirit Beast",
         ["Stone Hound"] = "Stone Hound",
         ["Water Strider"] = "Water Strider",
+        ["Whiptail"] = "Whiptail", -- exotic family added in 12.0.1
         ["Worm"] = "Worm"
     },
     -- Brazilian Portuguese
@@ -46,6 +48,7 @@ local L = {
         ["Shale Beast"] = "Bestia de esquisto",
         ["Pterrordax"] = "Pterrordáctilo",
         ["Chimaera"] = "Quimera",
+        ["Clefthoof"] = "Uñagrieta", -- from locales/ghp-esES.lua
         ["Worm"] = "Gusano"
     },
 }

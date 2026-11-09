@@ -3,7 +3,6 @@ local addonName, addonTable = ...
 local GHP = addonTable or _G.GHP or {}
 _G.GHP = GHP
 
-local HBD = LibStub("HereBeDragons-2.0")
 local stableMasterPins = LibStub("HereBeDragons-Pins-2.0")
 
 if select(3, UnitClass("player")) ~= 3 then
@@ -15,6 +14,11 @@ local MINIMAP_PIN_KEY = "GiuiceHunterPetsStableMasterMinimapIcons"
 local STABLE_MASTER_ICON = "Interface\\Icons\\INV_Misc_Horseshoe_01"
 
 local lastWorldMapPinKey
+local lastMinimapPinKey
+
+-- Pin frames are never garbage collected, so they are pooled and reused across refreshes.
+local worldMapPinPool, worldMapPinsUsed = {}, 0
+local minimapPinPool, minimapPinsUsed = {}, 0
 
 local function IsStableMasterPinsEnabled()
     return GHP_SavedVars.stableMasterPins ~= false
@@ -36,6 +40,15 @@ local function GetStableMastersForMap(mapID)
     return GHP.GetStableMastersForMap(index, mapID)
 end
 
+-- nil inside instances (see GHP.GetPlayerPinMapID in MapPetIndex.lua).
+local function GetPlayerMapID()
+    if GHP.GetPlayerPinMapID then
+        return GHP.GetPlayerPinMapID(EnsureStableMasterIndex())
+    end
+
+    return C_Map.GetBestMapForUnit("player")
+end
+
 local function IsStableMasterVisibleForPlayer(stableMasterData)
     local playerFaction = UnitFactionGroup("player")
     local stableMasterFaction = stableMasterData.faction
@@ -49,11 +62,14 @@ end
 
 local function ClearWorldMapPins()
     stableMasterPins:RemoveAllWorldMapIcons(WORLD_MAP_PIN_KEY)
+    worldMapPinsUsed = 0
     lastWorldMapPinKey = nil
 end
 
 local function ClearMinimapPins()
     stableMasterPins:RemoveAllMinimapIcons(MINIMAP_PIN_KEY)
+    minimapPinsUsed = 0
+    lastMinimapPinKey = nil
 end
 
 local function SetStableMasterTooltip(pin, stableMasterData)
@@ -72,7 +88,15 @@ local function SetStableMasterTooltip(pin, stableMasterData)
     GameTooltip:Show()
 end
 
-local function CreateStableMasterPin(parent, size, frameStrata, frameLevel, stableMasterData)
+local function StableMasterPin_OnEnter(self)
+    SetStableMasterTooltip(self, self.stableMasterData)
+end
+
+local function StableMasterPin_OnLeave()
+    GameTooltip:Hide()
+end
+
+local function CreateStableMasterPin(parent, size, frameStrata, frameLevel)
     local pin = CreateFrame("Button", nil, parent)
     pin:SetSize(size, size)
 
@@ -88,13 +112,31 @@ local function CreateStableMasterPin(parent, size, frameStrata, frameLevel, stab
     texture:SetAllPoints()
     texture:SetTexture(STABLE_MASTER_ICON)
 
-    pin:SetScript("OnEnter", function(self)
-        SetStableMasterTooltip(self, stableMasterData)
-    end)
-    pin:SetScript("OnLeave", function()
-        GameTooltip:Hide()
-    end)
+    pin:SetScript("OnEnter", StableMasterPin_OnEnter)
+    pin:SetScript("OnLeave", StableMasterPin_OnLeave)
 
+    return pin
+end
+
+local function AcquireWorldMapPin(stableMasterData)
+    worldMapPinsUsed = worldMapPinsUsed + 1
+    local pin = worldMapPinPool[worldMapPinsUsed]
+    if not pin then
+        pin = CreateStableMasterPin(WorldMapFrame:GetCanvas(), 24, nil, 2801)
+        worldMapPinPool[worldMapPinsUsed] = pin
+    end
+    pin.stableMasterData = stableMasterData
+    return pin
+end
+
+local function AcquireMinimapPin(stableMasterData)
+    minimapPinsUsed = minimapPinsUsed + 1
+    local pin = minimapPinPool[minimapPinsUsed]
+    if not pin then
+        pin = CreateStableMasterPin(Minimap, 16, Minimap:GetFrameStrata(), Minimap:GetFrameLevel() + 6)
+        minimapPinPool[minimapPinsUsed] = pin
+    end
+    pin.stableMasterData = stableMasterData
     return pin
 end
 
@@ -108,7 +150,7 @@ local function DisplayWorldMapStableMasters()
         return
     end
 
-    local mapID = C_Map.GetBestMapForUnit("player")
+    local mapID = GetPlayerMapID()
     if not mapID then
         return
     end
@@ -125,7 +167,7 @@ local function DisplayWorldMapStableMasters()
         if IsStableMasterVisibleForPlayer(stableMasterData) then
             for _, coords in ipairs(stableMasterData.coords or {}) do
                 local x, y = unpack(coords)
-                local pin = CreateStableMasterPin(WorldMapFrame:GetCanvas(), 24, nil, 2801, stableMasterData)
+                local pin = AcquireWorldMapPin(stableMasterData)
                 stableMasterPins:AddWorldMapIconMap(
                     WORLD_MAP_PIN_KEY,
                     pin,
@@ -149,21 +191,25 @@ local function UpdateMinimapStableMasters()
         return
     end
 
-    local mapID = HBD:GetPlayerZone()
+    local mapID = GetPlayerMapID()
     if not mapID then
+        ClearMinimapPins()
+        return
+    end
+
+    local pinKey = tostring(mapID) .. ":" .. tostring(GHP.stable_masters)
+    if lastMinimapPinKey == pinKey then
         return
     end
 
     ClearMinimapPins()
-
-    local frameLevel = Minimap:GetFrameLevel() + 6
-    local frameStrata = Minimap:GetFrameStrata()
+    lastMinimapPinKey = pinKey
 
     for _, stableMasterData in ipairs(GetStableMastersForMap(mapID)) do
         if IsStableMasterVisibleForPlayer(stableMasterData) then
             for _, coords in ipairs(stableMasterData.coords or {}) do
                 local x, y = unpack(coords)
-                local pin = CreateStableMasterPin(Minimap, 16, frameStrata, frameLevel, stableMasterData)
+                local pin = AcquireMinimapPin(stableMasterData)
                 stableMasterPins:AddMinimapIconMap(MINIMAP_PIN_KEY, pin, mapID, tonumber(x) / 100, tonumber(y) / 100, true)
             end
         end
@@ -176,7 +222,6 @@ stableMasterEventFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 stableMasterEventFrame:RegisterEvent("ZONE_CHANGED")
 stableMasterEventFrame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 stableMasterEventFrame:RegisterEvent("ZONE_CHANGED_INDOORS")
-stableMasterEventFrame:RegisterEvent("MINIMAP_UPDATE_ZOOM")
 
 stableMasterEventFrame:SetScript("OnEvent", function(_, event, loadedAddonName)
     if event == "ADDON_LOADED" and loadedAddonName ~= addonName then
@@ -191,19 +236,14 @@ stableMasterEventFrame:SetScript("OnEvent", function(_, event, loadedAddonName)
         return
     end
 
-    if event == "ZONE_CHANGED_NEW_AREA" then
-        lastWorldMapPinKey = nil
-    end
-
+    -- Both are no-ops unless the player's map changed.
     DisplayWorldMapStableMasters()
     UpdateMinimapStableMasters()
 end)
 
 WorldMapFrame:HookScript("OnShow", DisplayWorldMapStableMasters)
-WorldMapFrame:HookScript("OnHide", ClearWorldMapPins)
 
 Minimap:HookScript("OnShow", UpdateMinimapStableMasters)
-Minimap:HookScript("OnHide", ClearMinimapPins)
 
 function GHP.OnStableMasterPinsSettingChanged(setting, value)
     GHP_SavedVars.stableMasterPins = value
