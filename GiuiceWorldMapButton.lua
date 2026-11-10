@@ -2,6 +2,7 @@ local addonName, GHP = ...
 local HBD = LibStub("HereBeDragons-2.0");
 local petPins = LibStub("HereBeDragons-Pins-2.0");
 if (select(3, UnitClass("player")) ~= 3) then return end
+local L = LibStub("AceLocale-3.0"):GetLocale("GiuiceHunterPets")
 
 local function EnsurePetIndexes()
     if not GHP.pet_by_zones then
@@ -19,229 +20,10 @@ EnsurePetIndexes()
 
 local petTooltipModel
 
-
-
-local function CreateFamilyInfoWindow()
-    if not GHP.familyInfoFrame then
-        local frame = CreateFrame("Frame", "GHPFamilyInfoFrame", UIParent, "TooltipBorderBackdropTemplate")
-        frame:SetFrameStrata("FULLSCREEN_DIALOG")
-        frame:SetSize(400, 300)
-        -- Create left panel for information
-        frame.leftPanel = CreateFrame("Frame", nil, frame)
-        frame.leftPanel:SetPoint("TOPLEFT", frame, "TOPLEFT", 15, -15)
-        frame.leftPanel:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 15, 15)
-        frame.leftPanel:SetWidth(frame:GetWidth() * 0.4 - 20) -- 50% width minus padding
-
-        -- Create close button
-        frame.closeButton = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
-        frame.closeButton:SetPoint("TOPRIGHT", 0, 0)
-        frame.closeButton:SetScript("OnClick", function()
-            frame:Hide()
-        end)
-
-        -- Title
-        frame.title = frame.leftPanel:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge2")
-        frame.title:SetPoint("TOPLEFT", 0, 0)
-
-        -- Pet Type
-        frame.petType = frame.leftPanel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        frame.petType:SetPoint("TOPLEFT", frame.title, "BOTTOMLEFT", 0, -10)
-
-        -- Diet
-        frame.diet = frame.leftPanel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        frame.diet:SetPoint("TOPLEFT", frame.petType, "BOTTOMLEFT", 0, -5)
-
-        -- Exotic Status
-        frame.exotic = frame.leftPanel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        frame.exotic:SetPoint("TOPLEFT", frame.diet, "BOTTOMLEFT", 0, -5)
-
-        -- Class Status
-        frame.class = frame.leftPanel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        frame.class:SetPoint("TOPLEFT", frame.exotic, "BOTTOMLEFT", 0, -5)
-
-        -- Abilities Header
-        frame.abilitiesHeader = frame.leftPanel:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge2")
-        frame.abilitiesHeader:SetText("Abilities")
-        frame.abilitiesHeader:SetPoint("TOPLEFT", frame.class, "BOTTOMLEFT", 0, -15)
-
-        -- Abilities Container
-        frame.abilities = CreateFrame("Frame", nil, frame.leftPanel)
-        frame.abilities:SetPoint("TOPLEFT", frame.abilitiesHeader, "BOTTOMLEFT", 0, -5)
-        frame.abilities:SetPoint("BOTTOMRIGHT", frame.leftPanel, "BOTTOMRIGHT", 0, 0)
-
-        -- Create right panel with border for model viewer
-        frame.rightPanel = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
-        frame.rightPanel:SetPoint("TOPLEFT", frame.leftPanel, "TOPRIGHT", 10, -30)
-        frame.rightPanel:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -15, 15)
-
-        
-
-        -- Create model viewer inside right panel
-        frame.modelViewer = CreateFrame("ModelScene", nil, frame.rightPanel, "PanningModelSceneMixinTemplate")
-        frame.modelViewer:SetPoint("TOPLEFT", frame.rightPanel, "TOPLEFT", 4, -4)
-        frame.modelViewer:SetPoint("BOTTOMRIGHT", frame.rightPanel, "BOTTOMRIGHT", -4, 4)
-
-        -- Style the main frame
-        frame:SetBackdropBorderColor(0.6, 0.6, 0.6)
-        frame:SetBackdropColor(0, 0, 0, 0.8)
-
-        -- Modal handling
-        frame:SetScript("OnShow", function(self)
-            GameTooltip:Hide()
-        end)
-
-        frame:SetScript("OnHide", function(self)
-        end)
-
-        GHP.familyInfoFrame = frame
-    end
-
-    return GHP.familyInfoFrame
-end
-
-
-
-local function SetModelViewer(frame, displayId)
-    -- Clear previous scene and actors
-    frame.modelViewer:ClearScene()
-
-    -- Use proper transition with camera settings
-    local forceSceneChange = true
-    frame.modelViewer:TransitionToModelSceneID(718,
-        CAMERA_TRANSITION_TYPE_IMMEDIATE,
-        CAMERA_MODIFICATION_TYPE_DISCARD,
-        forceSceneChange
-    )
-
-    -- Create and setup the actor using Blizzard's pattern
-    local actor = frame.modelViewer:GetActorByTag("pet")
-    if not actor then
-        actor = frame.modelViewer:CreateActorFromScene(displayId) -- Better actor creation
-        if not actor then
-            actor = frame.modelViewer:AcquireActor()              -- Fallback
-        end
-    end
-
-
-
-    if actor then
-        actor:SetModelByCreatureDisplayID(displayId)
-        actor:SetSpellVisualKit(0)
-        actor:SetScale(0.8)
-        actor:Show()
-
-        -- Add drop shadow for better visuals
-        frame.modelViewer:AddOrUpdateDropShadow(actor, 1.0)
-
-    end
-
-    -- Create control frame if not exists
-    if not frame.modelViewer.ControlFrame then
-        local controlFrame = CreateFrame("Frame", nil, frame.modelViewer, "ModelSceneControlFrameTemplate")
-        controlFrame:SetPoint("BOTTOM", frame.modelViewer, "BOTTOM", 0, 30)
-        controlFrame:SetModelScene(frame.modelViewer)
-        frame.modelViewer.ControlFrame = controlFrame
-
-        -- Show/Hide control frame on mouse over
-        frame.modelViewer:SetScript("OnEnter", ModelSceneMixin.OnEnter)
-        frame.modelViewer:SetScript("OnLeave", ModelSceneMixin.OnLeave)
-    end
-
-    -- Better zoom handling using proper camera controls
-    frame.modelViewer:SetScript("OnMouseWheel", function(self, delta)
-        local zoomChange = delta * 0.5
-        local actorScale = actor:GetScale()
-        actorScale = math.max(0.1, math.min(3.0, actorScale + zoomChange))
-        actor:SetScale(actorScale)
-    end)
-end
-
-
-
-local function ShowFamilyInfoWindow(familyData, petData, anchor)
-    if not familyData then return end
-
-    local frame = CreateFamilyInfoWindow()
-
-    -- Update content
-    frame.title:SetText((petData.name .. " (" .. petData.family[2] .. ") ") or "Unknown Family")
-    frame.petType:SetText("Type: " .. (familyData.pet_type or "Unknown"))
-    frame.diet:SetText("Diet: " .. (familyData.diet or "Unknown"))
-    frame.exotic:SetText(familyData.exotic == 1 and "|cFFFFFF00Exotic|r" or "No Exotic")
-    frame.class:SetText("Class: " .. (petData.class or "Unknown"))
-
-    SetModelViewer(frame, petData.displayId)
-
-    -- Clear and recreate ability buttons
-    if frame.abilityButtons then
-        for _, button in ipairs(frame.abilityButtons) do
-            button:Hide()
-        end
-    end
-
-    frame.abilityButtons = frame.abilityButtons or {}
-
-    if familyData.abilities then
-        local previousButton
-        for i, ability in ipairs(familyData.abilities) do
-            local button = frame.abilityButtons[i] or CreateFrame("Button", nil, frame.abilities)
-            frame.abilityButtons[i] = button
-
-            -- Style ability button
-            button:SetSize(240, 24)
-            if not button.texture then
-                button.texture = button:CreateTexture(nil, "ARTWORK")
-                button.texture:SetSize(24, 24)
-                button.texture:SetPoint("LEFT")
-
-                button.text = button:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-                button.text:SetPoint("LEFT", button.texture, "RIGHT", 5, 0)
-            end
-
-            -- Set ability info
-
-            button.text:SetText(ability.name:gsub("^%l", string.upper))
-            local spellInfo = C_Spell.GetSpellInfo(ability.spell_id)
-            if spellInfo.iconID then
-                button.texture:SetTexture(spellInfo.iconID)
-            else
-                button.texture:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark") -- Default icon if not found
-            end
-
-            -- Position button
-            button:ClearAllPoints()
-            if previousButton then
-                button:SetPoint("TOPLEFT", previousButton, "BOTTOMLEFT", 0, -2)
-            else
-                button:SetPoint("TOPLEFT", 0, 0)
-            end
-
-            button:Show()
-            previousButton = button
-        end
-    end
-
-    -- Position frame near anchor
-    frame:ClearAllPoints()
-    frame:SetPoint("CENTER", UIParent, "CENTER")
-
-    -- Show with fade animation
-    frame:SetAlpha(0)
-    frame:Show()
-    frame:SetScript("OnUpdate", function(self)
-        local alpha = self:GetAlpha() + 0.1
-        if alpha >= 1.0 then
-            self:SetAlpha(1.0)
-            self:SetScript("OnUpdate", nil)
-        else
-            self:SetAlpha(alpha)
-        end
-    end)
-end
-
-
 local WORLD_MAP_PIN_KEY = "GiuiceHunterPetsIcons"
+local HOVER_MARKER_KEY = "GiuiceHunterPetsHoverMarkers"
 local MINIMAP_PIN_KEY = "GiuiceHunterPetsMinimapIcons"
+local FINDER_PIN_KEY = "GiuiceHunterPetsFinderIcons"
 local PET_ICON_PATH = "Interface\\AddOns\\GiuiceHunterPets\\icons\\PetIcons\\32x32\\"
 local PET_HIGHLIGHT_TEXTURE = PET_ICON_PATH .. "HighLight.blp"
 local FALLBACK_PET_ICON = "Interface\\Icons\\Ability_Hunter_BeastTaming"
@@ -270,6 +52,15 @@ local MAX_MINIMAP_PINS = 300
 -- Pin frames are never garbage collected, so they are pooled and reused across refreshes.
 local worldMapPinPool, worldMapPinsUsed = {}, 0
 local minimapPinPool, minimapPinsUsed = {}, 0
+-- Markers for the other spawn points of the hovered world-map pin. Cleared before every hover,
+-- so the pool never grows past the largest coordinate count of a single pet.
+local hoverMarkerPool, hoverMarkersUsed = {}, 0
+local hoveredPin
+-- Pins of the pet chosen in the pet finder, one per spawn point, on that pet's map only.
+-- The pool never grows past the largest coordinate count of a single pet.
+local finderPinPool, finderPinsUsed = {}, 0
+local finderMapID           -- map the finder pins are placed on; nil when none are placed
+local pendingFinderRequest  -- { mapID, entry } waiting for the world map to show mapID
 
 local function GetPetIconTexture(familyName)
     if familyName and PET_ICON_FAMILIES[familyName] then
@@ -277,38 +68,76 @@ local function GetPetIconTexture(familyName)
     end
     return FALLBACK_PET_ICON
 end
+-- Also used by the pet finder rows (PetFinderView.lua).
+GHP.GetPetIconTexture = GetPetIconTexture
+
+local function ClearHoverMarkers()
+    hoveredPin = nil
+    if hoverMarkersUsed > 0 then
+        petPins:RemoveAllWorldMapIcons(HOVER_MARKER_KEY)
+        hoverMarkersUsed = 0
+    end
+end
+
+local function ClearHoverMarkersIfUnhovered()
+    if not hoveredPin then
+        ClearHoverMarkers()
+    end
+end
+
+local function ClearFinderPins()
+    finderMapID = nil
+    if finderPinsUsed > 0 then
+        petPins:RemoveAllWorldMapIcons(FINDER_PIN_KEY)
+        finderPinsUsed = 0
+    end
+end
 
 -- Function to remove all existing pins
 local function RemoveAllPins()
+    ClearHoverMarkers()
+    ClearFinderPins()
     petPins:RemoveAllWorldMapIcons(WORLD_MAP_PIN_KEY)
     worldMapPinsUsed = 0
 end
 
 local petTooltipExtrasShown = false
+local creatureTooltipModel -- PlayerModel for records without a display ID, created on first use
+local pendingCreatureID    -- NPC ID whose model is requested but not shown yet; nil once shown or reset
 
--- GameTooltip is shared: drop the model and minimum width as soon as it is cleared or hidden,
+-- GameTooltip is shared: drop the model and its padding as soon as it is cleared or hidden,
 -- so they never carry over to unit or item tooltips.
 local function ResetPetTooltipExtras()
     if not petTooltipExtrasShown then
         return
     end
     petTooltipExtrasShown = false
-    GameTooltip:SetMinimumWidth(0)
+    pendingCreatureID = nil
+    GameTooltip:SetPadding(0, 0)
     if petTooltipModel then
         petTooltipModel:Hide()
+    end
+    if creatureTooltipModel then
+        creatureTooltipModel:Hide()
     end
 end
 
 GameTooltip:HookScript("OnTooltipCleared", ResetPetTooltipExtras)
 GameTooltip:HookScript("OnHide", ResetPetTooltipExtras)
 
+-- The 130px model sits at the tooltip's top right (4px in, 30px down): pad the right edge to make room
+-- for it beside the text, and pad the bottom of short tooltips so it fits.
+local MODEL_RIGHT_PADDING = 138
+local MODEL_MIN_TOOLTIP_HEIGHT = 164
+
+-- Returns true when the model is shown.
 local function SetupTooltipModel(displayId)
     -- Most entries in Data.lua have displayId 0 (unknown model).
     if not displayId or displayId == 0 then
         if petTooltipModel then
             petTooltipModel:Hide()
         end
-        return
+        return false
     end
 
     if not petTooltipModel then
@@ -334,14 +163,72 @@ local function SetupTooltipModel(displayId)
     end
 
     petTooltipModel:Show()
+    return true
 end
 
-local function GetTooltipPaddingForDiet(dietText)
-    local baseLength = 70  -- Length that works for "Diet: Fish, Bread, Fungus, Fruit"
-    local currentLength = #("Diet: " .. dietText)
-    local padding = math.max(0, baseLength - currentLength)
-    return string.rep(" ", padding)
+local function ReserveTooltipModelSpace()
+    GameTooltip:SetPadding(MODEL_RIGHT_PADDING, math.max(0, MODEL_MIN_TOOLTIP_HEIGHT - GameTooltip:GetHeight()))
+    GameTooltip:Show()
 end
+
+-- The client may not have the creature cached yet; the first request makes it ask the server.
+local CREATURE_MODEL_RETRY_DELAY = 1
+
+-- Shows the requested creature model and makes room for it, but only once a model file is loaded.
+local function RevealCreatureModelIfLoaded()
+    if not pendingCreatureID then
+        return
+    end
+    local fileID = creatureTooltipModel:GetModelFileID()
+    if not fileID or fileID == 0 then
+        return
+    end
+    pendingCreatureID = nil
+    creatureTooltipModel:SetAlpha(1)
+    ReserveTooltipModelSpace()
+end
+
+local function RequestCreatureModel()
+    pcall(creatureTooltipModel.SetCreature, creatureTooltipModel, pendingCreatureID)
+    RevealCreatureModelIfLoaded()
+end
+
+-- For records without a display ID: asks the client for the creature's model by NPC ID (PlayerModel:SetCreature).
+-- The model may load later or never, so the frame stays invisible and the tooltip unpadded until a model file
+-- is loaded. Returns true when a model was requested.
+local function SetupCreatureTooltipModel(npcId)
+    if type(npcId) ~= "number" or npcId <= 0 then
+        return false
+    end
+
+    if not creatureTooltipModel then
+        creatureTooltipModel = CreateFrame("PlayerModel", nil, GameTooltip)
+        creatureTooltipModel:SetSize(130, 130)
+        creatureTooltipModel:SetFrameStrata("TOOLTIP")
+        creatureTooltipModel:SetPoint("TOPRIGHT", GameTooltip, "TOPRIGHT", -4, -30)
+        creatureTooltipModel:SetScript("OnModelLoaded", RevealCreatureModelIfLoaded)
+    end
+
+    creatureTooltipModel:ClearModel()
+    creatureTooltipModel:SetAlpha(0)
+    creatureTooltipModel:Show()
+    pendingCreatureID = npcId
+    RequestCreatureModel()
+    if pendingCreatureID then
+        C_Timer.After(CREATURE_MODEL_RETRY_DELAY, function()
+            if pendingCreatureID == npcId then
+                RequestCreatureModel()
+            end
+        end)
+    end
+    return true
+end
+
+-- "spirit-mend" -> "Spirit Mend": ability name when the client has no spell for the ID.
+local function PrettifyAbilitySlug(slug)
+    return (slug:gsub("-", " "):gsub("^%l", string.upper):gsub(" %l", string.upper))
+end
+GHP.PrettifyAbilitySlug = PrettifyAbilitySlug
 
 local function getMinimapData()
 
@@ -361,11 +248,64 @@ local function MinimapPin_OnEnter(pin)
     tooltip:Show()
 end
 
+local function AcquireHoverMarker()
+    hoverMarkersUsed = hoverMarkersUsed + 1
+    local marker = hoverMarkerPool[hoverMarkersUsed]
+    if not marker then
+        marker = CreateFrame("Frame", nil, WorldMapFrame:GetCanvas())
+        marker:SetSize(12, 12)
+        marker:SetAlpha(0.7)
+        marker:EnableMouse(false)
+        marker.texture = marker:CreateTexture(nil, "OVERLAY")
+        marker.texture:SetAllPoints()
+        marker:Hide() -- HereBeDragons shows it when it is placed on the map
+        hoverMarkerPool[hoverMarkersUsed] = marker
+    end
+    return marker
+end
+
+-- Small, non-interactive copies of the pin icon on the pet's other spawn points, on the same map as the pin.
+local function ShowHoverMarkers(pin)
+    ClearHoverMarkers()
+    local entry = pin.pinEntry
+    if not entry or not pin.mapID then
+        return
+    end
+
+    hoveredPin = pin
+    for i, coords in ipairs(entry.coords) do
+        if i ~= entry.representativeIndex then
+            local marker = AcquireHoverMarker()
+            marker.texture:SetTexture(pin.texturePath)
+            petPins:AddWorldMapIconMap(HOVER_MARKER_KEY, marker, pin.mapID, coords[1] / 100, coords[2] / 100,
+                HBD_PINS_WORLDMAP_SHOW_PARENT)
+        end
+    end
+end
+
+local function WorldMapPin_OnLeave(self)
+    GameTooltip:Hide()
+    if hoveredPin == self then
+        ClearHoverMarkers()
+    end
+end
+
+-- HereBeDragons hides pin frames while it releases them (map change, map hide), possibly without OnLeave.
+-- Removing icons from inside that release would re-enter its pin pool, so the markers go on the next frame.
+local function WorldMapPin_OnHide(self)
+    if hoveredPin == self then
+        hoveredPin = nil
+        C_Timer.After(0, ClearHoverMarkersIfUnhovered)
+    end
+end
+
 local function WorldMapPin_OnEnter(self)
     local petData = self.petData
     if not petData then
         return
     end
+
+    ShowHoverMarkers(self)
 
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     -- Title with class color
@@ -373,39 +313,70 @@ local function WorldMapPin_OnEnter(self)
     GameTooltip:SetText(classColor .. petData.name .. " (" .. petData.family[2] .. ")|r")
 
     -- Basic info
-    GameTooltip:AddLine(string.format("Level %d-%d", petData.minlevel, petData.maxlevel), 1, 1, 1)
-    GameTooltip:AddLine(petData.class, 0.7, 0.7, 0.7)
+    GameTooltip:AddLine(string.format(L["PIN_LEVEL_RANGE"], petData.minlevel, petData.maxlevel), 1, 1, 1)
+    GameTooltip:AddLine(GHP.GetClassificationLabel(petData.class), 0.7, 0.7, 0.7)
+    if self.pinEntry and #self.pinEntry.coords > 1 then
+        GameTooltip:AddLine(string.format(L["PIN_SPAWN_POINTS"], #self.pinEntry.coords), 0.7, 0.7, 0.7)
+    end
 
     -- Family info
     local familyInfo = GHP.FAMILY_DATA and GHP.FAMILY_DATA[petData.family[1]]
     if familyInfo then
         GameTooltip:AddLine(" ")
-        GameTooltip:AddLine("Type: " .. (familyInfo.pet_type or "Unknown"), 1, 1, 1)
-        local dietText = familyInfo.diet or "Unknown"
-        local dietPadding = GetTooltipPaddingForDiet(dietText)
-        GameTooltip:AddLine("Diet: " .. dietText .. dietPadding, 1, 1, 1)
         if familyInfo.exotic == 1 then
-            GameTooltip:AddLine("Exotic Pet", 1, 0.8, 0)
+            GameTooltip:AddLine(STABLE_EXOTIC_TYPE_LABEL, 1, 0.8, 0)
+        end
+        -- Empty for families that do not eat (Mechanical).
+        if familyInfo.diet and familyInfo.diet ~= "" then
+            GameTooltip:AddLine(PET_DIET_TEMPLATE:format(GHP.GetDietLabel(familyInfo.diet)), 1, 1, 1)
         end
 
-        -- Abilities
-        if familyInfo.abilities then
-            GameTooltip:AddLine("Abilities:")
+        -- Each ability shows the client spell name and icon; the data slug only when the client has no such spell.
+        if familyInfo.abilities and #familyInfo.abilities > 0 then
+            GameTooltip:AddLine(L["PIN_ABILITIES"], 1, 0.82, 0)
             for _, ability in ipairs(familyInfo.abilities) do
-                local spellInfo = C_Spell.GetSpellInfo(ability.spell_id)
-                if spellInfo then
-                    GameTooltip:AddLine(ability.name:gsub("^%l", string.upper), 1, 1, 1)
-                    GameTooltip:AddTexture(spellInfo.iconID)
+                local name = C_Spell.GetSpellName(ability.spell_id)
+                local icon = C_Spell.GetSpellTexture(ability.spell_id)
+                if name and icon then
+                    name = "|T" .. icon .. ":0|t " .. name
                 end
+                GameTooltip:AddLine(name or PrettifyAbilitySlug(ability.name), 1, 1, 1)
             end
         end
     end
 
-    -- Set after SetOwner/SetText, which clear the tooltip and reset these extras.
-    petTooltipExtrasShown = true
-    GameTooltip:SetMinimumWidth(350)
-    SetupTooltipModel(petData.displayId)
+    GameTooltip:AddLine(L["PIN_CLICK_WAYPOINT"], 0.125, 1, 0.125)
     GameTooltip:Show()
+
+    -- Set after SetOwner/SetText, which clear the tooltip and reset these extras.
+    if SetupTooltipModel(petData.displayId) then
+        petTooltipExtrasShown = true
+        ReserveTooltipModelSpace()
+    else
+        petTooltipExtrasShown = SetupCreatureTooltipModel(petData.NpcId)
+    end
+end
+
+-- Sets the game's user waypoint at x, y (0-100 map units, as in Data.lua) on mapID and tracks it.
+-- Maps that do not allow a user waypoint only get an error message. Returns true when the waypoint was set.
+function GHP.SetPetWaypoint(mapID, x, y)
+    if not mapID or not x or not y or not C_Map.CanSetUserWaypointOnMap(mapID) then
+        UIErrorsFrame:AddMessage(L["PIN_WAYPOINT_INVALID_MAP"], 1, 0.1, 0.1, 1)
+        return false
+    end
+    if not C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(mapID, x / 100, y / 100)) then
+        return false
+    end
+    C_SuperTrack.SetSuperTrackedUserWaypoint(true)
+    return true
+end
+
+-- New Buttons only receive LeftButtonUp clicks by default.
+local function WorldMapPin_OnClick(self, button)
+    if button ~= "LeftButton" or not self.pinEntry then
+        return
+    end
+    GHP.SetPetWaypoint(self.mapID, self.pinEntry.x, self.pinEntry.y)
 end
 
 local function AcquireWorldMapPin()
@@ -419,11 +390,137 @@ local function AcquireWorldMapPin()
         pin.texture:SetAllPoints()
         pin:SetHighlightTexture(PET_HIGHLIGHT_TEXTURE, "ADD")
         pin:SetScript("OnEnter", WorldMapPin_OnEnter)
-        pin:SetScript("OnLeave", PetPin_OnLeave)
+        pin:SetScript("OnLeave", WorldMapPin_OnLeave)
+        pin:SetScript("OnHide", WorldMapPin_OnHide)
+        pin:SetScript("OnClick", WorldMapPin_OnClick)
         pin:Hide() -- HereBeDragons shows it when it is placed on the map
         worldMapPinPool[worldMapPinsUsed] = pin
     end
     return pin
+end
+
+-- Pet finder pins: each one is a spawn point of the chosen pet, so the click sets the waypoint on it.
+local function FinderPin_OnClick(self, button)
+    if button ~= "LeftButton" then
+        return
+    end
+    GHP.SetPetWaypoint(self.mapID, self.waypointX, self.waypointY)
+end
+
+-- Same tooltip as the zone pins; without a pinEntry it shows no hover markers (every spawn point is a pin).
+local function AcquireFinderPin()
+    finderPinsUsed = finderPinsUsed + 1
+    local pin = finderPinPool[finderPinsUsed]
+    if not pin then
+        pin = CreateFrame("Button", nil, WorldMapFrame:GetCanvas())
+        pin:SetSize(30, 30)
+        -- Always-on glow (the pin highlight art) marks the searched pet.
+        pin.glow = pin:CreateTexture(nil, "BACKGROUND")
+        pin.glow:SetPoint("CENTER")
+        pin.glow:SetSize(44, 44)
+        pin.glow:SetTexture(PET_HIGHLIGHT_TEXTURE)
+        pin.glow:SetBlendMode("ADD")
+        pin.texture = pin:CreateTexture(nil, "OVERLAY")
+        pin.texture:SetAllPoints()
+        pin:SetHighlightTexture(PET_HIGHLIGHT_TEXTURE, "ADD")
+        pin:SetScript("OnEnter", WorldMapPin_OnEnter)
+        pin:SetScript("OnLeave", WorldMapPin_OnLeave)
+        pin:SetScript("OnClick", FinderPin_OnClick)
+        pin:Hide() -- HereBeDragons shows it when it is placed on the map
+        finderPinPool[finderPinsUsed] = pin
+    end
+    return pin
+end
+
+local function PlaceFinderPins(request)
+    local petData = request.entry.petData
+    local texturePath = GetPetIconTexture(petData.family[2])
+    for _, coords in ipairs(request.entry.coords) do
+        local pin = AcquireFinderPin()
+        pin.petData = petData
+        pin.mapID = request.mapID
+        pin.waypointX, pin.waypointY = coords[1], coords[2]
+        pin.texture:SetTexture(texturePath)
+        -- No show flag: only on the pet's own map, never on its parents. The gossip frame level
+        -- is just above the zone pins (area POI level), so the finder pins stay on top of them.
+        petPins:AddWorldMapIconMap(FINDER_PIN_KEY, pin, request.mapID, coords[1] / 100, coords[2] / 100,
+            nil, "PIN_FRAME_LEVEL_GOSSIP")
+    end
+    finderMapID = request.mapID
+end
+
+-- Finder pins live only while the world map shows their map: they are removed once the map closes
+-- or shows another map, and a pending request is placed once the map shows its map.
+local function SyncFinderPins()
+    local shownMapID = WorldMapFrame:IsShown() and WorldMapFrame:GetMapID() or nil
+    if finderMapID and finderMapID ~= shownMapID then
+        ClearFinderPins()
+    end
+    local request = pendingFinderRequest
+    if request and request.mapID == shownMapID then
+        pendingFinderRequest = nil
+        ClearFinderPins()
+        PlaceFinderPins(request)
+    end
+end
+
+-- Map hooks run while the map is changing (and before the zone pin OnShow refresh, which clears
+-- finder pins), so the sync runs on the next frame, outside any HereBeDragons pin release.
+local function ScheduleFinderSync()
+    C_Timer.After(0, SyncFinderPins)
+end
+
+hooksecurefunc(WorldMapFrame, "OnMapChanged", ScheduleFinderSync)
+WorldMapFrame:HookScript("OnShow", ScheduleFinderSync)
+WorldMapFrame:HookScript("OnHide", ScheduleFinderSync)
+
+-- A request the map never fulfils (e.g. the map failed to open) is dropped after this many seconds.
+local FINDER_REQUEST_TIMEOUT = 2
+
+local function MapExists(mapID)
+    return C_Map.GetMapInfo(mapID) ~= nil
+end
+
+-- Pet finder "Show on map": opens the world map on the record's zone and shows that pet's spawn
+-- points there (every record with its NpcId on that map), even when the character is elsewhere.
+-- The main window is hidden so it does not cover the map; it keeps the finder state for reopening.
+-- Returns false, with a chat message, when the location is unknown or the player is in combat.
+function GHP.ShowPetOnMap(record)
+    local mapID = GHP.ResolvePetFinderMapID(record, MapExists)
+    local entry
+    if mapID then
+        EnsurePetIndexes()
+        local mapRecords = GHP.mapPetIndex and GHP.mapPetIndex[mapID]
+        entry = GHP.BuildMapPinEntries(GHP.GetPetFinderMapRecords(mapRecords, record))[1]
+    end
+    if not entry then
+        print(L["UNKNOWN_LOCATION"])
+        return false
+    end
+
+    -- C_Map.OpenWorldMap opens the map without tainting it, but cannot be called in combat.
+    if InCombatLockdown() then
+        print(L["FINDER_MAP_IN_COMBAT"])
+        return false
+    end
+
+    ClearFinderPins()
+    local request = { mapID = mapID, entry = entry }
+    pendingFinderRequest = request
+    C_Timer.After(FINDER_REQUEST_TIMEOUT, function()
+        if pendingFinderRequest == request then
+            pendingFinderRequest = nil
+        end
+    end)
+
+    C_Map.OpenWorldMap(mapID)
+    -- Already showing that map (no map change follows), or opened synchronously.
+    SyncFinderPins()
+
+    if GHP.frames and GHP.frames.mainFrame then
+        GHP.frames.mainFrame:Hide()
+    end
+    return true
 end
 
 local function AcquireMinimapPin()
@@ -548,20 +645,21 @@ local function DisplayPetIcons()
 
     local filteredPets = GHP.GetPetsForMap(GHP.mapPetIndex, playerMapID, currentSetting)
 
-    for _, petData in ipairs(filteredPets) do
+    -- One pin per pet, on its representative spawn point; hovering it shows the other spawn points.
+    for _, entry in ipairs(GHP.BuildMapPinEntries(filteredPets)) do
+        local petData = entry.petData
         if petData.zoneID == playerMapID then
-            local texturePath = GetPetIconTexture(petData.family[2])
-            for _, coords in ipairs(petData.coords) do
-                local x, y = unpack(coords)
-                local pin = AcquireWorldMapPin()
-                pin.petData = petData
-                pin.texture:SetTexture(texturePath)
+            local pin = AcquireWorldMapPin()
+            pin.petData = petData
+            pin.pinEntry = entry
+            pin.mapID = playerMapID
+            pin.texturePath = GetPetIconTexture(petData.family[2])
+            pin.texture:SetTexture(pin.texturePath)
 
-                -- Zone and parent zone maps only: on continent/world maps a zone's thousands of pins
-                -- would only form one unreadable blob while costing a pin each.
-                petPins:AddWorldMapIconMap(WORLD_MAP_PIN_KEY, pin, playerMapID, tonumber(x) / 100, tonumber(y) /
-                    100, HBD_PINS_WORLDMAP_SHOW_PARENT)
-            end
+            -- Zone and parent zone maps only: on continent/world maps a zone's pins
+            -- would only form one unreadable blob while costing a pin each.
+            petPins:AddWorldMapIconMap(WORLD_MAP_PIN_KEY, pin, playerMapID, entry.x / 100, entry.y / 100,
+                HBD_PINS_WORLDMAP_SHOW_PARENT)
         end
     end
 end
@@ -585,6 +683,9 @@ local function ManageWorldMapEvents(value)
         if not worldMapHooksRegistered then
             WorldMapFrame:HookScript("OnShow", function()
                 DisplayPetIcons()
+            end)
+            WorldMapFrame:HookScript("OnHide", function()
+                ClearHoverMarkers()
             end)
             worldMapHooksRegistered = true
         end

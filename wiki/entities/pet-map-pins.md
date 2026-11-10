@@ -4,11 +4,13 @@ id: ENTITY-002
 title: Pet Map Pins
 name: Pet Map Pins
 created: 2026-05-07
-updated: 2026-05-07
+updated: 2026-11-10
 tags: [architecture, testing, release]
 sources:
   - MapPetIndex.lua
   - GiuiceWorldMapButton.lua
+  - PetFinder.lua
+  - FamilyData.lua
   - Settings.lua
   - Data.lua
   - tests/map_pet_index_test.lua
@@ -16,6 +18,7 @@ status: active
 key_files:
   - MapPetIndex.lua
   - GiuiceWorldMapButton.lua
+  - FamilyData.lua
   - Settings.lua
   - Data.lua
   - tests/map_pet_index_test.lua
@@ -38,11 +41,12 @@ Pet Map Pins show tameable beast locations on the world map and minimap for Hunt
 
 ## Key Files
 
-- `Data.lua` defines `GHP.pet_by_zones`, the shipped tameable pet dataset.
-- `MapPetIndex.lua` builds a zone-indexed pet lookup and a tameable creature lookup.
-- `GiuiceWorldMapButton.lua` renders pet pins, minimap pins, tooltip previews, and family detail windows.
-- `Settings.lua` exposes world map and minimap pin controls.
-- `tests/map_pet_index_test.lua` verifies map indexing and classification filtering.
+- `Data.lua` defines `GHP.pet_by_zones`, the shipped tameable pet dataset (7,275 records).
+- `FamilyData.lua` defines `GHP.FAMILY_DATA` (exotic flag, diet and abilities per creature family ID), read by the pin tooltip.
+- `MapPetIndex.lua` holds the pure logic: `GHP.BuildMapPetIndex` (records by `zoneID`), `GHP.GetPetsForMap` (classification filter), `GHP.BuildMapPinEntries` (one entry per `NpcId`), `GHP.BuildTameableCreatureIndex`, `GHP.GetPlayerPinMapID`, and the label helpers `GHP.GetClassificationLabel`, `GHP.GetDietLabel`, `GHP.IsExoticFamily`.
+- `GiuiceWorldMapButton.lua` renders the world map pins, hover markers, minimap pins, the pin tooltip with its model, waypoints (`GHP.SetPetWaypoint`) and the pet finder's "Show on map" pins (`GHP.ShowPetOnMap`).
+- `Settings.lua` exposes the world map pin filter and the minimap pin checkbox.
+- `tests/map_pet_index_test.lua` verifies map indexing, classification filtering and one-pin-per-pet grouping.
 
 ## Current Behavior
 
@@ -54,9 +58,13 @@ Pet Map Pins show tameable beast locations on the world map and minimap for Hunt
 - `4`: disabled
 - `5`: rare and elite pet pins
 
-The `Rare and Elite` mode includes pets classified as `Rare`, `Elite`, or `Rare Elite`. This matters because the UI label describes a combined filter, not only the exact `Rare Elite` classification.
+`Rare`, `Elite` and `Rare and Elite` all include pets classified `Rare Elite`. The same setting filters minimap pet pins, and `4` removes them too.
 
-The map index ignores pet rows without a `zoneID`. `GHP.BuildTameableCreatureIndex` indexes `NpcId` or `id` so tooltip enhancement can identify tameable beasts without scanning the full pet table repeatedly.
+Pins are placed for the player's current map only: `GHP.GetPlayerPinMapID` returns nil inside instances and walks up from caves and buildings to the zone. On the world map each pet gets one pin, on the spawn point nearest the centroid of its spawn points; hovering it adds small markers on the other spawn points, and a left click sets the game's own user waypoint. World map pins show on the zone map and its parent zone maps, not on continent or world maps. The minimap shows one pin per spawn point within 500 yards, at most 300. The only pins placed on a map other than the player's are the pet finder's "Show on map" pins.
+
+The map index skips rows without a `zoneID`. Rows with `zoneID = 0` have no world map: a non-empty `zone_name` names the instance the pet lives in, an empty one means the location is unknown. They are filed under key 0, which no map asks for, so they never get pins. Since the 2026-11-10 data, 203 records are in that state (158 instance-named, 45 unknown); the Wowhead area IDs that used to sit in `zoneID`, some of which pinned pets on unrelated maps, are gone (see [[data-refresh-pipeline]]).
+
+`GHP.BuildTameableCreatureIndex` indexes `NpcId` (or `id`) so the unit tooltip can tell whether a beast is tameable without scanning the full table; instance-only records count as tameable there too.
 
 ## Runtime Scope
 
@@ -66,12 +74,13 @@ Pet map pin modules are covered by [[hunter-only-runtime-initialization]]. Non-H
 
 Automated coverage:
 
-- `tests/map_pet_index_test.lua` verifies all, rare, elite, rare-and-elite, disabled, and missing-map filtering behavior.
+- `tests/map_pet_index_test.lua` verifies all, rare, elite, rare-and-elite, disabled and missing-map filtering, and the grouping of spawn points into one pin per pet.
+- `tests/pet_finder_test.lua` covers the finder's known-map and instance checks (`GHP.PetHasKnownMap`, `GHP.PetIsInInstance`).
 
-Manual in-game checks remain required for world map rendering, minimap rendering, tooltip preview models, and settings panel behavior.
+Manual in-game checks (`docs/in-game-test-script.md`) remain required for world map and minimap rendering, tooltip models, waypoints, the finder pins and the settings panel.
 
 ## Related Pages
 
 - [[hunter-only-runtime-initialization]] — class guard behavior for `.toc`-loaded modules
 - [[stable-master-pins]] — separate map pin system for stable master NPCs
-- [[data-refresh-pipeline]] — pet dataset refresh and release checks
+- [[data-refresh-pipeline]] — pet dataset refresh, area resolution and release checks

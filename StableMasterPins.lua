@@ -74,15 +74,17 @@ end
 
 local function SetStableMasterTooltip(pin, stableMasterData)
     GameTooltip:SetOwner(pin, "ANCHOR_RIGHT")
-    GameTooltip:SetText(stableMasterData.name or "Stable Master")
-    GameTooltip:AddLine("Stable Master", 1, 1, 1)
+    GameTooltip:SetText(stableMasterData.name or MINIMAP_TRACKING_STABLEMASTER)
+    GameTooltip:AddLine(MINIMAP_TRACKING_STABLEMASTER, 1, 1, 1)
 
     if stableMasterData.zone_name then
         GameTooltip:AddLine(stableMasterData.zone_name, 0.7, 0.7, 0.7)
     end
 
     if stableMasterData.faction then
-        GameTooltip:AddLine("Faction: " .. stableMasterData.faction, 0.7, 0.7, 0.7)
+        -- Data holds "Alliance", "Horde" or "Neutral"; FACTION_ALLIANCE/FACTION_HORDE/FACTION_NEUTRAL are the client-localised names
+        local factionName = _G["FACTION_" .. stableMasterData.faction:upper()] or stableMasterData.faction
+        GameTooltip:AddLine(FACTION .. ": " .. factionName, 0.7, 0.7, 0.7)
     end
 
     GameTooltip:Show()

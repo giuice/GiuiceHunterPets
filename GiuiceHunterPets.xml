@@ -94,6 +94,18 @@
 					</Anchors>
 					<Color r="1" g="0.82" b="0" />
 				</FontString>
+				<FontString parentKey="Level" inherits="GameFontHighlightSmall" justifyH="RIGHT">
+					<Anchors>
+						<Anchor point="RIGHT" x="-12" y="8" />
+					</Anchors>
+				</FontString>
+				<FontString parentKey="ActiveLabel" inherits="GameFontNormalSmall" justifyH="RIGHT"
+					text="STABLE_ACTIVE_PET_LIST_LABEL" hidden="true">
+					<Anchors>
+						<Anchor point="RIGHT" x="-12" y="-8" />
+					</Anchors>
+					<Color r="0.1" g="1" b="0.1" />
+				</FontString>
 			</Layer>
 		</Layers>
 		<Scripts>
@@ -313,4 +325,68 @@
 			<OnEvent method="OnEvent" />
 		</Scripts>
 	</Frame>
+	<!-- Pet finder result row; rows are pooled by the finder's ScrollBox (PetFinderView.lua) -->
+	<Button name="GiuiceHunterPetFinderRowTemplate" virtual="true">
+		<Size x="400" y="44" />
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture parentKey="Background">
+					<Anchors>
+						<Anchor point="TOPLEFT" />
+						<Anchor point="BOTTOMRIGHT" y="2" />
+					</Anchors>
+					<Color r="1" g="1" b="1" a="0.04" />
+				</Texture>
+			</Layer>
+			<Layer level="BACKGROUND" textureSubLevel="1">
+				<Texture parentKey="Selected" hidden="true">
+					<Anchors>
+						<Anchor point="TOPLEFT" />
+						<Anchor point="BOTTOMRIGHT" y="2" />
+					</Anchors>
+					<Color r="1" g="0.82" b="0" a="0.18" />
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK">
+				<Texture parentKey="Icon">
+					<Size x="32" y="32" />
+					<Anchors>
+						<Anchor point="LEFT" x="6" y="1" />
+					</Anchors>
+				</Texture>
+				<FontString parentKey="Level" inherits="GameFontHighlightSmall" justifyH="RIGHT" wordwrap="false">
+					<Anchors>
+						<Anchor point="TOPRIGHT" x="-8" y="-7" />
+					</Anchors>
+				</FontString>
+				<FontString parentKey="Name" inherits="GameFontHighlight" justifyH="LEFT" wordwrap="false">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeKey="$parent.Icon" relativePoint="TOPRIGHT" x="8" y="-1" />
+						<Anchor point="RIGHT" relativeKey="$parent.Level" relativePoint="LEFT" x="-8" />
+					</Anchors>
+				</FontString>
+				<FontString parentKey="Zone" inherits="GameFontDisableSmall" justifyH="RIGHT" wordwrap="false">
+					<Size x="170" y="12" />
+					<Anchors>
+						<Anchor point="BOTTOMRIGHT" x="-8" y="8" />
+					</Anchors>
+				</FontString>
+				<FontString parentKey="Info" inherits="GameFontNormalSmall" justifyH="LEFT" wordwrap="false">
+					<Anchors>
+						<Anchor point="BOTTOMLEFT" relativeKey="$parent.Icon" relativePoint="BOTTOMRIGHT" x="8" y="1" />
+						<Anchor point="RIGHT" relativeKey="$parent.Zone" relativePoint="LEFT" x="-8" />
+					</Anchors>
+				</FontString>
+			</Layer>
+			<Layer level="HIGHLIGHT">
+				<Texture parentKey="HighlightBackground" alphaMode="ADD">
+					<Anchors>
+						<Anchor point="TOPLEFT" />
+						<Anchor point="BOTTOMRIGHT" y="2" />
+					</Anchors>
+					<Color r="1" g="1" b="1" a="0.08" />
+				</Texture>
+			</Layer>
+		</Layers>
+	</Button>
 </Ui>

@@ -1,0 +1,38 @@
+{
+  "build": "12.1.5.70783",
+  "source": {
+    "UiMap": "https://wago.tools/db2/UiMap/csv?build=12.1.5.70783",
+    "UiMapAssignment": "https://wago.tools/db2/UiMapAssignment/csv?build=12.1.5.70783",
+    "AreaTable": "https://wago.tools/db2/AreaTable/csv?build=12.1.5.70783",
+    "Map": "https://wago.tools/db2/Map/csv?build=12.1.5.70783"
+  },
+  "columns": {
+    "UiMap": [
+      "ID",
+      "Name_lang",
+      "ParentUiMapID",
+      "System",
+      "Type",
+      "Flags"
+    ],
+    "UiMapAssignment": [
+      "ID",
+      "UiMapID",
+      "OrderIndex",
+      "MapID",
+      "AreaID"
+    ],
+    "AreaTable": [
+      "ID",
+      "AreaName_lang",
+      "ContinentID",
+      "ParentAreaID"
+    ],
+    "Map": [
+      "ID",
+      "MapName_lang",
+      "InstanceType"
+    ]
+  },
+  "filters": {}
+}

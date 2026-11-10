@@ -11,7 +11,7 @@ local FAMILY_DATA = {
         },
     },
     [43] = {
-        exotic = 0,
+        exotic = 1,
         diet = "Cheese, Bread, Fungus, Fruit",
         pet_type = "Ferocity",
         abilities = {
@@ -557,6 +557,17 @@ local FAMILY_DATA = {
         abilities = {
             { name = "smack", spell_id = 49966 },
             { name = "hardy", spell_id = 341115 },
+        },
+    },
+    [315] = {
+        exotic = 1,
+        diet = "Meat, Fish, Raw Meat, Raw Fish",
+        pet_type = "Ferocity",
+        abilities = {
+            { name = "claw", spell_id = 16827 },
+            { name = "serrated-strike", spell_id = 1247058 },
+            { name = "shadow-jump", spell_id = 1247078 },
+            { name = "prowl", spell_id = 24450 },
         },
     },
 }

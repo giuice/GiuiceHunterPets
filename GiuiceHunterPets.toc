@@ -1,8 +1,9 @@
 ## Interface: 120105
 ## Title: GiuiceHunterPets
 ## Author: Giuice(Giuliano Lemes)
-## Version: 1.1
+## Version: 1.2
 ## Notes: Lists all hunter pets in a custom frame.
+## Notes-ptBR: Lista todos os ajudantes de caçador em uma janela personalizada.
 ## SavedVariables: GHP_SavedVars
 ## IconTexture: Interface\AddOns\GiuiceHunterPets\huntericon.blp
 
@@ -25,6 +26,8 @@ Settings.lua
 GiuiceHunterPets.xml
 StablePetList.lua
 MapPetIndex.lua
+PetFinder.lua
+FamilyData.lua
 StableMastersData.lua
 StableMasterIndex.lua
 StableMasterPins.lua
@@ -32,8 +35,7 @@ GiuiceHunterPetListItemMixin.lua
 GiuiceWorldMapButton.lua
 
 # Core files
-Localization.lua
 Data.lua
+PetFinderView.lua
 GiuiceHunterPets.lua
-GiuiceBattlePets.lua
 GiuiceTooltipEnhancement.lua

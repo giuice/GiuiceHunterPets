@@ -69,3 +69,14 @@ type: log
 
 - Verified wikilinks, index coverage, active page frontmatter, tag taxonomy, backlinks JSON, log format, and referenced runtime files.
 - Fixed source hash drift in 4 raw specs by aligning stored hashes to the schema body-hash rule.
+
+## [2026-11-10] update | Documentation sync with area-resolved data
+
+- Owner-approved documentation pass after the area resolver candidates were promoted to `Data.lua` and `StableMastersData.lua`.
+- Updated: `wiki/entities/pet-map-pins.md` (ENTITY-002) — current key files and helpers, one pin per pet, `zoneID = 0` records never pinned, removed the family detail window claim
+- Updated: `wiki/entities/stable-master-pins.md` (ENTITY-001) — removed `SavedVars.lua`, corrected the pin icon to `INV_Misc_Horseshoe_01`, added area-resolved placement (17 resolved, 4 instance-named, 5 unknown) and the three doubtful records
+- Updated: `wiki/lessons/data-refresh-pipeline.md` (LESSON-001) — area resolver section, `zoneID = 0` kept by the baseline loader, failing shipped-data resolver tests after promotion
+- Updated: `wiki/lessons/pipeline-pitfalls.md` (LESSON-002) — pitfall 1 no longer drops `zoneID = 0` rows
+- Updated: `wiki/entities/addon-staging-script.md` (ENTITY-003) — added `scripts/stage-addon.ps1`, corrected the library list
+- Updated: `wiki/index.md` — entry summaries and last-updated date; total pages unchanged (10)
+- Unchanged: `wiki/_backlinks.json` (no wikilinks added or removed); `wiki/raw/` untouched

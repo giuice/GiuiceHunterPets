@@ -70,8 +70,8 @@ def validate_pet_records(records: list[PetRecord]) -> list[str]:
         seen.add(record.npc_id)
         if not record.name:
             errors.append(f"pet {record.npc_id} has no name")
-        if not record.zone_id:
-            errors.append(f"{label} has no zoneID")
+        # zoneID 0 means "no world map" (scrapper.area_map_resolver): zone_name is then an
+        # instance name or empty (location unknown).
         if not record.family or not record.family[0] or not record.family[1]:
             errors.append(f"{label} has no family")
         if not record.pet_class:
@@ -92,8 +92,7 @@ def validate_stable_master_records(records: list[StableMasterRecord]) -> list[st
         seen.add(record.npc_id)
         if not record.name:
             errors.append(f"stable master {record.npc_id} has no name")
-        if not record.zone_id:
-            errors.append(f"{label} has no zoneID")
+        # zoneID 0 means "no world map", as for pets (scrapper.area_map_resolver).
         if not record.coords:
             errors.append(f"{label} has no coords")
         if record.faction not in VALID_FACTIONS:

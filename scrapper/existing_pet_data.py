@@ -87,10 +87,12 @@ def _parse_entry(entry_text: str, summary: LoadSummary) -> PetRecord | None:
     if not npc_id:
         return None
 
-    zone_id = _to_int(fields.get("zoneID"))
-    if not zone_id:
+    # zoneID 0 means "no world map" (scrapper.area_map_resolver): zone_name is an instance name
+    # or empty (location unknown). Keep those records; drop only entries without a zoneID.
+    if not fields.get("zoneID", "").strip():
         summary.dropped_no_zone += 1
         return None
+    zone_id = _to_int(fields.get("zoneID"))
 
     coords_raw = fields.get("coords", "")
     raw_pairs = _COORD.findall(coords_raw)

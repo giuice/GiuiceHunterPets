@@ -1,5 +1,7 @@
 # Pet Stable Data Refresh Pipeline Implementation Plan
 
+> **Historical document (note added 2026-11-10).** This is the 2026-04-29 plan, kept as written. Parts of it no longer match the repository: `Localization.lua` and `GiuiceBattlePets.lua` have been removed from the TOC and the tree, the TOC load order is different, and records whose Wowhead location is an area ID are now resolved by `scrapper/area_map_resolver.py` (`zoneID = 0` marks a record with no world map). For the current state see `AGENTS.md` and `docs/research/data-refresh-runbook.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build a reproducible data refresh pipeline that generates validated hunter pet data first, then generates stable master data in a separate file when the source data validates.

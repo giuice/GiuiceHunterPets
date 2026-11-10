@@ -1,5 +1,7 @@
 # Pitfalls Research
 
+> **Historical research (note added 2026-11-10).** The first row's prevention no longer applies as written: `zoneID = 0` is now a valid no-map marker set by `scrapper/area_map_resolver.py` (instance name in `zone_name`, or empty for an unknown location), and the baseline loader keeps such rows. See `AGENTS.md` and `docs/research/data-refresh-runbook.md` for the current rules.
+
 | Pitfall | Warning Sign | Prevention Strategy | Phase |
 |---------|--------------|---------------------|-------|
 | Shipped-baseline fallback records fail Lua export validation | Fallback rows have `zone_id == 0` or no valid coords | Drop missing/zero `zoneID`, salvage valid coordinate pairs, and drop a row only when no valid coordinates remain | 1 |

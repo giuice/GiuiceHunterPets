@@ -13,6 +13,7 @@ local LDB = LibStub:GetLibrary("LibDataBroker-1.1", true)
 assert(LDB, "GiuiceHunterPets requires LibDataBroker-1.1")
 local LibDBIcon = LibStub:GetLibrary("LibDBIcon-1.0", true)
 assert(LibDBIcon, "GiuiceHunterPets requires LibDBIcon-1.0")
+local L = LibStub("AceLocale-3.0"):GetLocale("GiuiceHunterPets")
 
 
 local backgroundForPetSpec = {
@@ -44,8 +45,8 @@ local minimapLDB = LDB:NewDataObject("GiuiceHunterPets", {
     end,
     OnTooltipShow = function(tooltip)
         tooltip:AddLine("GiuiceHunterPets", 1, 0.82, 0)
-        tooltip:AddLine("Left Click: Toggle pet window", 1, 1, 1)
-        tooltip:AddLine("Right Click: Open settings", 1, 1, 1)
+        tooltip:AddLine(L["MINIMAP_LEFT_CLICK"], 1, 1, 1)
+        tooltip:AddLine(L["MINIMAP_RIGHT_CLICK"], 1, 1, 1)
     end,
 })
 
@@ -53,6 +54,9 @@ local minimapLDB = LDB:NewDataObject("GiuiceHunterPets", {
 local function InitializeMinimapButton()
     GHP_SavedVars.minimap = GHP_SavedVars.minimap or { hide = false }
     LibDBIcon:Register("GiuiceHunterPets", minimapLDB, GHP_SavedVars.minimap)
+    -- Also list the launcher in the minimap addon compartment (works with the minimap button hidden;
+    -- clicks go to minimapLDB.OnClick). No-op if already added because the saved table has showInCompartment.
+    LibDBIcon:AddButtonToCompartment("GiuiceHunterPets")
 end
 
 -- Saved position is { point, relativePoint, x, y } relative to UIParent.
@@ -98,7 +102,7 @@ local function CreateMainFrame()
     end
     --SetPortraitToTexture(frame.PortraitContainer.portrait, "Interface\\Icons\\ClassIcon_Hunter")
         -- Title text
-    frame.TitleContainer.TitleText:SetText("Giuice's hunter pets viewer")
+    frame.TitleContainer.TitleText:SetText(L["WINDOW_TITLE"])
 
     -- Movement handling
     frame:RegisterForDrag("LeftButton")
@@ -125,16 +129,24 @@ local function CreateMainFrame()
     })
     detailPanel:SetBackdropColor(0.1, 0.1, 0.1, 0.8)
 
+    -- View tabs (stable list / pet finder) above the left column; filled by GHP.CreatePetFinderView
+    local tabBar = CreateFrame("Frame", nil, frame)
+    tabBar:SetHeight(32)
+    tabBar:SetPoint("TOPLEFT", titleBar, "BOTTOMLEFT", 60, 0)
+    tabBar:SetPoint("TOPRIGHT", frame, "TOPLEFT", 450, -24)
+    frame.tabBar = tabBar
+
     -- Search container frame for better organization
     local searchContainer = CreateFrame("Frame", nil, frame)
-    searchContainer:SetHeight(30) -- Height for search elements
-    searchContainer:SetPoint("TOPLEFT", titleBar, "BOTTOMLEFT", 0, 0)
-    searchContainer:SetPoint("TOPRIGHT", titleBar, "BOTTOMRIGHT", 0, 0)
+    searchContainer:SetHeight(60) -- Height for search elements (search row + family filter row)
+    searchContainer:SetPoint("TOPLEFT", titleBar, "BOTTOMLEFT", 0, -32)
+    searchContainer:SetPoint("TOPRIGHT", titleBar, "BOTTOMRIGHT", 0, -32)
+    frame.searchContainer = searchContainer
 
     -- Search box
     local searchBox = CreateFrame("EditBox", nil, searchContainer, "SearchBoxTemplate")
     searchBox:SetSize(200, 20)
-    searchBox:SetPoint("TOPLEFT", titleBar, "BOTTOMLEFT", 65, -5)
+    searchBox:SetPoint("TOPLEFT", searchContainer, "TOPLEFT", 65, -5)
     searchBox:SetAutoFocus(false)
     searchBox:SetMaxLetters(50)
     -- HookScript keeps SearchBoxTemplate's own placeholder/clear-button handler
@@ -144,34 +156,67 @@ local function CreateMainFrame()
 
     -- Search options dropdown
     local Dropdown = CreateFrame("DropdownButton", "GiuiceHunterPetsSearchOptions", searchContainer, "WowStyle1DropdownTemplate")
-    Dropdown:SetDefaultText("Name")
     Dropdown:SetPoint("LEFT", searchBox, "RIGHT", 0, -2)
 
-    local searchType = "name" -- Default search type
+    -- Search mode is saved in GHP_SavedVars.searchMode (restored before ADDON_LOADED, when this window is created)
+    local searchModeLabels = { name = NAME, family = L["FAMILY"], level = LEVEL }
+    local searchType = GHP.utils.NormalizeSearchMode(GHP_SavedVars.searchMode)
+    Dropdown:SetDefaultText(searchModeLabels[searchType])
+
+    local function SetSearchMode(mode)
+        searchType = mode
+        GHP_SavedVars.searchMode = mode
+        Dropdown:SetDefaultText(searchModeLabels[mode])
+        GHP.utils.UpdatePetList(frame, searchBox:GetText())
+    end
 
     Dropdown:SetupMenu(function(dropdown, rootDescription)
-        rootDescription:CreateTitle("Search Options")
-        rootDescription:CreateButton("Name", function()
-            searchType = "name"
-            Dropdown:SetDefaultText("Name")
-            GHP.utils.UpdatePetList(frame, searchBox:GetText())
-        end)
-        rootDescription:CreateButton("Family", function()
-            searchType = "family"
-            Dropdown:SetDefaultText("Family")
-            GHP.utils.UpdatePetList(frame, searchBox:GetText())
-        end)
-        rootDescription:CreateButton("Level", function()
-            searchType = "level"
-            Dropdown:SetDefaultText("Level")
-            GHP.utils.UpdatePetList(frame, searchBox:GetText())
-        end)
+        rootDescription:CreateTitle(L["SEARCH_OPTIONS"])
+        rootDescription:CreateButton(NAME, function() SetSearchMode("name") end)
+        rootDescription:CreateButton(L["FAMILY"], function() SetSearchMode("family") end)
+        rootDescription:CreateButton(LEVEL, function() SetSearchMode("level") end)
     end)
+
+    -- Family filter (multi-select, session only): choices are the families among the available pets,
+    -- refreshed by UpdatePetList; no selection means all families.
+    frame.selectedFamilies = {}
+    frame.familyChoices = {}
+    local familyDropdown = CreateFrame("DropdownButton", "GiuiceHunterPetsFamilyFilter", searchContainer, "WowStyle1DropdownTemplate")
+    familyDropdown:SetWidth(200)
+    familyDropdown:SetPoint("TOPLEFT", searchBox, "BOTTOMLEFT", -5, -8)
+    familyDropdown:SetDefaultText(L["FAMILY_FILTER_ALL"])
+    familyDropdown:SetSelectionText(function(selections)
+        if selections and #selections > 1 then
+            return string.format(L["FAMILY_FILTER_COUNT"], #selections)
+        end
+    end)
+
+    local function IsFamilySelected(family)
+        return frame.selectedFamilies[family] == true
+    end
+
+    local function ToggleFamily(family)
+        frame.selectedFamilies[family] = not IsFamilySelected(family) or nil
+        GHP.utils.UpdatePetList(frame, searchBox:GetText())
+    end
+
+    familyDropdown:SetupMenu(function(dropdown, rootDescription)
+        rootDescription:CreateTitle(L["FAMILY"])
+        rootDescription:CreateButton(L["FAMILY_FILTER_ALL"], function()
+            wipe(frame.selectedFamilies)
+            GHP.utils.UpdatePetList(frame, searchBox:GetText())
+        end)
+        for _, family in ipairs(frame.familyChoices) do
+            rootDescription:CreateCheckbox(family, IsFamilySelected, ToggleFamily, family)
+        end
+    end)
+    frame.familyDropdown = familyDropdown
 
     -- Scroll frame
     local scrollFrame = CreateFrame("ScrollFrame", nil, frame, "UIPanelScrollFrameTemplate")
     scrollFrame:SetPoint("TOPLEFT", searchContainer, "BOTTOMLEFT", 8, -8)
     scrollFrame:SetPoint("BOTTOMRIGHT", frame, "BOTTOMLEFT", 450 - 28, 8)
+    frame.scrollFrame = scrollFrame
 
     -- Scroll child adjustment
     local scrollChild = CreateFrame("Frame", nil, scrollFrame)
@@ -184,8 +229,9 @@ local function CreateMainFrame()
     frame.scrollChild = scrollChild
     frame.rows = {}
 
-    local emptyState = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    emptyState:SetPoint("TOPLEFT", scrollFrame, "TOPLEFT", 16, -16)
+    -- Lives in the scroll child so it scrolls with the rows listed below it
+    local emptyState = scrollChild:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    emptyState:SetPoint("TOPLEFT", scrollChild, "TOPLEFT", 16, -16)
     emptyState:SetWidth(450 - 36 - 32)
     emptyState:SetJustifyH("LEFT")
     emptyState:SetJustifyV("TOP")
@@ -206,6 +252,9 @@ local function CreateMainFrame()
 
     -- Build the detail panel once, while hidden, so its children get OnShow when the window opens
     GHP.utils.ShowPetDetails(detailPanel, nil)
+
+    -- View tabs and the pet finder view (PetFinderView.lua)
+    GHP.CreatePetFinderView(frame)
 
     GHP.frames.mainFrame = frame
     return frame
@@ -246,23 +295,35 @@ function GHP.utils.UpdatePetList(frame, searchText)
     local activePets = C_StableInfo.GetActivePetList() or {}
     local isAtStableMaster = C_StableInfo.IsAtStableMaster and C_StableInfo.IsAtStableMaster()
     local state = GHP.utils.GetStablePetListState(stabledPets, isAtStableMaster)
-    local filteredPets = GHP.utils.FilterStablePets(state.pets, searchText, frame.searchType())
+    -- C_StableInfo.GetStabledPetList() starts at the stable slots (after the 5 call-pet slots), so active pets are merged in
+    local allPets = GHP.utils.MergeActiveAndStabledPets(activePets, state.pets)
+
+    -- Family filter choices come from every available pet; selections whose pets are gone are dropped
+    frame.familyChoices = GHP.utils.GetPetFamilies(allPets)
+    GHP.utils.PruneFamilySelection(frame.selectedFamilies, frame.familyChoices)
+    if not frame.familyDropdown:IsMenuOpen() then
+        frame.familyDropdown:GenerateMenu() -- refreshes the dropdown text
+    end
+
+    local filteredPets = GHP.utils.FilterStablePets(allPets, searchText, frame.searchType(), frame.selectedFamilies)
     local listTopOffset = 0
 
     if frame.emptyState then
         local message
-        if #filteredPets == 0 then
-            if state.message then
-                message = state.message
-                if #activePets > 0 then
-                    message = message .. "\n\nYour active pets are shown at the bottom of the right-hand panel. Click one to see its details."
-                end
-            elseif searchText and searchText ~= "" then
-                message = "No pets match your search."
+        if state.message then
+            message = state.message
+            if #allPets > 0 then
+                -- Stable data is missing but the active pets are known
+                message = message .. "\n\n" .. (#filteredPets > 0 and L["ACTIVE_PETS_HINT"] or L["NO_SEARCH_MATCH"])
             end
+        elseif #filteredPets == 0 and #allPets > 0 then
+            message = L["NO_SEARCH_MATCH"]
         end
         frame.emptyState:SetText(message or "")
         frame.emptyState:SetShown(message ~= nil)
+        if message and #filteredPets > 0 then
+            listTopOffset = -(frame.emptyState:GetStringHeight() + 32)
+        end
     end
 
     local totalHeight = 0
@@ -276,10 +337,12 @@ function GHP.utils.UpdatePetList(frame, searchText)
             petContainer:SetSize(scrollChild:GetWidth() - 8, 70)
             if i > 1 then
                 petContainer:SetPoint("TOPLEFT", frame.rows[i - 1], "BOTTOMLEFT", 0, -2)
-            else
-                petContainer:SetPoint("TOPLEFT", 0, listTopOffset)
             end
             frame.rows[i] = petContainer
+        end
+        if i == 1 then
+            -- The first row moves down when a stable-data message is shown above the list
+            petContainer:SetPoint("TOPLEFT", 0, listTopOffset)
         end
         petContainer:Show()
         totalHeight = totalHeight + 72
@@ -291,9 +354,8 @@ function GHP.utils.UpdatePetList(frame, searchText)
     end
 
     -- Keep the current selection (even if hidden by the search); otherwise pick a sensible default
-    local selectedPet = FindPetByKey(state.pets, frame.selectedPetKey)
-        or FindPetByKey(activePets, frame.selectedPetKey)
-        or filteredPets[1] or state.pets[1] or activePets[1]
+    local selectedPet = FindPetByKey(allPets, frame.selectedPetKey)
+        or filteredPets[1] or allPets[1]
     GHP.utils.ShowPetDetails(frame.detailPanel, selectedPet)
 
     scrollChild:SetHeight(math.max(totalHeight + math.abs(listTopOffset), scrollChild:GetParent():GetHeight()))
@@ -311,7 +373,7 @@ local function GetDetailWidgets(detailPanel)
     w.emptyText:SetPoint("TOPLEFT", 24, -24)
     w.emptyText:SetPoint("RIGHT", -24, 0)
     w.emptyText:SetJustifyH("LEFT")
-    w.emptyText:SetText("No pet to show yet. Pets will appear here once the game returns your active or stabled pets.")
+    w.emptyText:SetText(L["NO_PET_TO_SHOW"])
 
     local modelViewer = CreateFrame("ModelScene", nil, detailPanel, "PanningModelSceneMixinTemplate")
     modelViewer:SetPoint("TOPLEFT", detailPanel, "TOPLEFT", 20, -20)
@@ -336,7 +398,7 @@ local function GetDetailWidgets(detailPanel)
 
     w.infoLines = {}
     local previousLine
-    for i, label in ipairs({ "Family", "Specialization", "Diet", "Status" }) do
+    for i, label in ipairs({ L["FAMILY"], SPECIALIZATION, L["DIET"], STATUS }) do
         local container = CreateFrame("Frame", nil, w.infoContainer)
         container:SetHeight(20)
         if previousLine then
@@ -475,8 +537,8 @@ function GHP.utils.ShowPetDetails(detailPanel, petInfo)
     end
     w.infoLines[1]:SetText(petInfo.familyName)
     w.infoLines[2]:SetText(petInfo.specialization)
-    w.infoLines[3]:SetText(foodTypes and table.concat(foodTypes, ", ") or "Unknown")
-    w.infoLines[4]:SetText(petInfo.isExotic and "Exotic" or "Normal")
+    w.infoLines[3]:SetText(foodTypes and table.concat(foodTypes, ", ") or UNKNOWN)
+    w.infoLines[4]:SetText(petInfo.isExotic and STABLE_EXOTIC_TYPE_LABEL or L["NORMAL"])
 
     w.background:SetAtlas(backgroundForPetSpec[petInfo.specialization] or "hunter-stable-bg-art_cunning")
 
@@ -530,6 +592,6 @@ eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:SetScript("OnEvent", function(self, event, loadedAddonName)
     if loadedAddonName == addonName then
         InitializeAddon()
-        print("GiuiceHunterPets loaded successfully!")
+        print(L["LOADED_MESSAGE"])
     end
 end)

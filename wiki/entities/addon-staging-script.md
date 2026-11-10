@@ -4,14 +4,16 @@ id: ENTITY-003
 title: Addon Staging Script
 name: Addon Staging Script
 created: 2026-05-07
-updated: 2026-05-07
+updated: 2026-11-10
 tags: [cli, release]
 sources:
   - scripts/stage-addon.sh
+  - scripts/stage-addon.ps1
   - GiuiceHunterPets.toc
 status: active
 key_files:
   - scripts/stage-addon.sh
+  - scripts/stage-addon.ps1
   - GiuiceHunterPets.toc
 file_hashes: {}
 linked_issues: []
@@ -44,7 +46,9 @@ The `--stage` mode writes a clean addon folder under a provided staging parent, 
 
 ## Safety Rules
 
-The script requires `rsync`, checks that the destination parent is writable, and refuses to sync into a non-empty directory that does not look like a GiuiceHunterPets addon folder. Runtime sync includes the `.toc`, root Lua/XML files, locales, icons, selected libraries, and the addon icon. It excludes library tests and library documentation files from the staged runtime copy.
+The script requires `rsync`, checks that the destination parent is writable, and refuses to sync into a non-empty directory that does not look like a GiuiceHunterPets addon folder. Runtime sync includes the `.toc`, root Lua/XML files, locales, icons, the vendored libraries under `Libs/`, and the addon icon. It excludes library tests, library documentation and library `.toc` files from the staged runtime copy.
+
+On Windows, `scripts/stage-addon.ps1` mirrors the same runtime set (root files taken from the TOC, no `*.psd`) into `E:\Games\World of Warcraft\_retail_\Interface\AddOns\GiuiceHunterPets` by default (`-AddOnsDir` overrides it), refuses a non-empty folder that is not a GiuiceHunterPets addon folder, and removes stale files.
 
 This script complements [[library-update-safety]] because both workflows depend on keeping `GiuiceHunterPets.toc` paths aligned with the files actually shipped to WoW.
 

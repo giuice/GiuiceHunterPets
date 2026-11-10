@@ -60,6 +60,8 @@ Procure no diff log:
 - `ZONE_DIFF` -> Wowhead trocou o uiMapId; valide se a nova zona faz sentido.
 - `COORD_COUNT_DIFF` -> contagem de coords mudou >50%; pode ser pet movido ou bug do parser.
 
+O `build-pets` tambem roda o resolvedor de areas nos registros com `zone_name` vazio e grava `scrapper/generated/pet-area-resolution.md` (ver "Resolvedor de areas" abaixo).
+
 ### 4. Comparacao com producao
 
 ```bash
@@ -67,7 +69,7 @@ grep -c '\["NpcId"\]' Data.lua scrapper/generated/Data.candidate.lua
 git diff --no-index Data.lua scrapper/generated/Data.candidate.lua | head -200
 ```
 
-Esperado: candidate tem **menos** registros que `Data.lua` original — porque o parser do baseline descarta linhas com `zoneID=0` (cerca de 1400) que sempre falhariam na validacao. Isso eh por design.
+O parser do baseline (`scrapper/existing_pet_data.py`) so descarta entradas sem `NpcId`, sem campo `zoneID` ou sem coordenadas validas. Entradas com `zoneID = 0` sao **mantidas** e passam na validacao (`scrapper/lua_export.py`): eh o marcador "sem mapa no mundo" gravado pelo resolvedor de areas (ver abaixo). Com `zone_name` preenchido o registro eh de instancia (o nome eh o da instancia, ex. "Blackwing Lair", e o pet finder mostra "Inside an instance - no map"); com `zone_name = ""` o local eh desconhecido (o pet finder mostra "Unknown location"). Nenhum dos dois recebe pin. Diferenca de contagem entre candidate e `Data.lua` deve ser explicada pelos relatorios.
 
 ### 5. Substituicao em producao
 
@@ -83,6 +85,51 @@ cp Data.lua Data.lua.bak
 cp scrapper/generated/Data.candidate.lua Data.lua
 ```
 
+## Resolvedor de areas (`scrapper/area_map_resolver.py`)
+
+Quando o `g_mapperData` do Wowhead nao traz `uiMapId`, o build cai no location do Wowhead (um ID da AreaTable) e deixa `zone_name` vazio. Esse ID nao eh uiMapID: o addon poe o pin num mapa sem relacao ou em nenhum. O resolvedor converte esses IDs usando as tabelas do cliente da Blizzard (UiMapAssignment, UiMap, AreaTable, Map) e so escolhe mapas jogaveis (Zone ou Orphan, mundo aberto, com posicao de mundo). As regras estao na docstring do modulo.
+
+- Tabelas de referencia: `scrapper/reference/blizzard/` (`UiMap.csv`, `UiMapAssignment.csv`, `AreaTable.csv`, `Map.csv`), copias reduzidas dos exports CSV do wago.tools. Build e URLs de origem em `manifest.json` (atualmente build 12.1.5.70783).
+- Atualizar as tabelas para um build novo (baixe os 4 CSVs completos do wago.tools numa pasta):
+
+```bash
+python -m scrapper.area_map_resolver prepare-tables --source <pasta-com-os-csv> --build <build>
+```
+
+- Aplicar a um arquivo de dados (so reescreve `zone_name`/`zoneID` dos registros com `zone_name` vazio e `zoneID` diferente de 0; recusa gravar se outra linha mudar ou se `--output` for igual a `--input`):
+
+```bash
+python -m scrapper.area_map_resolver apply
+# padroes (--kind pets): --input Data.lua --output scrapper/generated/Data.area-resolved.candidate.lua --report scrapper/generated/area-resolution-report.md
+python -m scrapper.area_map_resolver apply --kind stable-masters
+# padroes: --input StableMastersData.lua --output scrapper/generated/StableMastersData.area-resolved.candidate.lua --report scrapper/generated/stable-master-area-resolution.md
+```
+
+- Os builds tambem rodam o resolvedor: `build-pets` grava `scrapper/generated/pet-area-resolution.md` e `build-stable-masters` grava `scrapper/generated/stable-master-area-resolution.md` (o mesmo caminho do `apply --kind stable-masters`: a ultima execucao sobrescreve o relatorio). Para stable masters nao ha checagem de coordenadas (ela compara pets da mesma familia).
+- Resultado por registro:
+  - Resolvido: recebe `zone_name` e `zoneID` do mapa escolhido (Zone ou Orphan jogavel).
+  - Area dentro de uma instancia (dungeon, raid, scenario...): `zoneID = 0` e `zone_name` = nome do Map da instancia em ingles (ex. area 2677 -> "Blackwing Lair"). O pet finder mostra esse nome e "Inside an instance - no map" no lugar do botao "Show on map".
+  - Nao resolvido no mundo aberto (sem assignment, ambigua, coordenadas sem corroboracao...): `zone_name = ""` e `zoneID = 0`, ou seja "local desconhecido".
+  - Nenhum uiMap tem ID 0, entao registros com `zoneID = 0` nunca recebem pin.
+- O candidate vai para `scrapper/generated/` e eh promovido **a mao**, depois de revisar o relatorio:
+
+```bash
+cp Data.lua Data.lua.bak
+cp scrapper/generated/Data.area-resolved.candidate.lua Data.lua
+# stable masters:
+cp StableMastersData.lua StableMastersData.lua.bak
+cp scrapper/generated/StableMastersData.area-resolved.candidate.lua StableMastersData.lua
+```
+
+Estado em 2026-11-09 (historico): o `Data.lua` da raiz tinha 341 registros com `zone_name` vazio e um ID de area no `zoneID`; `StableMastersData.lua` tinha 26 e nao passava pelo resolvedor.
+
+Estado em 2026-11-10: os dois candidates foram **promovidos** para a raiz (relatorios em `scrapper/generated/area-resolution-report.md` e `scrapper/generated/stable-master-area-resolution.md`).
+
+- `Data.lua`: dos 341, 138 resolvidos para um uiMap, 158 com nome de instancia (61 dungeon, 40 raid, 57 scenario) e 45 desconhecidos; 203 registros tem `zoneID = 0`.
+- `StableMastersData.lua`: dos 26 (nenhum recebia pin antes, porque nenhum ID de area coincidia com um uiMapID), 17 resolvidos, 4 com nome de instancia e 5 desconhecidos.
+- Ressalva: tres stable masters resolvidos sao duvidosos e ainda nao foram conferidos no jogo, porque o mapa escolhido pode nao ser o das coordenadas: Beastkeeper Krista (area Elysian Hold -> Bastion, pela area pai), Darwishi (area Vision of the Twisting Sands -> uiMap 1571 Uldum, Orphan) e Klystere (area Seat of the Archon -> uiMap 2017 Spires of Ascension, Orphan).
+- Rodar o resolvedor de novo sobre os arquivos da raiz nao muda nada (nao restam registros com ID de area). Em `tests/python/test_area_map_resolver.py`, `ShippedDataTest` e `ShippedStableMastersTest` verificam isso nos arquivos da raiz (sem ID de area, 45/203 e 5/9 registros sem mapa, 7.275 e 401 registros, resolvedor sem efeito). Os testes do resultado da resolucao (138/158/45 e 17/4/5, registros especificos) rodam sobre fixtures em `tests/python/fixtures/`, extraidas do commit b381999 (antes da promocao): `pet_area_records_b381999.lua` (os 341 registros com ID de area mais os 233 registros posicionados que a checagem de coordenadas le) e `stable_master_area_records_b381999.lua` (os 26 registros).
+
 ## Passo a Passo (Stable Masters)
 
 ### Coleta + Build
@@ -91,6 +138,8 @@ cp scrapper/generated/Data.candidate.lua Data.lua
 python3 -m scrapper.refresh_data_v_fast collect-stable-masters --limit-pages 200 --delay 2
 python3 -m scrapper.refresh_data_v_fast build-stable-masters --from-cache --output scrapper/generated/StableMastersData.lua
 ```
+
+O build roda o resolvedor de areas antes da validacao e grava `scrapper/generated/stable-master-area-resolution.md`; revise esse relatorio antes de promover.
 
 ### Promocao
 
@@ -110,10 +159,10 @@ Neutral records (`faction = "Neutral"`) sao tratados como visiveis para ambas as
 
 - Hunter Horde em zona com stable masters Horde/Neutral: world map e minimap mostram pins esperados; Alliance-only nao aparece.
 - Hunter Alliance em zona com stable masters Alliance/Neutral: world map e minimap mostram pins esperados; Horde-only nao aparece.
-- Tooltip do pin mostra nome, `Stable Master`, zona e faccao.
+- Tooltip do pin mostra nome, "Stable Master" (texto do cliente, `MINIMAP_TRACKING_STABLEMASTER`), zona e faccao.
 - Toggle `Show Stable Master Pins` remove e restaura pins do world map e minimap sem `/reload`.
 - Toggle e filtros de pet pins continuam funcionando sem alterar pins de stable master.
-- Confirmar que `Interface\\Icons\\Ability_Hunter_BeastCall` renderiza como icone de stable master; se aparecer textura ausente, escolher fallback antes do release.
+- Confirmar que `Interface\\Icons\\INV_Misc_Horseshoe_01` (icone usado em `StableMasterPins.lua`) renderiza como icone de stable master; se aparecer textura ausente, escolher fallback antes do release.
 
 ## Onde Fica o Estado
 
@@ -202,7 +251,9 @@ Para NPCs sem locais mapeados, Wowhead serve `g_mapperData = []` ou omite a atri
 | Backend padrao | `refresh_data_v_fast` (FastFetcher python com gzip + keep-alive) |
 | Fonte fallback | `Data.lua` shippado eh autoridade |
 | `wow_pets.db` | Auxiliar/comparacao apenas |
-| Drop em load | Linhas com `zoneID=0` ou sem coords sao descartadas |
+| Drop em load | Entradas sem `NpcId`, sem campo `zoneID` ou sem coords sao descartadas; `zoneID = 0` eh mantido (com `zone_name` = instancia, ou vazio = local desconhecido) |
+| `zoneID = 0` | Sem mapa no mundo, nunca recebe pin. `zone_name` preenchido = nome da instancia (pet finder: "Inside an instance - no map"); `zone_name` vazio = local desconhecido (pet finder: "Unknown location"). Vale para pets e stable masters |
+| Area ID do Wowhead (`zone_name` vazio) | Resolvido para uiMapID com as tabelas da Blizzard (`scrapper/area_map_resolver.py`), em `build-pets`, `build-stable-masters` e `apply`; sem mapa -> `zoneID = 0` com o nome da instancia, ou vazio |
 | Conflito scraper vs baseline | Scraper vence quando scrape sucede; diff logado |
 | Familia (id, nome) | Wowhead vence sobre baseline em fallback |
 | `g_mapperData` vazio/ausente | Tratado como "sem coords" (nao fatal); cura manifest |

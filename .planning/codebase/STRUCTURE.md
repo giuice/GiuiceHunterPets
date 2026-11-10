@@ -1,220 +1,99 @@
+<!-- refreshed: 2026-11-10 -->
 # Codebase Structure
 
-**Analysis Date:** 2026-04-29
+**Analysis Date:** 2026-11-10
 
 ## Directory Layout
 
 ```text
 GiuiceHunterPets/
-├── GiuiceHunterPets.toc          # WoW addon manifest and load order
-├── GiuiceHunterPets.lua          # Main stable-list window and slash command
-├── GiuiceHunterPets.xml          # XML templates consumed by mixins
-├── GiuiceHunterPetListItemMixin.lua # Lua behavior for XML templates
-├── StablePetList.lua             # Pure stable-list helper functions
-├── MapPetIndex.lua               # Pure generated-pet index helpers
-├── GiuiceWorldMapButton.lua      # World map and minimap pin runtime
-├── GiuiceTooltipEnhancement.lua  # Unit tooltip enhancement runtime
-├── Data.lua                      # Runtime pet family and pet location data
-├── Settings.lua                  # Addon settings and saved variable defaults
-├── Localization.lua              # Exotic-family localization lookup
-├── GiuiceBattlePets.lua          # Separate battle-pet prototype frame
-├── SavedVars.lua                 # Saved variable default table helper
-├── locales/                      # AceLocale Lua files and locale XML loader
-├── Libs/                         # Vendored WoW addon libraries
-├── icons/                        # BLP assets used by map/minimap pins
-├── scrapper/                     # Python data collection and Lua export pipeline
-├── tests/                        # Lua and Python tests
-├── docs/                         # Planning, research, and runbook documents
-└── .planning/                    # GSD planning and codebase map outputs
+├── GiuiceHunterPets.toc            # Manifest and load order (only listed files load)
+├── Settings.lua                    # Saved-variable defaults and the settings panel
+├── GiuiceHunterPets.xml            # Row, active-pet, call-pet bar and finder row templates
+├── StablePetList.lua               # Pure stable-list helpers (GHP.utils)
+├── MapPetIndex.lua                 # Pure map index, pin filter, labels, player pin map
+├── PetFinder.lua                   # Pure finder index, query, known-map / instance checks
+├── FamilyData.lua                  # GHP.FAMILY_DATA (hand copy of scrapper/families_data.lua)
+├── StableMastersData.lua           # GHP.stable_masters (generated, 401 records)
+├── StableMasterIndex.lua           # Stable master index by zoneID
+├── StableMasterPins.lua            # Stable master world map and minimap pins
+├── GiuiceHunterPetListItemMixin.lua# Mixins for the XML templates
+├── GiuiceWorldMapButton.lua        # Pet pins, pin tooltip, waypoints, "Show on map"
+├── Data.lua                        # GHP.pet_by_zones (generated, 7,275 records)
+├── PetFinderView.lua               # Tabs and the pet finder view
+├── GiuiceHunterPets.lua            # Main window, launcher, /hunterpets, stable view
+├── GiuiceTooltipEnhancement.lua    # Beast unit tooltip lines
+├── huntericon.blp                  # TOC icon
+├── locales/                        # AceLocale tables + locales.xml
+├── Libs/                           # Vendored libraries
+├── icons/                          # Pin icons (PetIcons/32x32); petFamilies/ is unused
+├── scrapper/                       # Python data pipeline, reference tables, generated outputs
+├── scripts/                        # Staging and Lua test runner
+├── tests/                          # Lua tests; tests/python/ for the pipeline
+├── docs/                           # Runbook, in-game test script, CurseForge text, research, plans
+├── spec-interview/                 # Spec, plan and record of the 2026-11 improvement cycle
+├── wiki/                           # CodeWiki knowledge base (raw/ is immutable)
+└── .planning/                      # GSD planning artifacts and this codebase map
 ```
+
+Root documents: `AGENTS.md` (agent guidance; `CLAUDE.md` imports it), `RTK.md`, `readme.md`, `important-readme.md` (library update procedure), `REVIEW.md` and `research.md` (older review and research notes).
+
+Leftovers not loaded by the TOC: `Data.lua.bak`, `GiuiceHunterPets.zip`, `scrapper/Data.lua`, `docs/outdated.tar.gz`, `package-lock.json`.
 
 ## Directory Purposes
 
-**Repository root:**
-- Purpose: Contains the installable WoW addon runtime files that are loaded by `GiuiceHunterPets.toc`.
-- Contains: Root `.lua` runtime modules, `GiuiceHunterPets.xml`, `GiuiceHunterPets.toc`, addon assets, documentation, and package metadata.
-- Key files: `GiuiceHunterPets.toc`, `GiuiceHunterPets.lua`, `Data.lua`, `GiuiceWorldMapButton.lua`, `GiuiceTooltipEnhancement.lua`
+**`locales/`:** `ghp-enUS.lua` (base), `ghp-ptBR.lua` (complete), `ghp-esES.lua` (empty stub, falls back to English), loaded through `locales.xml`.
 
-**`locales/`:**
-- Purpose: Defines AceLocale translations loaded by `locales/locales.xml`.
-- Contains: Locale-specific Lua files and XML loader.
-- Key files: `locales/locales.xml`, `locales/ghp-enUS.lua`, `locales/ghp-ptBR.lua`, `locales/ghp-esES.lua`
+**`Libs/`:** LibStub, CallbackHandler-1.0, AceLocale-3.0, LibDataBroker-1.1, LibDBIcon-1.0, HereBeDragons (2.0 + Pins). Paths must match the TOC.
 
-**`Libs/`:**
-- Purpose: Vendored WoW addon libraries loaded explicitly from `GiuiceHunterPets.toc`.
-- Contains: LibStub, CallbackHandler, AceLocale, LibDataBroker, LibDBIcon, HereBeDragons, and library metadata/tests.
-- Key files: `Libs/LibStub/LibStub.lua`, `Libs/CallbackHandler-1.0/CallbackHandler-1.0.lua`, `Libs/AceLocale-3.0/AceLocale-3.0.lua`, `Libs/LibDataBroker-1.1/LibDataBroker-1.1.lua`, `Libs/LibDBIcon-1.0/LibDBIcon-1.0.lua`, `Libs/HereBeDragons/HereBeDragons-2.0.lua`, `Libs/HereBeDragons/HereBeDragons-Pins-2.0.lua`
-
-**`icons/`:**
-- Purpose: Stores addon texture assets for family/map pin rendering.
-- Contains: BLP family icons and source image assets.
-- Key files: `icons/PetIcons/32x32/HighLight.blp`, `icons/PetIcons/32x32/Spirit Beast.blp`, `icons/petFamilies/Cat.blp`
+**`icons/`:** `icons/PetIcons/32x32/<FamilyName>.blp` and `HighLight.blp`. Only families listed in `PET_ICON_FAMILIES` (`GiuiceWorldMapButton.lua`) use their file; others use `Interface\Icons\Ability_Hunter_BeastTaming`.
 
 **`scrapper/`:**
-- Purpose: Holds the Python data refresh pipeline and generated/supporting source data.
-- Contains: CLI orchestration, source parsing, cache management, record normalization, Lua exporting, old scraper artifacts, generated reports, JSON/source data, and a SQLite database.
-- Key files: `scrapper/refresh_data.py`, `scrapper/source_cache.py`, `scrapper/wowhead_source.py`, `scrapper/data_records.py`, `scrapper/lua_export.py`, `scrapper/generated/Data.sample.lua`
+- Current pipeline: `refresh_data.py` (CLI, `agent-browser` or python backend), `refresh_data_v_fast.py` (CLI with `FastFetcher`; recommended), `wowhead_source.py` / `wowhead_source_v_fast.py` (URLs, fetchers, Listview and `g_mapperData` extraction), `source_cache.py` (HTML cache and manifest), `data_records.py` (record dataclasses), `existing_pet_data.py` (loads the shipped `Data.lua` as fallback), `area_map_resolver.py` (area ID to uiMapID, instance names), `lua_export.py` (export and validation).
+- `reference/blizzard/`: trimmed UiMap, UiMapAssignment, AreaTable and Map CSVs plus `manifest.json` (build 12.1.5.70783).
+- `families_data.lua`: source of `FamilyData.lua`.
+- Legacy, not used by the current pipeline: `hunterpets.py`, `hunterpets.ipynb`, `wow_pets.db`, `hunter_pets.lua`, `zones.json`, `zones.lua`, `pet_families.json`, `Data.lua`.
 
-**`scrapper/generated/`:**
-- Purpose: Stores refresh outputs, blocker reports, validation reports, sample generated Lua, cache manifest, and cached source pages when collection runs.
-- Contains: Generated Lua samples and markdown reports.
-- Key files: `scrapper/generated/Data.sample.lua`, `scrapper/generated/pet-refresh-blockers.md`, `scrapper/generated/pet-skipped.md`, `scrapper/generated/stable-master-blockers.md`
+**`scrapper/generated/`:** candidates (`Data.candidate.lua`, `Data.area-resolved.candidate.lua`, `StableMastersData.lua`, `StableMastersData.area-resolved.candidate.lua`, `Data.sample.lua`) and reports (`pet-fallback.md`, `pet-skipped.md`, `pet-scraper-vs-baseline-diff.md`, `stable-master-skipped.md`, `area-resolution-report.md`, `stable-master-area-resolution.md`; `pet-area-resolution.md` and blocker / validation-error files appear after the corresponding build). `cache/` and `refresh-manifest.json` are git-ignored. The two area-resolved candidates are the files promoted to the root `Data.lua` and `StableMastersData.lua`.
 
-**`tests/`:**
-- Purpose: Contains direct tests for pure Lua helpers and Python refresh/export modules.
-- Contains: Root Lua test scripts and Python `unittest` files under `tests/python/`.
-- Key files: `tests/map_pet_index_test.lua`, `tests/stable_list_state_test.lua`, `tests/python/test_refresh_data_cache.py`, `tests/python/test_source_cache.py`, `tests/python/test_data_records.py`, `tests/python/test_lua_export.py`, `tests/python/test_wowhead_source.py`
+**`scripts/`:** `stage-addon.ps1` (Windows, mirrors runtime files into the AddOns folder), `stage-addon.sh` (bash + rsync; `--stage` for a clean copy), `run-lua-tests.ps1`.
 
-**`docs/`:**
-- Purpose: Project planning, runbook, research, and superpowers planning artifacts.
-- Contains: Research markdown, phase plans, specs, and archived/outdated material.
-- Key files: `docs/PLAN.md`, `docs/research/data-refresh-runbook.md`, `docs/research/hunter-pet-and-stable-master-data-sources.md`, `docs/superpowers/plans/2026-04-29-resumable-data-refresh-pipeline.md`
+**`tests/`:** `family_data_test.lua`, `locale_parity_test.lua`, `map_pet_index_test.lua`, `pet_finder_test.lua`, `settings_defaults_test.lua`, `stable_list_state_test.lua`, `stable_master_index_test.lua`, `stable_master_pins_settings_test.lua`, `unit_tooltip_test.lua`; `tests/python/`: `test_area_map_resolver.py`, `test_data_records.py`, `test_lua_export.py`, `test_refresh_data_cache.py`, `test_source_cache.py`, `test_wowhead_source.py`; `tests/python/fixtures/`: `pet_area_records_b381999.lua`, `stable_master_area_records_b381999.lua` (pre-resolution records for the resolver tests).
 
-**`.planning/`:**
-- Purpose: GSD workflow state and generated codebase intelligence.
-- Contains: Planning artifacts and codebase map documents.
-- Key files: `.planning/codebase/ARCHITECTURE.md`, `.planning/codebase/STRUCTURE.md`
+**`docs/`:** `research/data-refresh-runbook.md` (pipeline runbook, Portuguese), `in-game-test-script.md`, `desc-curse.md`, `research/` and `plans/` notes, dated `superpowers/` plans and specs (historical).
 
 ## Key File Locations
 
-**Entry Points:**
-- `GiuiceHunterPets.toc`: Primary WoW addon entry point and load-order declaration.
-- `GiuiceHunterPets.lua`: Main addon initialization on `ADDON_LOADED` and `/hunterpets` slash command.
-- `GiuiceWorldMapButton.lua`: Map/minimap pin initialization on file load and `ADDON_LOADED`.
-- `GiuiceTooltipEnhancement.lua`: Tooltip post-call initialization on `PLAYER_LOGIN`.
-- `GiuiceBattlePets.lua`: Separate `/petlist` battle-pet prototype entry point.
-- `scrapper/refresh_data.py`: Python CLI entry point for source collection and generated data builds.
+**Entry points:** `GiuiceHunterPets.toc`; `GiuiceHunterPets.lua` (`ADDON_LOADED`, `/hunterpets`); `GiuiceWorldMapButton.lua` and `StableMasterPins.lua` (map hooks and zone events); `GiuiceTooltipEnhancement.lua` (`PLAYER_LOGIN`); `python -m scrapper.refresh_data_v_fast` / `scrapper.refresh_data` / `scrapper.area_map_resolver`.
 
-**Configuration:**
-- `GiuiceHunterPets.toc`: Addon metadata, saved variables, library paths, and module order.
-- `Settings.lua`: Runtime settings category, settings defaults, and setting callbacks.
-- `SavedVars.lua`: Shared `GHP_SavedVars` default table.
-- `package-lock.json`: Minimal npm lock metadata, no active frontend app structure detected.
-- `AGENTS.md`: Repository behavior instructions for coding agents.
-
-**Core Logic:**
-- `StablePetList.lua`: Stable data state, search filtering, and ability aggregation.
-- `MapPetIndex.lua`: Zone index, filtering by pin setting, and tameable creature index.
-- `GiuiceHunterPets.lua`: Main stable UI construction, list refresh, detail rendering, and minimap launcher.
-- `GiuiceHunterPetListItemMixin.lua`: List-item, active-pet, and secondary-pet mixin behavior.
-- `GiuiceWorldMapButton.lua`: HereBeDragons world map and minimap pin behavior.
-- `GiuiceTooltipEnhancement.lua`: Unit tooltip enhancement behavior.
-- `Localization.lua`: Exotic-family localized lookup.
-
-**Data:**
-- `Data.lua`: Runtime family metadata and pet-by-zone table consumed by map and tooltip code.
-- `scrapper/generated/Data.sample.lua`: Generated sample shape for `GHP.pet_by_zones`.
-- `scrapper/pet_families.json`: Source/support data for pet families.
-- `scrapper/zones.json`: Source/support data for zones.
-- `scrapper/wow_pets.db`: SQLite data artifact used by legacy scraper code.
-
-**Data Pipeline:**
-- `scrapper/refresh_data.py`: Command dispatcher, collection flow, build flow, source validation, blocker report writing.
-- `scrapper/source_cache.py`: HTML cache and manifest persistence.
-- `scrapper/wowhead_source.py`: Wowhead URL builders and JavaScript data extraction.
-- `scrapper/data_records.py`: Dataclass record shapes and row-to-record conversion.
-- `scrapper/lua_export.py`: Lua table string export and final record validation.
-- `scrapper/hunterpets.py`: Legacy Playwright/SQLite scraper implementation; keep separate from the current cache-first pipeline.
-
-**Testing:**
-- `tests/map_pet_index_test.lua`: Tests `MapPetIndex.lua` outside WoW.
-- `tests/stable_list_state_test.lua`: Tests `StablePetList.lua` outside WoW.
-- `tests/python/test_refresh_data_cache.py`: Tests resumable source cache and refresh failure behavior.
-- `tests/python/test_source_cache.py`: Tests `scrapper/source_cache.py`.
-- `tests/python/test_wowhead_source.py`: Tests `scrapper/wowhead_source.py`.
-- `tests/python/test_data_records.py`: Tests `scrapper/data_records.py`.
-- `tests/python/test_lua_export.py`: Tests `scrapper/lua_export.py`.
-
-## Naming Conventions
-
-**Files:**
-- Root runtime Lua files use PascalCase or addon-prefixed names: `GiuiceHunterPets.lua`, `GiuiceWorldMapButton.lua`, `StablePetList.lua`, `MapPetIndex.lua`.
-- XML template file matches the addon name: `GiuiceHunterPets.xml`.
-- Locale files use `ghp-<locale>.lua`: `locales/ghp-enUS.lua`, `locales/ghp-ptBR.lua`, `locales/ghp-esES.lua`.
-- Python modules use snake_case: `scrapper/refresh_data.py`, `scrapper/source_cache.py`, `scrapper/data_records.py`.
-- Python tests use `test_*.py`: `tests/python/test_refresh_data_cache.py`.
-- Lua tests use feature names ending in `_test.lua`: `tests/map_pet_index_test.lua`, `tests/stable_list_state_test.lua`.
-
-**Directories:**
-- Vendored libraries keep upstream-style names under `Libs/`: `Libs/LibDBIcon-1.0/`, `Libs/HereBeDragons/`.
-- Addon textures are grouped by usage/family under `icons/`: `icons/PetIcons/32x32/`, `icons/petFamilies/`.
-- Python refresh code lives under `scrapper/`; generated refresh outputs live under `scrapper/generated/`; tests live under `tests/` and `tests/python/`.
+**Configuration:** `GiuiceHunterPets.toc`, `Settings.lua`, `.vscode/settings.json`.
 
 ## Where to Add New Code
 
-**New Stable-List Behavior:**
-- Primary code: `StablePetList.lua` for pure state/filtering logic; `GiuiceHunterPets.lua` for frame creation, event handling, and WoW API calls.
-- Tests: `tests/stable_list_state_test.lua` for pure Lua helper behavior.
-
-**New Pet Row or Active Pet UI:**
-- Primary code: `GiuiceHunterPets.xml` for reusable frame layout; `GiuiceHunterPetListItemMixin.lua` for behavior.
-- Caller code: `GiuiceHunterPets.lua` for creating or refreshing instances.
-- Tests: Prefer extracting pure logic into `StablePetList.lua` and testing in `tests/stable_list_state_test.lua`.
-
-**New Map or Minimap Pin Behavior:**
-- Primary code: `GiuiceWorldMapButton.lua` for WoW map/minimap integration.
-- Shared filtering/indexing: `MapPetIndex.lua`.
-- Tests: `tests/map_pet_index_test.lua` for pure index/filter logic.
-
-**New Tooltip Behavior:**
-- Primary code: `GiuiceTooltipEnhancement.lua`.
-- Shared lookup data: `Localization.lua`, `MapPetIndex.lua`, and `Data.lua`.
-- Tests: Keep WoW API-free helpers in a pure module before adding Lua tests under `tests/`.
-
-**New Addon Setting:**
-- Primary code: `Settings.lua`.
-- Runtime consumer: Expose a callback or read setting value from the module that owns the behavior, following `GHP.OnWorldMapPinsSettingChanged` and `GHP.OnMinimapPinsSettingChanged` in `GiuiceWorldMapButton.lua`.
-- Manifest changes: Update `GiuiceHunterPets.toc` only if a new file is added.
-
-**New Generated Data Field:**
-- Source parsing and validation: `scrapper/refresh_data.py` and `scrapper/wowhead_source.py`.
-- Record shape: `scrapper/data_records.py`.
-- Lua output: `scrapper/lua_export.py`.
-- Runtime consumer: `Data.lua` consumers such as `GiuiceWorldMapButton.lua` or `GiuiceTooltipEnhancement.lua`.
-- Tests: `tests/python/test_data_records.py`, `tests/python/test_lua_export.py`, and `tests/python/test_refresh_data_cache.py`.
-
-**New Refresh Pipeline Command:**
-- CLI wiring: `scrapper/refresh_data.py`.
-- Shared cache behavior: `scrapper/source_cache.py`.
-- Tests: `tests/python/test_refresh_data_cache.py` and focused tests under `tests/python/`.
-
-**Utilities:**
-- Shared Lua helpers: `StablePetList.lua` or `MapPetIndex.lua` when logic is pure and testable.
-- WoW API helpers: Keep near the owning runtime module in `GiuiceHunterPets.lua`, `GiuiceWorldMapButton.lua`, or `GiuiceTooltipEnhancement.lua`.
-- Python helpers: Add to the focused module in `scrapper/`; avoid broad utility modules unless multiple modules already need the behavior.
+- **Stable list behaviour:** pure logic in `StablePetList.lua` (test in `tests/stable_list_state_test.lua`); frames and WoW calls in `GiuiceHunterPets.lua`.
+- **Rows and active-pet UI:** layout in `GiuiceHunterPets.xml`, behaviour in `GiuiceHunterPetListItemMixin.lua`.
+- **Pet finder:** search logic in `PetFinder.lua` (`tests/pet_finder_test.lua`); UI in `PetFinderView.lua`; map opening in `GHP.ShowPetOnMap` (`GiuiceWorldMapButton.lua`).
+- **Pet pins:** pure filtering/grouping in `MapPetIndex.lua` (`tests/map_pet_index_test.lua`); rendering in `GiuiceWorldMapButton.lua`.
+- **Stable master pins:** `StableMasterIndex.lua`, `StableMasterPins.lua` (`tests/stable_master_*_test.lua`).
+- **Tooltip lines:** `GiuiceTooltipEnhancement.lua` (`tests/unit_tooltip_test.lua`).
+- **Settings:** `Settings.lua` defaults and controls (`tests/settings_defaults_test.lua`); the owning module exposes the callback.
+- **Strings:** keys in `locales/ghp-enUS.lua` and `locales/ghp-ptBR.lua` (`tests/locale_parity_test.lua`).
+- **New runtime file:** add it to `GiuiceHunterPets.toc` in the right position.
+- **Generated data fields:** `scrapper/data_records.py`, `scrapper/wowhead_source.py`, `scrapper/lua_export.py`, `scrapper/existing_pet_data.py`; tests under `tests/python/`.
+- **Area resolution rules:** `scrapper/area_map_resolver.py` (`tests/python/test_area_map_resolver.py`).
 
 ## Special Directories
 
-**`Libs/`:**
-- Purpose: Vendored third-party WoW addon libraries.
-- Generated: No.
-- Committed: Yes.
-
-**`icons/`:**
-- Purpose: Runtime BLP texture assets for addon iconography and map pins.
-- Generated: No.
-- Committed: Yes.
-
-**`scrapper/generated/`:**
-- Purpose: Generated Lua samples, refresh blocker reports, skipped records, validation reports, source cache, and manifest files.
-- Generated: Yes.
-- Committed: Partially. Existing sample/report files are present; cache files and manifests should be treated as generated refresh artifacts.
-
-**`scrapper/__pycache__/` and `tests/python/__pycache__/`:**
-- Purpose: Python bytecode cache files.
-- Generated: Yes.
-- Committed: No new code should depend on these files.
-
-**`docs/`:**
-- Purpose: Human planning, research, and runbook context.
-- Generated: Mixed. GSD/superpowers workflow files are authored planning artifacts.
-- Committed: Yes.
-
-**`.planning/`:**
-- Purpose: GSD workflow metadata and codebase intelligence.
-- Generated: Yes.
-- Committed: Project-dependent; mapper outputs are written here for other GSD commands.
+| Directory | Generated | Committed |
+|---|---|---|
+| `Libs/` | No (vendored) | Yes |
+| `icons/` | No | Yes |
+| `scrapper/reference/blizzard/` | Trimmed exports | Not yet (untracked on 2026-11-10) |
+| `scrapper/generated/` | Yes | Partly (cache and manifest ignored) |
+| `scrapper/__pycache__/`, `tests/python/__pycache__/` | Yes | Some `.pyc` files are tracked |
+| `wiki/raw/` | No | Yes; immutable sources |
+| `.planning/` | Mapper output and GSD state | Yes |
 
 ---
 
-*Structure analysis: 2026-04-29*
+*Structure analysis: 2026-11-10*

@@ -9,8 +9,15 @@ import time
 from pathlib import Path
 from typing import Any, Callable, TypeVar
 
+from scrapper.area_map_resolver import (
+    load_blizzard_tables,
+    resolve_pet_records,
+    resolve_stable_master_records,
+    write_report,
+)
 from scrapper.data_records import (
     PetRecord,
+    StableMasterRecord,
     build_pet_record,
     build_stable_master_record,
     source_family_rows,
@@ -417,6 +424,7 @@ def generate_pets(
                         diff_log.append(diff)
 
     records = _dedupe_records(records, fallback_log)
+    records = _resolve_area_ids(records, generated_dir)
 
     if not records:
         _write_pet_blockers(generated_dir, skipped or ["No pet records validated."])
@@ -439,6 +447,27 @@ def generate_pets(
     if diff_log:
         print(f"Logged {len(diff_log)} scraper-vs-baseline discrepancies for audit.")
     return 0
+
+
+def _resolve_area_ids(records: list[PetRecord], generated_dir: Path) -> list[PetRecord]:
+    """Map Wowhead area IDs (records with an empty zone_name) to uiMap IDs, or mark them as no map."""
+    tables = load_blizzard_tables()
+    records, outcomes = resolve_pet_records(records, tables)
+    write_report(generated_dir / "pet-area-resolution.md", outcomes, tables, len(outcomes))
+    return records
+
+
+def _resolve_stable_master_area_ids(
+    records: list[StableMasterRecord], generated_dir: Path
+) -> list[StableMasterRecord]:
+    """Same as ``_resolve_area_ids`` for stable masters (no coordinate check)."""
+    tables = load_blizzard_tables()
+    records, outcomes = resolve_stable_master_records(records, tables)
+    write_report(
+        generated_dir / "stable-master-area-resolution.md", outcomes, tables, len(outcomes),
+        "Stable master area ID resolution report",
+    )
+    return records
 
 
 def _dedupe_records(records: list[PetRecord], fallback_log: list[str]) -> list[PetRecord]:
@@ -616,6 +645,7 @@ def generate_stable_masters(
         _write_stable_master_blockers(generated_dir, skipped or ["No stable master records validated."])
         return 1
 
+    records = _resolve_stable_master_area_ids(records, generated_dir)
     errors = validate_stable_master_records(records)
     if errors:
         _write_stable_master_validation_errors(generated_dir, errors)

@@ -89,8 +89,11 @@ function GiuiceHunterPetListItemMixin:SetPetInfo(petInfo)
     self.Name:SetFontObject(GameFontHighlightMed2)
     self.Type:SetText(string.format("%s %s",
         petInfo.familyName,
-        petInfo.isExotic and "(Exotic)" or ""));
+        petInfo.isExotic and string.format("(%s)", STABLE_EXOTIC_TYPE_LABEL) or ""));
     self.Type:SetFontObject(GameFontNormalSmall2)
+    self.Level:SetText(petInfo.level and UNIT_LEVEL_TEMPLATE:format(petInfo.level) or "");
+    -- isActive is set by GHP.utils.MergeActiveAndStabledPets for pets in a call-pet slot
+    self.ActiveLabel:SetShown(petInfo.isActive == true);
 
     SetPortraitTextureFromCreatureDisplayIDFlipped(self.Portrait.Icon, petInfo.displayID);
     -- Update background based on specialization
@@ -128,7 +131,7 @@ function GiuiceHunterPetListItemMixin:OnEnter()
     GameTooltip:SetText(self.petInfo.name, 1, 1, 1)
     GameTooltip:AddLine(string.format("%s %s",
         self.petInfo.familyName,
-        self.petInfo.isExotic and "(Exotic)" or ""),
+        self.petInfo.isExotic and string.format("(%s)", STABLE_EXOTIC_TYPE_LABEL) or ""),
         1, 0.82, 0)
     GameTooltip:Show()
 end

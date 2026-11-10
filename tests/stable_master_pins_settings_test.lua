@@ -192,7 +192,11 @@ _G.C_Timer = {
 }
 
 _G.HBD_PINS_WORLDMAP_SHOW_WORLD = true
-_G.unpack = table.unpack
+-- Blizzard global strings (enUS values) used by the stable master tooltip
+_G.MINIMAP_TRACKING_STABLEMASTER = "Stable Master"
+_G.FACTION = "Faction"
+_G.FACTION_HORDE = "Horde"
+_G.unpack = unpack or table.unpack
 
 dofile("StableMasterPins.lua")
 

@@ -3,7 +3,7 @@ type: lesson
 id: LESSON-002
 title: Pipeline Pitfalls
 created: 2026-05-04
-updated: 2026-05-04
+updated: 2026-11-10
 tags: [lesson, issue]
 sources: [wiki/raw/specs/pipeline-pitfalls.md]
 confidence: high
@@ -24,7 +24,7 @@ When modifying the data refresh pipeline, adding new fallback logic, or extendin
 
 | # | Pitfall | Warning Sign | Prevention Strategy | Phase |
 |---|---------|--------------|---------------------|-------|
-| 1 | Shipped-baseline fallback records fail Lua export validation | Fallback rows have `zone_id == 0` or no valid coords | Drop missing/zero `zoneID`, salvage valid coordinate pairs, and drop a row only when no valid coordinates remain | 1 |
+| 1 | Shipped-baseline fallback records fail Lua export validation | Fallback rows have no `zoneID` field or no valid coords | Drop rows without a `zoneID` field, salvage valid coordinate pairs, and drop a row only when no valid coordinates remain. Since the area resolver, `zoneID = 0` is a valid no-map marker (instance name or unknown location): the loader keeps it and the validators accept it | 1 |
 | 2 | DB is accidentally treated as the authority | New work uses `scrapper/wow_pets.db` instead of production `Data.lua` as the fallback baseline | Keep `Data.lua` as the v1 trusted baseline; use DB only for optional comparison/audit until explicitly reviewed | 1 |
 | 3 | Fallback accidentally carries removed pets | Records appear for NPCs not listed in current Wowhead tameable rows | Use fallback only inside the current tameable-row loop | 2 |
 | 4 | Family classification drifts between baseline and Wowhead | Fallback record has historical family while current page lists a different one | Override fallback family with current Wowhead family and log the recovery | 2 |

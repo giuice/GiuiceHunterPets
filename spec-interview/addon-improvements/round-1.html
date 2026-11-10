@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE - Spec interview round (HTML fallback path).
+
+  Runtime use:
+  1. Copy this file to spec-interview/<slug>/round-N.html.
+  2. Set round and topic in collect().
+  3. Replace QUESTIONS with the round's real questions.
+     - multi: false renders radio buttons; multi: true renders checkboxes.
+     - Options are [key, label, recommended(bool), short-reason].
+     - Mark exactly one recommended option unless none is sensible.
+     - Every question automatically gets an Other / note textarea.
+  4. Keep copy/download logic intact. It emits
+     { "round": N, "topic": "...", "answers": [{"id":"...","selected":[],"note":""}] }.
+
+  The examples demonstrate both radio and checkbox questions. Replace them.
+  This file is self-contained and works without a network connection.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spec Interview - Round 1 / addon-improvements</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --card-2:#1f232c; --border:#2b303b;
+    --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea8fe; --accent-soft:#2a3b57; --ok:#3ddc97; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 120px; }
+  header h1 { font-size:1.5rem; margin:0 0 6px; }
+  header p { color:var(--muted); margin:0 0 8px; }
+  .hint { background:var(--accent-soft); border:1px solid var(--border); border-radius:10px;
+    padding:12px 16px; font-size:.92rem; margin:18px 0 28px; }
+  fieldset { border:1px solid var(--border); border-radius:12px; background:var(--card);
+    margin:0 0 20px; padding:18px 20px; }
+  legend { font-weight:600; padding:0 8px; font-size:1.02rem; }
+  .domain { font-size:.72rem; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted); margin:-4px 0 12px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:9px 11px;
+    border:1px solid transparent; border-radius:8px; cursor:pointer; transition:background .12s,border-color .12s; }
+  .opt:hover { background:var(--card-2); }
+  .opt:focus-within { border-color:var(--accent); outline:2px solid var(--accent); outline-offset:1px; }
+  .opt input { margin-top:4px; accent-color:var(--accent); width:16px; height:16px; flex:none; }
+  .rec { color:var(--ok); font-size:.78rem; font-weight:600; margin-left:6px; }
+  .reason { color:var(--muted); }
+  textarea { width:100%; margin-top:12px; background:var(--card-2); color:var(--text);
+    border:1px solid var(--border); border-radius:8px; padding:9px 11px; font:inherit; resize:vertical; min-height:44px; }
+  textarea:focus, button:focus { outline:2px solid var(--accent); outline-offset:2px; }
+  .note-label { font-size:.8rem; color:var(--muted); display:block; margin-top:12px; }
+  .bar { position:fixed; bottom:0; left:0; right:0; background:rgba(15,17,21,.92);
+    backdrop-filter:blur(6px); border-top:1px solid var(--border); padding:14px 20px;
+    display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap; }
+  button { font:inherit; font-weight:600; cursor:pointer; border-radius:9px; padding:11px 20px; border:1px solid var(--border); }
+  .primary { background:var(--accent); color:#0b1020; border-color:var(--accent); }
+  .primary:hover { filter:brightness(1.08); }
+  .ghost { background:transparent; color:var(--text); }
+  .ghost:hover { background:var(--card-2); }
+  #status { color:var(--ok); font-size:.9rem; min-height:1.2em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Spec Interview - Round 1</h1>
+    <p>GiuiceHunterPets: melhorias (rodada 1)</p>
+  </header>
+  <div class="hint">
+    Escolha a opção que melhor se encaixa. <strong>Toda pergunta tem um campo de texto livre</strong>: use para escrever sua própria resposta, ajustar a opção ou explicar. Ao terminar, clique em <strong>Copy answers</strong> e cole o bloco no chat.
+  </div>
+  <form id="form"></form>
+  <div class="bar">
+    <button type="button" class="primary" onclick="copyAnswers()">Copy answers</button>
+    <button type="button" class="ghost" onclick="downloadAnswers()">Download answers.json</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+</div>
+<script>
+const QUESTIONS = [
+  {
+    "id": "q1",
+    "domain": "Objetivo",
+    "multi": false,
+    "title": "Qual é o objetivo principal deste ciclo de melhorias?",
+    "options": [
+      [
+        "A",
+        "Ser o melhor addon para achar e colecionar pets domáveis: mapa + saber o que já tenho",
+        true,
+        "é o espaço que nenhum addon mantido ocupa hoje (pins de todos os domáveis + filtro de já domados + famílias)"
+      ],
+      [
+        "B",
+        "Só robustez: corrigir dados e polir o que já existe",
+        false,
+        "menor risco, mas nenhuma novidade visível para o usuário"
+      ],
+      [
+        "C",
+        "Detecção em tempo real no estilo RareScanner (alertas de domáveis raros)",
+        false,
+        "chamativo, mas sobrepõe RareScanner/SilverDragon, que já fazem isso bem"
+      ],
+      [
+        "D",
+        "Gerenciamento de estábulo (organizar, times, favoritos)",
+        false,
+        "o concorrente mais próximo (Hunter Pet Stable Management) já é forte nisso"
+      ]
+    ]
+  },
+  {
+    "id": "q2",
+    "domain": "Usuários",
+    "multi": false,
+    "title": "Para quem estamos construindo?",
+    "options": [
+      [
+        "A",
+        "Hunters de retail em qualquer nível, inclusive iniciantes, que querem achar e colecionar pets",
+        true,
+        "é o público dos comentários do CurseForge"
+      ],
+      [
+        "B",
+        "Colecionadores avançados (raros, spirit beasts, visuais únicos)",
+        false,
+        "prioriza raros e visuais; menos foco em pets comuns"
+      ],
+      [
+        "C",
+        "Principalmente uso pessoal seu; o público é secundário",
+        false,
+        "permite cortar localização e polimento"
+      ]
+    ]
+  },
+  {
+    "id": "q3",
+    "domain": "Escopo / obrigatório",
+    "multi": true,
+    "title": "Quais melhorias entram neste ciclo como OBRIGATÓRIAS? (pacote que eu recomendo: A, B, D, E, F, G; marque as que quiser)",
+    "options": [
+      [
+        "A",
+        "Pins do mapa que está sendo visto, não só da zona do personagem",
+        true,
+        "esforço P-M; hoje é a maior limitação do mapa"
+      ],
+      [
+        "B",
+        "Clicar num pin cria waypoint nativo (seta do jogo), sem depender do TomTom",
+        false,
+        "esforço P"
+      ],
+      [
+        "C",
+        "Um pin por pet, com os outros pontos de spawn ao interagir, e agrupamento de pins colados",
+        false,
+        "esforço M; resolve zonas com milhares de pins"
+      ],
+      [
+        "D",
+        "Saber o que já domei: filtro para esconder/marcar já domados e linha \"No seu estábulo\" no tooltip",
+        false,
+        "esforço M; pedido direto dos comentários; precisa confirmar no jogo se o estábulo informa o NPC de origem"
+      ],
+      [
+        "E",
+        "Filtro por várias famílias ao mesmo tempo (mapa e lista)",
+        false,
+        "esforço P; pedido direto dos comentários"
+      ],
+      [
+        "F",
+        "Corrigir no pipeline os registros com mapa errado (213 de 341 são corrigíveis automaticamente)",
+        false,
+        "esforço P-M; pins que hoje não aparecem ou aparecem no mapa errado"
+      ],
+      [
+        "G",
+        "Entrada no menu de addons do minimapa (addon compartment)",
+        false,
+        "esforço P; resolve o \"não acho como abrir\""
+      ],
+      [
+        "H",
+        "Alerta quando um domável raro/elite aparece por perto (via vinhetas do minimapa)",
+        false,
+        "esforço M; sobrepõe o RareScanner"
+      ],
+      [
+        "I",
+        "Aprender avistamentos em jogo e salvar: corrige posições e mapas localmente",
+        false,
+        "esforço M; é o que mantém o RareScanner sempre atualizado"
+      ],
+      [
+        "J",
+        "Exportar as correções aprendidas como texto para alimentar o pipeline de dados",
+        false,
+        "esforço M; só faz sentido com o item I"
+      ],
+      [
+        "K",
+        "Bestiário: buscar na janela principal pets que ainda NÃO tenho (nome, família, zona)",
+        false,
+        "esforço M-G; pedido dos comentários"
+      ],
+      [
+        "L",
+        "Dieta e habilidades da família no tooltip do pin (hoje a tabela não existe)",
+        false,
+        "esforço M"
+      ],
+      [
+        "M",
+        "Modelos 3D: preencher os displayId que faltam (94% estão zerados)",
+        false,
+        "esforço G; depende de raspar Wowhead, com risco de termos de uso"
+      ],
+      [
+        "N",
+        "Mostrar requisitos de doma no pin (exótico, tomo, raça, spec)",
+        false,
+        "esforço P-M"
+      ]
+    ]
+  },
+  {
+    "id": "q4",
+    "domain": "Escopo / fora",
+    "multi": true,
+    "title": "O que fica explicitamente FORA deste ciclo?",
+    "options": [
+      [
+        "A",
+        "Times de estábulo, organização e extras de gerenciamento",
+        true,
+        "caro e já atendido por concorrente"
+      ],
+      [
+        "B",
+        "Suporte a Classic",
+        false,
+        "o código depende de APIs só de retail"
+      ],
+      [
+        "C",
+        "A janela de battle pets (/petlist): remover do addon",
+        false,
+        "é código de experimento sem relação com hunter"
+      ],
+      [
+        "D",
+        "Compartilhar dados entre jogadores (guild/grupo) ou telemetria",
+        false,
+        "privacidade e complexidade"
+      ],
+      [
+        "E",
+        "Exigir outros addons (TomTom, HandyNotes)",
+        false,
+        "integrações só opcionais"
+      ]
+    ]
+  },
+  {
+    "id": "q5",
+    "domain": "Regra de negócio",
+    "multi": false,
+    "title": "O que conta como \"já domado\"?",
+    "options": [
+      [
+        "A",
+        "Tenho no estábulo um pet vindo daquele mesmo NPC",
+        false,
+        "exato, mas ignora que NPCs diferentes têm o mesmo visual"
+      ],
+      [
+        "B",
+        "Tenho no estábulo um pet com o mesmo visual (modelo)",
+        false,
+        "é o que o colecionador quer, mas 94% dos registros não têm modelo, então quase nada casaria hoje"
+      ],
+      [
+        "C",
+        "Qualquer um dos dois: mesmo NPC, ou mesmo visual quando o modelo é conhecido",
+        true,
+        "funciona já e melhora conforme os modelos forem preenchidos"
+      ]
+    ]
+  },
+  {
+    "id": "q6",
+    "domain": "Regra de negócio",
+    "multi": false,
+    "title": "\"Já domado\" vale por personagem ou pela conta?",
+    "options": [
+      [
+        "A",
+        "Por personagem: só o estábulo do hunter logado",
+        true,
+        "o estábulo é por personagem; simples e sem surpresa"
+      ],
+      [
+        "B",
+        "Pela conta: une os estábulos de todos os seus hunters que já logaram com o addon",
+        false,
+        "útil para quem tem vários hunters; fica desatualizado até logar em cada um"
+      ],
+      [
+        "C",
+        "Por personagem, com opção para ver a união da conta",
+        false,
+        "mais completo, mais trabalho"
+      ]
+    ]
+  },
+  {
+    "id": "q7",
+    "domain": "Regra de negócio",
+    "multi": false,
+    "title": "Como os pets já domados aparecem no mapa por padrão?",
+    "options": [
+      [
+        "A",
+        "Continuam visíveis, marcados (ícone esmaecido ou com um check), com opção para esconder",
+        true,
+        "nada some sem o usuário pedir"
+      ],
+      [
+        "B",
+        "Escondidos por padrão, com opção para mostrar",
+        false,
+        "mapa mais limpo, mas pode parecer que faltam dados"
+      ],
+      [
+        "C",
+        "Nada muda por padrão; marcar ou esconder é só opção",
+        false,
+        "mais conservador"
+      ]
+    ]
+  },
+  {
+    "id": "q8",
+    "domain": "Requisitos / mapa denso",
+    "multi": false,
+    "title": "Com o filtro \"todos os pets\", uma zona pode ter milhares de pins. Qual deve ser o padrão para instalações novas?",
+    "options": [
+      [
+        "A",
+        "Um pin por pet (os outros pontos de spawn aparecem ao interagir)",
+        true,
+        "mapa legível e leve; exige o item C da pergunta 3"
+      ],
+      [
+        "B",
+        "Manter um pin por coordenada, mas com padrão \"Raros e Elites\"",
+        false,
+        "sem mudança grande de código; o usuário comum vê menos pets"
+      ],
+      [
+        "C",
+        "Manter como está (todos os pets, um pin por coordenada)",
+        false,
+        "pode continuar pesado em zonas densas"
+      ]
+    ]
+  },
+  {
+    "id": "q9",
+    "domain": "Requisitos / alertas",
+    "multi": false,
+    "title": "Se houver alerta de domável por perto (agora ou depois), como ele deve ser?",
+    "options": [
+      [
+        "A",
+        "Discreto: mensagem no chat, som opcional e destaque do pin; só para raros/elites que ainda não tenho",
+        true,
+        "não compete com o RareScanner nem enche a tela"
+      ],
+      [
+        "B",
+        "Completo, estilo RareScanner: botão na tela com modelo 3D e macro de mirar",
+        false,
+        "mais trabalho e mais risco com as restrições de combate do Midnight"
+      ],
+      [
+        "C",
+        "Não quero alertas neste addon",
+        false,
+        "deixa isso para RareScanner/SilverDragon"
+      ]
+    ]
+  },
+  {
+    "id": "q10",
+    "domain": "Restrições / dados",
+    "multi": false,
+    "title": "De onde podem vir os dados?",
+    "options": [
+      [
+        "A",
+        "Pipeline atual (Wowhead) + tabelas da Blizzard (wago.tools) + APIs do jogo; nada do Petopia",
+        true,
+        "o Petopia proíbe cópia sem autorização por escrito"
+      ],
+      [
+        "B",
+        "O mesmo, e você pede autorização ao Petopia para usar dados de visuais",
+        false,
+        "abre a porta para \"visuais que faltam\", mas depende da resposta deles"
+      ],
+      [
+        "C",
+        "Parar de raspar: só APIs do jogo e o que o addon aprende em jogo",
+        false,
+        "zero risco de termos de uso, mas dados novos chegam devagar"
+      ]
+    ]
+  },
+  {
+    "id": "q11",
+    "domain": "Restrições / técnica",
+    "multi": false,
+    "title": "Podemos adicionar bibliotecas novas ao addon (por exemplo Ace3 para opções ou banco)?",
+    "options": [
+      [
+        "A",
+        "Não: só as bibliotecas que já estão em Libs/ e as APIs da Blizzard",
+        true,
+        "addon menor e menos coisa para manter a cada patch"
+      ],
+      [
+        "B",
+        "Sim, se simplificar bastante o código",
+        false,
+        "mais dependências para atualizar"
+      ]
+    ]
+  },
+  {
+    "id": "q12",
+    "domain": "Casos de borda",
+    "multi": true,
+    "title": "Quais comportamentos em situações-limite você confirma? (marque os que valem)",
+    "options": [
+      [
+        "A",
+        "Dentro de instâncias: nenhum pin, alerta ou linha de tooltip; zero erros",
+        true,
+        "é a restrição do Midnight"
+      ],
+      [
+        "B",
+        "Em combate: nada de janelas ou botões novos; no máximo mensagem no chat",
+        false,
+        ""
+      ],
+      [
+        "C",
+        "Estábulo não carregado (longe do mestre de estábulo): usar o último retrato salvo para \"já domados\"",
+        false,
+        ""
+      ],
+      [
+        "D",
+        "Pet sem mapa conhecido: sem pin, mas aparece na busca como \"local desconhecido\"",
+        false,
+        ""
+      ],
+      [
+        "E",
+        "Dados salvos de versão antiga: migrar sem perder configurações",
+        false,
+        ""
+      ],
+      [
+        "F",
+        "Não-hunters: o addon continua sem fazer nada",
+        false,
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "q13",
+    "domain": "Idioma",
+    "multi": false,
+    "title": "Idiomas da interface neste ciclo?",
+    "options": [
+      [
+        "A",
+        "Inglês + português (ptBR), com a estrutura pronta para outros; nomes de NPC e família vindos do cliente",
+        true,
+        "seu cliente é ptBR e você consegue revisar"
+      ],
+      [
+        "B",
+        "Inglês + ptBR + esES",
+        false,
+        "esES já tem arquivo, mas não há quem revise"
+      ],
+      [
+        "C",
+        "Só inglês por enquanto",
+        false,
+        "menos trabalho agora"
+      ]
+    ]
+  },
+  {
+    "id": "q14",
+    "domain": "Aceitação",
+    "multi": false,
+    "title": "Como validamos que está pronto?",
+    "options": [
+      [
+        "A",
+        "Roteiro de teste no jogo feito por você (cada requisito com um passo e o resultado esperado) + testes automáticos da lógica pura + checagem de sintaxe",
+        true,
+        "é o máximo possível sem automatizar o cliente"
+      ],
+      [
+        "B",
+        "Só roteiro de teste no jogo",
+        false,
+        "mais rápido, sem rede de segurança para regressões"
+      ],
+      [
+        "C",
+        "Você só olha o resultado final; eu decido os detalhes",
+        false,
+        "menos esforço seu, mais risco de desvio"
+      ]
+    ]
+  },
+  {
+    "id": "q15",
+    "domain": "Aceitação / personagens",
+    "multi": true,
+    "title": "Com quais personagens você consegue testar?",
+    "options": [
+      [
+        "A",
+        "O hunter novo de nível baixo",
+        true,
+        ""
+      ],
+      [
+        "B",
+        "Um hunter de nível alto com estábulo cheio",
+        false,
+        "necessário para validar \"já domados\" e a lista com rolagem"
+      ],
+      [
+        "C",
+        "Um hunter Beast Mastery (pets exóticos, slot secundário)",
+        false,
+        ""
+      ],
+      [
+        "D",
+        "Acesso a dungeon (Follower Dungeon serve) para testar instâncias",
+        false,
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "q16",
+    "domain": "Estratégia de testes",
+    "multi": false,
+    "title": "Testes automáticos: como trabalhar?",
+    "options": [
+      [
+        "A",
+        "Instalar um Lua 5.1 nesta máquina; lógica pura (filtros, índices, \"já domado\", migração) em módulos testáveis, com teste escrito a partir de cada critério de aceitação",
+        true,
+        "hoje não há interpretador Lua aqui e os testes existentes nunca rodam"
+      ],
+      [
+        "B",
+        "Sem instalar nada: só checagem de sintaxe e teste manual",
+        false,
+        "regressões só aparecem no jogo"
+      ]
+    ]
+  },
+  {
+    "id": "q17",
+    "domain": "Entrega",
+    "multi": false,
+    "title": "Como entregar?",
+    "options": [
+      [
+        "A",
+        "Primeiro publicar a correção do Midnight (o que já está feito) como 1.1; depois as melhorias em versões pequenas",
+        true,
+        "os usuários estão com o addon quebrado há meses"
+      ],
+      [
+        "B",
+        "Tudo junto numa versão grande",
+        false,
+        "atrasa a correção do Midnight"
+      ],
+      [
+        "C",
+        "Não publicar nada por enquanto; só desenvolvimento local",
+        false,
+        ""
+      ]
+    ]
+  }
+];
+
+const form = document.getElementById("form");
+QUESTIONS.forEach((q, i) => {
+  const fs = document.createElement("fieldset");
+  const type = q.multi ? "checkbox" : "radio";
+  let html = `<legend>${i + 1}. ${q.title}</legend>`;
+  html += `<div class="domain">${q.domain}${q.multi ? " / multiple choice" : ""}</div>`;
+  q.options.forEach(([key, label, rec, reason]) => {
+    html += `<label class="opt"><input type="${type}" name="${q.id}" value="${key}">
+      <span><b>${key}.</b> ${label}${rec ? '<span class="rec">(Recommended)</span>' : ""}
+      ${reason ? ` - <span class="reason">${reason}</span>` : ""}</span></label>`;
+  });
+  html += `<label class="note-label" for="${q.id}-note">Other / note (write your own answer):</label>
+    <textarea id="${q.id}-note" placeholder="Write here if no option fits, or to add detail..."></textarea>`;
+  fs.innerHTML = html;
+  form.appendChild(fs);
+});
+
+function collect() {
+  return {
+    round: 1,          // set this round's number
+    topic: "addon-improvements", // set a short slug for this spec
+    answers: QUESTIONS.map(q => ({
+      id: q.id,
+      selected: [...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(el => el.value),
+      note: document.getElementById(`${q.id}-note`).value.trim()
+    }))
+  };
+}
+function copyAnswers() {
+  const data = JSON.stringify(collect(), null, 2);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(data).then(
+      () => setStatus("Copied! Paste the block into the chat."),
+      () => fallbackCopy(data)
+    );
+  } else {
+    fallbackCopy(data);
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); setStatus("Copied! Paste the block into the chat."); }
+  catch (e) { setStatus("Couldn't copy - use Download answers.json."); }
+  document.body.removeChild(ta);
+}
+function downloadAnswers() {
+  const r = collect().round;
+  const blob = new Blob([JSON.stringify(collect(), null, 2)], { type:"application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `answers-round-${r}.json`; a.click(); URL.revokeObjectURL(a.href);
+  setStatus("Downloaded answers file.");
+}
+function setStatus(msg) { document.getElementById("status").textContent = msg; }
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@ local addonName, GHP = ...
 -- Check for Hunter class first
 if (select(3, UnitClass("player")) ~= 3) then return end
 
+local L = LibStub("AceLocale-3.0"):GetLocale("GiuiceHunterPets")
+
 -- Beast creature type ID from UnitCreatureType's second return (locale independent)
 local CREATURE_TYPE_BEAST = 1
 
@@ -22,10 +24,6 @@ local function IsPlayerBeastMastery()
     return currentSpec == 1
 end
 
-local function IsExoticFamily(family)
-    return family and GHP.exoticFamilies[family] or false
-end
-
 -- Create frame for events
 local f = CreateFrame("Frame")
 
@@ -42,6 +40,9 @@ end
 -- Function to enhance tooltip
 local function EnhanceTooltip(tooltip, data)
     if tooltip ~= GameTooltip then return end
+
+    -- "Show pet info in unit tooltips" setting, read here so a change applies at once; only false turns it off
+    if GHP_SavedVars and GHP_SavedVars.tooltips == false then return end
 
     -- Get the unit directly from the tooltip (resolved from data.guid by Blizzard)
     local _, unit = tooltip:GetUnit()
@@ -65,42 +66,42 @@ local function EnhanceTooltip(tooltip, data)
     local _, creatureTypeID = UnitCreatureType(unit)
     if IsSecret(creatureTypeID) or creatureTypeID ~= CREATURE_TYPE_BEAST then return end
 
-    -- Get family information
-    local family = UnitCreatureFamily(unit)
-    if IsSecret(family) then return end
+    -- Get family information (the ID, not the localised name, decides exotic status)
+    local family, familyID = UnitCreatureFamily(unit)
+    if IsSecret(family) or IsSecret(familyID) then return end
 
     -- Check if the creature is in our tameable list
     local isTameable = IsInTameableList(creatureID)
 
-    -- Get classification
-    local classification = UnitClassification(unit)
+    -- Get classification as a readable label (GetClassificationLabel returns UNKNOWN for secret or unknown tokens)
+    local classificationLabel = GHP.GetClassificationLabel(UnitClassification(unit))
 
 
     -- Add our custom lines
     tooltip:AddLine(" ") -- Blank line for spacing
-    tooltip:AddLine("Hunter Pet Information:", 1, 0.82, 0)
-    tooltip:AddLine("Family: " .. (family or "Unknown"), 1, 1, 1)
-    tooltip:AddLine("Classification: " .. (classification or "normal"), 1, 1, 1)
+    tooltip:AddLine(L["UNIT_TOOLTIP_HEADER"], 1, 0.82, 0)
+    tooltip:AddLine(STABLE_PET_INFO_FAMILY_LABEL:format(family or UNKNOWN), 1, 1, 1)
+    tooltip:AddLine(L["UNIT_CLASSIFICATION"]:format(classificationLabel), 1, 1, 1)
 
-    local tameableText = "Tamable: "
+    local tameableValue
     if isTameable then
-        if IsExoticFamily(family) then
+        if GHP.IsExoticFamily(familyID) then
             if not IsPlayerBeastMastery() then
-                tameableText = tameableText .. "|cFFFFFF00Yes - Requires Beast Mastery|r"
+                tameableValue = "|cFFFFFF00" .. L["TAMEABLE_YES_REQUIRES_BM"] .. "|r"
             else
-                tameableText = tameableText .. "|cFF00FF00Yes (Exotic)|r"
+                tameableValue = "|cFF00FF00" .. L["TAMEABLE_YES_EXOTIC"] .. "|r"
             end
         else
-            tameableText = tameableText .. "|cFF00FF00Yes|r"
+            tameableValue = "|cFF00FF00" .. YES .. "|r"
         end
     else
-        tameableText = tameableText .. "|cFFFF0000No|r"
+        tameableValue = "|cFFFF0000" .. NO .. "|r"
     end
-    tooltip:AddLine(tameableText)
+    tooltip:AddLine(L["UNIT_TAMEABLE"]:format(tameableValue))
 
     -- Add creature ID if it exists
     if creatureID then
-        tooltip:AddLine("Creature ID: " .. creatureID, 0.7, 0.7, 0.7)
+        tooltip:AddLine(L["CREATURE_ID"]:format(creatureID), 0.7, 0.7, 0.7)
     end
 end
 

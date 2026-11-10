@@ -4,6 +4,7 @@ if UnitClass and select(3, UnitClass("player")) ~= 3 then
     return
 end
 
+local L = LibStub("AceLocale-3.0"):GetLocale("GiuiceHunterPets")
 
 local defaults = {
     worldMapPins = 1, -- Default to "All Pets Pins"
@@ -11,7 +12,9 @@ local defaults = {
     tooltips = true,
     minimapPins = true,
     position = nil,
-    minimap = { hide = false }
+    minimap = { hide = false },
+    searchMode = "name", -- Stable window search mode: "name", "family" or "level"
+    finderClass = "rareelite", -- Pet finder classification filter: "all", "rare", "elite" or "rareelite"
 }
 
 -- Fill keys missing from GHP_SavedVars (new install or a table saved by an older version)
@@ -44,7 +47,7 @@ GHP.category_id = category:GetID()
 
 
 do
-    local name = "Show Stable Master Pins"
+    local name = L["SETTING_STABLE_MASTER_PINS"]
     local variable = "GHP_StableMasterPins"
     local defaultValue = true
 
@@ -69,7 +72,7 @@ do
         SetValue
     )
 
-    local tooltip = "Enable or disable showing stable master pins on the world map and minimap"
+    local tooltip = L["SETTING_STABLE_MASTER_PINS_TOOLTIP"]
     setting:SetValueChangedCallback(function(setting, value)
         GHP.OnStableMasterPinsSettingChanged(setting, value)
     end)
@@ -77,20 +80,20 @@ do
 end
 
 do
-    local name = "Show Pet Pins on World Map"
+    local name = L["SETTING_WORLD_MAP_PINS"]
     local variable = "GHP_WorldMapPins"
     local variableKey = "worldMapPins"
     local defaultValue = 1
 
-    local tooltip = "Enable or disable showing tameable pet locations on the world map."
+    local tooltip = L["SETTING_WORLD_MAP_PINS_TOOLTIP"]
 
     local function GetOptions()
         local container = Settings.CreateControlTextContainer()
-        container:Add(1, "All Pet Pins")
-        container:Add(2, "Rare Pet Pins")
-        container:Add(3, "Elite Pet Pins")
-        container:Add(5, "Rare and Elite Pet Pins")
-        container:Add(4, "Disable Pet Pins")
+        container:Add(1, L["SETTING_PINS_ALL"])
+        container:Add(2, L["SETTING_PINS_RARE"])
+        container:Add(3, L["SETTING_PINS_ELITE"])
+        container:Add(5, L["SETTING_PINS_RARE_AND_ELITE"])
+        container:Add(4, L["SETTING_PINS_DISABLED"])
         return container:GetData()
     end
 
@@ -122,7 +125,7 @@ end
 
 do
     -- Minimap Pins checkbox
-    local name = "Show Pet Pins on Minimap"
+    local name = L["SETTING_MINIMAP_PINS"]
     local variable = "GHP_MinimapPins"
     local variableKey = "minimapPins"
     local variableTbl = GHP_SavedVars -- Pass the table here
@@ -157,12 +160,40 @@ do
     --     name,           -- Display name
     --     defaultValue)   -- Default value
 
-    local tooltip = "Enable or disable showing nearby tameable pets on the minimap"
+    local tooltip = L["SETTING_MINIMAP_PINS_TOOLTIP"]
     setting:SetValueChangedCallback(function(setting, value)
         GHP.OnMinimapPinsSettingChanged(setting, value)
     end)
     Settings.CreateCheckbox(category, setting, tooltip)
-    
+
+end
+
+do
+    -- Unit tooltip lines checkbox; the tooltip handler reads GHP_SavedVars.tooltips each time
+    local name = L["SETTING_UNIT_TOOLTIPS"]
+    local variable = "GHP_UnitTooltips"
+    local defaultValue = true
+
+    local function GetValue()
+        -- Only false turns the lines off (a missing or non-boolean value from an older version counts as on)
+        return GHP_SavedVars.tooltips ~= false
+    end
+
+    local function SetValue(value)
+        GHP_SavedVars.tooltips = value
+    end
+
+    local setting = Settings.RegisterProxySetting(category,
+        variable,
+        type(defaultValue),
+        name,
+        defaultValue,
+        GetValue,
+        SetValue
+    )
+
+    local tooltip = L["SETTING_UNIT_TOOLTIPS_TOOLTIP"]
+    Settings.CreateCheckbox(category, setting, tooltip)
 end
 
 -- Register the category

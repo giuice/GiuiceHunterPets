@@ -7,13 +7,13 @@ project: "GiuiceHunterPets"
 
 This index is the first file read by `codewiki query` before matched pages.
 
-> Last updated: 2026-05-07 | Total pages: 10
+> Last updated: 2026-11-10 | Total pages: 10
 
 ## Entities
 
-- [ENTITY-001: Stable Master Pins](entities/stable-master-pins.md) — Hunter-only stable master world map and minimap pins with independent data, index, renderer, settings, and HBD-Pins keys
-- [ENTITY-002: Pet Map Pins](entities/pet-map-pins.md) — Hunter-only tameable pet world map and minimap pins with classification filters and map indexes
-- [ENTITY-003: Addon Staging Script](entities/addon-staging-script.md) — Runtime-file staging and WoW AddOns sync helper for release checks
+- [ENTITY-001: Stable Master Pins](entities/stable-master-pins.md) — Hunter-only stable master world map and minimap pins with independent data, index, renderer, settings, and HBD-Pins keys; area-resolved placement and doubtful records
+- [ENTITY-002: Pet Map Pins](entities/pet-map-pins.md) — Hunter-only tameable pet world map and minimap pins: one pin per pet, classification filters, map indexes, `zoneID = 0` records never pinned
+- [ENTITY-003: Addon Staging Script](entities/addon-staging-script.md) — Runtime-file staging and WoW AddOns sync helpers (bash and PowerShell) for release checks
 
 ## Decisions
 
@@ -28,7 +28,7 @@ This index is the first file read by `codewiki query` before matched pages.
 
 ## Lessons
 
-- [LESSON-001: Data Refresh Pipeline Operations](lessons/data-refresh-pipeline.md) — Authority hierarchy, locked-in decisions, and operational commands for the data refresh pipeline
+- [LESSON-001: Data Refresh Pipeline Operations](lessons/data-refresh-pipeline.md) — Authority hierarchy, locked-in decisions, area resolution, and operational commands for the data refresh pipeline
 - [LESSON-002: Pipeline Pitfalls](lessons/pipeline-pitfalls.md) — 10 pitfalls with warning signs, prevention strategies, and phase mapping
 - [LESSON-003: Library Update Safety](lessons/library-update-safety.md) — Step-by-step process for updating vendored libraries without breaking the addon
 

@@ -1,0 +1,1968 @@
+ID,Name_lang,ParentUiMapID,System,Type,Flags
+1,Durotar,12,0,3,6
+2,Burning Blade Coven,1,0,5,0
+3,Tiragarde Keep,1,0,5,0
+4,Tiragarde Keep,1,0,5,0
+5,Skull Rock,1,0,5,0
+6,Dustwind Cave,1,0,5,0
+7,Mulgore,12,0,3,6
+8,Palemane Rock,7,0,5,0
+9,The Venture Co. Mine,7,0,5,0
+10,Northern Barrens,12,0,3,6
+11,Wailing Caverns,10,0,5,0
+12,Kalimdor,947,0,2,0
+13,Eastern Kingdoms,947,0,2,0
+14,Arathi Highlands,13,0,3,6
+15,Badlands,13,0,3,6
+16,Uldaman,15,0,5,0
+17,Blasted Lands,13,0,3,6
+18,Tirisfal Glades,13,0,3,6
+19,Scarlet Monastery Entrance,18,0,5,0
+20,Keeper's Rest,18,0,5,0
+21,Silverpine Forest,13,0,3,6
+22,Western Plaguelands,13,0,3,6
+23,Eastern Plaguelands,13,0,3,6
+24,Light's Hope Chapel,23,0,5,0
+25,Hillsbrad Foothills,13,0,3,6
+26,The Hinterlands,13,0,3,6
+27,Dun Morogh,13,0,3,6
+28,Coldridge Pass,27,0,5,0
+29,The Grizzled Den,27,0,5,0
+30,New Tinkertown,27,0,5,0
+31,Gol'Bolar Quarry,27,0,5,0
+32,Searing Gorge,13,0,3,6
+33,Blackrock Mountain,36,0,5,0
+34,Blackrock Mountain,36,0,5,0
+35,Blackrock Mountain,32,0,5,0
+36,Burning Steppes,13,0,3,6
+37,Elwynn Forest,13,0,3,6
+38,Fargodeep Mine,37,0,5,0
+39,Fargodeep Mine,37,0,5,0
+40,Jasperlode Mine,37,0,5,0
+41,Dalaran,42,0,5,0
+42,Deadwind Pass,13,0,3,6
+43,The Master's Cellar,42,0,5,0
+44,The Master's Cellar,42,0,5,0
+45,The Master's Cellar,42,0,5,0
+46,Karazhan Catacombs,42,0,5,0
+47,Duskwood,13,0,3,6
+48,Loch Modan,13,0,3,6
+49,Redridge Mountains,13,0,3,6
+50,Northern Stranglethorn,224,0,3,6
+51,Swamp of Sorrows,13,0,3,6
+52,Westfall,13,0,3,6
+53,Gold Coast Quarry,52,0,5,0
+54,Jangolode Mine,52,0,5,0
+55,The Deadmines,52,0,5,0
+56,Wetlands,13,0,3,6
+57,Teldrassil,12,0,3,6
+58,Shadowthread Cave,57,0,5,0
+59,Fel Rock,57,0,5,0
+60,Ban'ethil Barrow Den,57,0,5,0
+61,Ban'ethil Barrow Den,57,0,5,0
+62,Darkshore,12,0,3,6
+63,Ashenvale,12,0,3,6
+64,Thousand Needles,12,0,3,6
+65,Stonetalon Mountains,12,0,3,6
+66,Desolace,12,0,3,6
+67,Maraudon,66,0,5,0
+68,Maraudon,66,0,5,0
+69,Feralas,12,0,3,6
+70,Dustwallow Marsh,12,0,3,6
+71,Tanaris,12,0,3,6
+72,The Noxious Lair,71,0,5,0
+73,The Gaping Chasm,71,0,5,0
+74,Caverns of Time,71,0,5,0
+75,Caverns of Time,71,0,5,0
+76,Azshara,12,0,3,6
+77,Felwood,12,0,3,6
+78,Un'Goro Crater,12,0,3,6
+79,The Slithering Scar,78,0,5,0
+80,Moonglade,12,0,3,6
+81,Silithus,12,0,3,6
+82,Twilight's Run,81,0,5,0
+83,Winterspring,12,0,3,6
+84,Stormwind City,13,0,3,7
+85,Orgrimmar,12,0,3,7
+86,Orgrimmar,85,0,6,512
+87,Ironforge,13,0,3,6
+88,Thunder Bluff,12,0,3,6
+89,Darnassus,12,0,3,7
+90,Undercity,13,0,3,6
+91,Alterac Valley,25,0,6,0
+92,Warsong Gulch,10,0,6,0
+93,Arathi Basin,14,0,6,0
+94,Eversong Woods,13,0,3,6
+95,Ghostlands,13,0,3,6
+96,Amani Catacombs,95,0,5,0
+97,Azuremyst Isle,12,0,3,6
+98,Tides' Hollow,97,0,5,0
+99,Stillpine Hold,97,0,5,0
+100,Hellfire Peninsula,101,0,3,6
+101,Outland,946,0,2,0
+102,Zangarmarsh,101,0,3,6
+103,The Exodar,12,0,3,6
+104,Shadowmoon Valley,101,0,3,6
+105,Blade's Edge Mountains,101,0,3,6
+106,Bloodmyst Isle,12,0,3,6
+107,Nagrand,101,0,3,6
+108,Terokkar Forest,101,0,3,6
+109,Netherstorm,101,0,3,6
+110,Silvermoon City,13,0,3,6
+111,Shattrath City,101,0,3,6
+112,Eye of the Storm,109,0,6,0
+113,Northrend,947,0,2,0
+114,Borean Tundra,113,0,3,6
+115,Dragonblight,113,0,3,6
+116,Grizzly Hills,113,0,3,6
+117,Howling Fjord,113,0,3,6
+118,Icecrown,113,0,3,6
+119,Sholazar Basin,113,0,3,6
+120,The Storm Peaks,113,0,3,6
+121,Zul'Drak,113,0,3,6
+122,Isle of Quel'Danas,13,0,3,6
+123,Wintergrasp,113,0,3,6
+124,Plaguelands: The Scarlet Enclave,23,0,6,0
+125,Dalaran,127,0,4,0
+126,Dalaran,127,0,4,0
+127,Crystalsong Forest,113,0,3,6
+128,Strand of the Ancients,115,0,6,0
+129,The Nexus,114,0,4,0
+130,The Culling of Stratholme,71,0,4,0
+131,The Culling of Stratholme,130,0,4,0
+132,Ahn'kahet: The Old Kingdom,115,0,4,0
+133,Utgarde Keep,117,0,4,0
+134,Utgarde Keep,117,0,4,0
+135,Utgarde Keep,117,0,4,0
+136,Utgarde Pinnacle,117,0,4,0
+137,Utgarde Pinnacle,117,0,4,0
+138,Halls of Lightning,120,0,4,0
+139,Halls of Lightning,120,0,4,0
+140,Halls of Stone,120,0,4,0
+141,The Eye of Eternity,114,0,4,0
+142,The Oculus,114,0,6,0
+143,The Oculus,114,0,4,0
+144,The Oculus,114,0,4,0
+145,The Oculus,114,0,4,0
+146,The Oculus,114,0,4,0
+147,Ulduar,120,0,4,0
+148,Ulduar,147,0,4,0
+149,Ulduar,147,0,4,0
+150,Ulduar,147,0,4,0
+151,Ulduar,147,0,4,0
+152,Ulduar,147,0,4,0
+153,Gundrak,121,0,6,0
+154,Gundrak,121,0,4,0
+155,The Obsidian Sanctum,115,0,6,0
+156,Vault of Archavon,123,0,4,0
+157,Azjol-Nerub,115,0,4,0
+158,Azjol-Nerub,115,0,4,0
+159,Azjol-Nerub,115,0,4,0
+160,Drak'Tharon Keep,121,0,4,0
+161,Drak'Tharon Keep,121,0,4,0
+162,Naxxramas,115,0,4,0
+163,Naxxramas,115,0,4,0
+164,Naxxramas,115,0,4,0
+165,Naxxramas,115,0,4,0
+166,Naxxramas,115,0,4,0
+167,Naxxramas,115,0,4,0
+168,The Violet Hold,125,0,4,0
+169,Isle of Conquest,118,0,6,0
+170,Hrothgar's Landing,113,0,3,6
+171,Trial of the Champion,118,0,4,0
+172,Trial of the Crusader,118,0,4,0
+173,Trial of the Crusader,118,0,4,0
+174,The Lost Isles,948,0,3,6
+175,Kaja'mite Cavern,174,0,5,0
+176,Volcanoth's Lair,174,0,5,0
+177,Gallywix Labor Mine,174,0,5,0
+178,Gallywix Labor Mine,174,0,5,0
+179,Gilneas,13,0,6,6
+180,Emberstone Mine,179,0,5,0
+181,Greymane Manor,179,0,5,0
+182,Greymane Manor,179,0,5,0
+183,The Forge of Souls,118,0,4,0
+184,Pit of Saron,118,0,6,0
+185,Halls of Reflection,118,0,4,0
+186,Icecrown Citadel,118,0,4,0
+187,Icecrown Citadel,118,0,4,0
+188,Icecrown Citadel,118,0,4,0
+189,Icecrown Citadel,118,0,4,0
+190,Icecrown Citadel,118,0,4,0
+191,Icecrown Citadel,118,0,4,0
+192,Icecrown Citadel,118,0,4,0
+193,Icecrown Citadel,118,0,4,0
+194,Kezan,948,0,3,6
+195,Kaja'mine,194,0,5,0
+196,Kaja'mine,194,0,5,0
+197,Kaja'mine,194,0,5,0
+198,Mount Hyjal,12,0,3,6
+199,Southern Barrens,12,0,3,6
+200,The Ruby Sanctum,115,0,6,0
+201,Kelp'thar Forest,203,0,3,6
+202,Gilneas City,179,0,3,6
+203,Vashj'ir,13,0,3,6
+204,Abyssal Depths,203,0,3,6
+205,Shimmering Expanse,203,0,3,6
+206,Twin Peaks,241,0,6,0
+207,Deepholm,948,0,3,6
+208,Twilight Depths,207,0,5,0
+209,Twilight Depths,207,0,5,0
+210,The Cape of Stranglethorn,224,0,3,6
+213,Ragefire Chasm,85,0,4,0
+217,Ruins of Gilneas,13,0,3,6
+218,Ruins of Gilneas City,217,0,6,1
+219,Zul'Farrak,71,0,6,0
+220,The Temple of Atal'Hakkar,51,0,4,0
+221,Blackfathom Deeps,63,0,4,0
+222,Blackfathom Deeps,63,0,4,0
+223,Blackfathom Deeps,63,0,4,0
+224,Stranglethorn Vale,13,0,3,6
+225,The Stockade,84,0,4,0
+226,Gnomeregan,27,0,4,0
+227,Gnomeregan,27,0,4,0
+228,Gnomeregan,27,0,4,0
+229,Gnomeregan,27,0,4,0
+230,Uldaman,15,0,4,0
+231,Uldaman,15,0,4,0
+232,Molten Core,36,0,4,0
+233,Zul'Gurub,50,0,6,0
+234,Dire Maul,69,0,6,0
+235,Dire Maul,69,0,4,0
+236,Dire Maul,69,0,4,0
+237,Dire Maul,69,0,4,0
+238,Dire Maul,69,0,4,0
+239,Dire Maul,69,0,4,0
+240,Dire Maul,69,0,4,0
+241,Twilight Highlands,13,0,3,6
+242,Blackrock Depths,32,0,4,0
+243,Blackrock Depths,32,0,4,0
+244,Tol Barad,13,0,3,0
+245,Tol Barad Peninsula,13,0,3,0
+246,The Shattered Halls,100,0,4,0
+247,Ruins of Ahn'Qiraj,81,0,6,0
+248,Onyxia's Lair,70,0,4,0
+249,Uldum,12,0,3,6
+250,Blackrock Spire,36,0,4,0
+251,Blackrock Spire,36,0,4,0
+252,Blackrock Spire,36,0,4,0
+253,Blackrock Spire,36,0,4,0
+254,Blackrock Spire,36,0,4,0
+255,Blackrock Spire,36,0,4,0
+256,Auchenai Crypts,108,0,4,0
+257,Auchenai Crypts,108,0,4,0
+258,Sethekk Halls,108,0,4,0
+259,Sethekk Halls,108,0,4,0
+260,Shadow Labyrinth,108,0,4,0
+261,The Blood Furnace,100,0,4,0
+262,The Underbog,102,0,4,0
+263,The Steamvault,102,0,4,0
+264,The Steamvault,102,0,4,0
+265,The Slave Pens,102,0,4,0
+266,The Botanica,109,0,4,0
+267,The Mechanar,109,0,4,0
+268,The Mechanar,109,0,4,0
+269,The Arcatraz,109,0,4,0
+270,The Arcatraz,109,0,4,0
+271,The Arcatraz,109,0,4,0
+272,Mana-Tombs,108,0,4,0
+273,The Black Morass,75,0,6,0
+274,Old Hillsbrad Foothills,75,0,6,0
+275,The Battle for Gilneas,179,0,6,0
+276,The Maelstrom,948,0,3,6
+277,Lost City of the Tol'vir,249,0,6,0
+279,Wailing Caverns,10,0,4,0
+280,Maraudon,66,0,4,0
+281,Maraudon,66,0,4,0
+282,Baradin Hold,244,0,4,0
+283,Blackrock Caverns,36,0,4,0
+284,Blackrock Caverns,36,0,4,0
+285,Blackwing Descent,36,0,4,0
+286,Blackwing Descent,36,0,4,0
+287,Blackwing Lair,36,0,4,0
+288,Blackwing Lair,36,0,4,0
+289,Blackwing Lair,36,0,4,0
+290,Blackwing Lair,36,0,4,0
+291,The Deadmines,52,0,4,0
+292,The Deadmines,52,0,4,0
+293,Grim Batol,241,0,4,0
+294,The Bastion of Twilight,241,0,4,0
+295,The Bastion of Twilight,241,0,4,0
+296,The Bastion of Twilight,241,0,4,0
+297,Halls of Origination,249,0,4,0
+298,Halls of Origination,249,0,4,0
+299,Halls of Origination,249,0,4,0
+300,Razorfen Downs,64,0,4,0
+301,Razorfen Kraul,199,0,4,0
+302,Scarlet Monastery,18,0,4,0
+303,Scarlet Monastery,18,0,4,0
+304,Scarlet Monastery,18,0,4,0
+305,Scarlet Monastery,18,0,4,0
+306,Legacy of Scholomance,22,0,4,0
+307,Legacy of Scholomance,22,0,4,0
+308,Legacy of Scholomance,22,0,4,0
+309,Legacy of Scholomance,22,0,4,0
+310,Shadowfang Keep,21,0,4,0
+311,Shadowfang Keep,21,0,4,0
+312,Shadowfang Keep,21,0,4,0
+313,Shadowfang Keep,21,0,4,0
+314,Shadowfang Keep,21,0,4,0
+315,Shadowfang Keep,21,0,4,0
+316,Shadowfang Keep,21,0,4,0
+317,Stratholme,23,0,4,0
+318,Stratholme,23,0,4,0
+319,Ahn'Qiraj,81,0,4,0
+320,Ahn'Qiraj,81,0,4,0
+321,Ahn'Qiraj,81,0,4,0
+322,Throne of the Tides,204,0,4,0
+323,Throne of the Tides,204,0,4,0
+324,The Stonecore,207,0,4,0
+325,The Vortex Pinnacle,249,0,4,0
+327,Ahn'Qiraj: The Fallen Kingdom,12,0,6,2
+328,Throne of the Four Winds,249,0,4,0
+329,Hyjal Summit,75,0,6,0
+330,Gruul's Lair,105,0,4,0
+331,Magtheridon's Lair,100,0,4,0
+332,Serpentshrine Cavern,102,0,4,0
+333,Zul'Aman,95,0,6,0
+334,Tempest Keep,109,0,4,0
+335,Sunwell Plateau,122,0,4,0
+336,Sunwell Plateau,335,0,4,0
+337,Zul'Gurub,50,0,6,0
+338,Molten Front,198,0,6,0
+339,Black Temple,104,0,4,0
+340,Black Temple,339,0,4,0
+341,Black Temple,339,0,4,0
+342,Black Temple,339,0,4,0
+343,Black Temple,339,0,4,0
+344,Black Temple,339,0,4,0
+345,Black Temple,339,0,4,0
+346,Black Temple,339,0,4,0
+347,Hellfire Ramparts,100,0,4,0
+348,Magisters' Terrace,122,0,4,0
+349,Magisters' Terrace,122,0,4,0
+350,Karazhan,42,0,4,0
+351,Karazhan,42,0,4,0
+352,Karazhan,42,0,4,0
+353,Karazhan,42,0,4,0
+354,Karazhan,42,0,4,0
+355,Karazhan,42,0,4,0
+356,Karazhan,42,0,4,0
+357,Karazhan,42,0,4,0
+358,Karazhan,42,0,4,0
+359,Karazhan,42,0,4,0
+360,Karazhan,42,0,4,0
+361,Karazhan,42,0,4,0
+362,Karazhan,42,0,4,0
+363,Karazhan,42,0,4,0
+364,Karazhan,42,0,4,0
+365,Karazhan,42,0,4,0
+366,Karazhan,42,0,4,0
+367,Firelands,198,0,4,0
+368,Firelands,367,0,4,0
+369,Firelands,367,0,4,0
+370,The Nexus,114,0,4,0
+371,The Jade Forest,424,0,3,6
+372,Greenstone Quarry,371,0,5,0
+373,Greenstone Quarry,371,0,5,0
+374,The Widow's Wail,371,0,5,0
+375,Oona Kagu,371,0,5,0
+376,Valley of the Four Winds,424,0,3,6
+377,Cavern of Endless Echoes,376,0,5,0
+378,The Wandering Isle,947,0,6,2
+379,Kun-Lai Summit,424,0,3,6
+380,Howlingwind Cavern,379,0,5,0
+381,Pranksters' Hollow,379,0,5,0
+382,Knucklethump Hole,379,0,5,0
+383,The Deeper,379,0,5,0
+384,The Deeper,379,0,5,0
+385,Tomb of Conquerors,379,0,5,0
+386,Ruins of Korune,379,0,5,0
+387,Ruins of Korune,379,0,5,0
+388,Townlong Steppes,424,0,3,6
+389,Niuzao Temple,388,0,5,0
+390,Vale of Eternal Blossoms,424,0,3,6
+391,Shrine of Two Moons,390,0,5,0
+392,Shrine of Two Moons,390,0,5,0
+393,Shrine of Seven Stars,390,0,5,0
+394,Shrine of Seven Stars,390,0,5,0
+395,Guo-Lai Halls,390,0,5,0
+396,Guo-Lai Halls,390,0,5,0
+397,Eye of the Storm,109,0,6,0
+398,Well of Eternity,71,0,6,0
+399,Hour of Twilight,71,0,4,0
+400,Hour of Twilight,399,0,4,0
+401,End Time,71,0,4,0
+402,End Time,401,0,4,0
+403,End Time,401,0,4,0
+404,End Time,401,0,4,0
+405,End Time,401,0,4,0
+406,End Time,401,0,4,0
+407,Darkmoon Island,947,0,6,0
+408,Darkmoon Island,407,0,4,0
+409,Dragon Soul,71,0,4,0
+410,Dragon Soul,409,0,4,0
+411,Dragon Soul,409,0,4,0
+412,Dragon Soul,409,0,4,0
+413,Dragon Soul,409,0,4,0
+414,Dragon Soul,409,0,4,0
+415,Dragon Soul,409,0,4,0
+416,Dustwallow Marsh,70,0,6,0
+417,Temple of Kotmogu,390,0,6,0
+418,Krasarang Wilds,424,0,3,6
+419,Ruins of Ogudei,418,0,5,0
+420,Ruins of Ogudei,418,0,5,0
+421,Ruins of Ogudei,418,0,5,0
+422,Dread Wastes,424,0,3,6
+423,Silvershard Mines,224,0,4,0
+424,Pandaria,947,0,2,0
+425,Northshire,37,0,3,0
+426,Echo Ridge Mine,37,0,5,0
+427,Coldridge Valley,27,0,6,0
+428,Frostmane Hovel,27,0,5,0
+429,Temple of the Jade Serpent,371,0,4,0
+430,Temple of the Jade Serpent,371,0,4,0
+431,Scarlet Halls,18,0,4,0
+432,Scarlet Halls,18,0,4,0
+433,The Veiled Stair,424,0,3,6
+434,The Ancient Passage,379,0,5,0
+435,Scarlet Monastery,18,0,4,0
+436,Scarlet Monastery,18,0,4,0
+437,Gate of the Setting Sun,390,0,4,0
+438,Gate of the Setting Sun,390,0,4,0
+439,Stormstout Brewery,376,0,4,0
+440,Stormstout Brewery,376,0,4,0
+441,Stormstout Brewery,376,0,4,0
+442,Stormstout Brewery,376,0,4,0
+443,Shado-Pan Monastery,379,0,4,0
+444,Shado-Pan Monastery,443,0,4,0
+445,Shado-Pan Monastery,443,0,4,0
+446,Shado-Pan Monastery,443,0,4,0
+447,A Brewing Storm,371,0,6,0
+448,The Jade Forest,371,0,6,0
+449,Temple of Kotmogu,390,0,6,0
+450,Unga Ingoo,418,0,6,0
+451,Assault on Zan'vess,422,0,6,0
+452,Brewmoon Festival,379,0,6,0
+453,Mogu'shan Palace,390,0,4,0
+454,Mogu'shan Palace,390,0,4,0
+455,Mogu'shan Palace,390,0,4,0
+456,Terrace of Endless Spring,433,0,6,0
+457,Siege of Niuzao Temple,388,0,4,0
+458,Siege of Niuzao Temple,457,0,4,0
+459,Siege of Niuzao Temple,457,0,4,0
+460,Shadowglen,57,0,3,6
+461,Valley of Trials,1,0,3,6
+462,Camp Narache,7,0,3,6
+463,Echo Isles,1,0,3,6
+464,Spitescale Cavern,1,0,5,0
+465,Deathknell,18,0,3,6
+466,Night Web's Hollow,18,0,5,0
+467,Sunstrider Isle,94,0,3,6
+468,Ammen Vale,97,0,3,6
+469,New Tinkertown,27,0,3,6
+470,Frostmane Hold,27,0,5,0
+471,Mogu'shan Vaults,390,0,4,0
+472,Mogu'shan Vaults,390,0,4,0
+473,Mogu'shan Vaults,390,0,4,0
+474,Heart of Fear,422,0,4,0
+475,Heart of Fear,422,0,4,0
+476,Scholomance,22,0,4,0
+477,Scholomance,22,0,4,0
+478,Scholomance,22,0,4,0
+479,Scholomance,22,0,4,0
+480,Proving Grounds,379,0,4,0
+481,Crypt of Forgotten Kings,379,0,4,0
+482,Crypt of Forgotten Kings,379,0,4,0
+483,Dustwallow Marsh,70,0,6,0
+486,Krasarang Wilds,418,0,6,0
+487,A Little Patience,418,0,6,0
+488,Dagger in the Dark,433,0,6,0
+489,Dagger in the Dark,379,0,4,0
+490,Black Temple,104,0,4,0
+491,Black Temple,490,0,4,0
+492,Black Temple,490,0,4,0
+493,Black Temple,490,0,4,0
+494,Black Temple,490,0,4,0
+495,Black Temple,490,0,4,0
+496,Black Temple,490,0,4,0
+497,Black Temple,490,0,4,0
+498,Krasarang Wilds,418,0,6,0
+499,Deeprun Tram,84,0,4,0
+500,Deeprun Tram,84,0,4,0
+501,Dalaran,13,0,4,0
+502,Dalaran,13,0,4,0
+503,Brawl'gar Arena,85,0,4,0
+504,Isle of Thunder,424,0,3,6
+505,Lightning Vein Mine,504,0,5,0
+506,The Swollen Vault,504,0,5,0
+507,Isle of Giants,424,0,3,6
+508,Throne of Thunder,504,0,4,0
+509,Throne of Thunder,504,0,4,0
+510,Throne of Thunder,504,0,4,0
+511,Throne of Thunder,504,0,4,0
+512,Throne of Thunder,504,0,4,0
+513,Throne of Thunder,504,0,4,0
+514,Throne of Thunder,504,0,4,0
+515,Throne of Thunder,504,0,4,0
+516,Isle of Thunder,424,0,6,2
+517,Lightning Vein Mine,516,0,5,0
+518,Thunder King's Citadel,504,0,4,0
+519,Deepwind Gorge,376,0,6,0
+520,Vale of Eternal Blossoms,390,0,6,0
+521,Vale of Eternal Blossoms,390,0,4,0
+522,The Secrets of Ragefire,85,0,4,0
+523,Dun Morogh,27,0,6,0
+524,Battle on the High Seas,12,0,6,0
+525,Frostfire Ridge,572,0,3,6
+526,Turgall's Den,525,0,5,0
+527,Turgall's Den,525,0,5,0
+528,Turgall's Den,525,0,5,0
+529,Turgall's Den,525,0,5,0
+530,Grom'gar,525,0,5,0
+531,Grulloc's Grotto,525,0,5,0
+532,Grulloc's Grotto,525,0,5,0
+533,Snowfall Alcove,525,0,5,0
+534,Tanaan Jungle,572,0,3,6
+535,Talador,572,0,3,6
+536,Tomb of Lights,535,0,5,0
+537,Tomb of Souls,535,0,5,0
+538,The Breached Ossuary,535,0,5,0
+539,Shadowmoon Valley,572,0,3,6
+540,Bloodthorn Cave,539,0,5,0
+541,Den of Secrets,539,0,5,0
+542,Spires of Arak,572,0,3,6
+543,Gorgrond,572,0,3,6
+544,Moira's Reach,543,0,5,0
+545,Moira's Reach,543,0,5,0
+546,Fissure of Fury,543,0,5,0
+547,Fissure of Fury,543,0,5,0
+548,Cragplume Cauldron,543,0,5,0
+549,Cragplume Cauldron,543,0,5,0
+550,Nagrand,572,0,3,6
+551,The Masters' Cavern,550,0,5,0
+552,Stonecrag Gorge,550,0,5,0
+553,Oshu'gun,550,0,5,0
+554,Timeless Isle,424,0,3,6
+555,Cavern of Lost Spirits,554,0,5,0
+556,Siege of Orgrimmar,390,0,4,0
+557,Siege of Orgrimmar,556,0,4,0
+558,Siege of Orgrimmar,556,0,4,0
+559,Siege of Orgrimmar,556,0,4,0
+560,Siege of Orgrimmar,556,0,4,0
+561,Siege of Orgrimmar,556,0,4,0
+562,Siege of Orgrimmar,556,0,4,0
+563,Siege of Orgrimmar,556,0,4,0
+564,Siege of Orgrimmar,556,0,4,0
+565,Siege of Orgrimmar,556,0,4,0
+566,Siege of Orgrimmar,556,0,4,0
+567,Siege of Orgrimmar,556,0,4,0
+568,Siege of Orgrimmar,556,0,4,0
+569,Siege of Orgrimmar,556,0,4,0
+570,Siege of Orgrimmar,556,0,4,0
+571,Celestial Tournament,554,0,6,0
+572,Draenor,946,0,2,0
+573,Bloodmaul Slag Mines,525,0,4,0
+574,Shadowmoon Burial Grounds,539,0,4,0
+575,Shadowmoon Burial Grounds,539,0,4,0
+576,Shadowmoon Burial Grounds,539,0,4,0
+577,Tanaan Jungle,572,0,6,0
+578,Umbral Halls,577,0,5,0
+579,Lunarfall Excavation,582,0,5,0
+580,Lunarfall Excavation,582,0,5,0
+581,Lunarfall Excavation,582,0,5,0
+582,Lunarfall,539,0,6,13
+585,Frostwall Mine,590,0,5,0
+586,Frostwall Mine,590,0,5,0
+587,Frostwall Mine,590,0,5,0
+588,Ashran,572,0,3,0
+589,Ashran Mine,588,0,5,0
+590,Frostwall,525,0,6,13
+593,Auchindoun,535,0,4,0
+594,Shattrath City,572,0,6,4096
+595,Iron Docks,543,0,4,0
+596,Blackrock Foundry,543,0,4,0
+597,Blackrock Foundry,543,0,4,0
+598,Blackrock Foundry,543,0,4,0
+599,Blackrock Foundry,543,0,4,0
+600,Blackrock Foundry,543,0,4,0
+601,Skyreach,542,0,4,0
+602,Skyreach,542,0,4,0
+606,Grimrail Depot,543,0,4,0
+607,Grimrail Depot,543,0,4,0
+608,Grimrail Depot,543,0,4,0
+609,Grimrail Depot,543,0,4,0
+610,Highmaul,550,0,4,0
+611,Highmaul,610,0,4,0
+612,Highmaul,610,0,4,0
+613,Highmaul,610,0,4,0
+614,Highmaul,610,0,4,0
+615,Highmaul,610,0,4,0
+616,Upper Blackrock Spire,36,0,4,0
+617,Upper Blackrock Spire,36,0,4,0
+618,Upper Blackrock Spire,36,0,4,0
+619,Broken Isles,947,0,2,2
+620,The Everbloom,543,0,4,0
+621,The Everbloom,620,0,4,0
+622,Stormshield,588,0,6,0
+623,Hillsbrad Foothills (Southshore vs. Tarren Mill),25,0,6,0
+624,Warspear,588,0,6,0
+626,Dalaran,619,0,4,0
+627,Dalaran,619,0,4,32768
+628,Dalaran,619,0,4,0
+629,Dalaran,619,0,4,0
+630,Azsuna,619,0,3,6
+631,Nar'thalas Academy,630,0,5,0
+632,Oceanus Cove,630,0,5,0
+633,Temple of a Thousand Lights,630,0,5,0
+634,Stormheim,619,0,3,6
+635,Shield's Rest,634,0,5,0
+636,Stormscale Cavern,634,0,5,0
+637,Thorignir Refuge,634,0,5,0
+638,Thorignir Refuge,634,0,5,0
+639,Aggramar's Vault,634,0,5,0
+640,Vault of Eyir,634,0,5,0
+641,Val'sharah,619,0,3,6
+642,Darkpens,641,0,5,0
+643,Sleeper's Barrow,641,0,5,0
+644,Sleeper's Barrow,641,0,5,0
+645,Twisting Nether,619,0,6,0
+646,Broken Shore,619,0,3,6
+647,Acherus: The Ebon Hold,619,0,5,0
+648,Acherus: The Ebon Hold,619,0,5,0
+649,Helheim,634,0,6,0
+650,Highmountain,619,0,3,6
+651,Bitestone Enclave,650,0,5,0
+652,Thunder Totem,650,0,5,0
+653,Cave of the Blood Trial,650,0,5,0
+654,Mucksnout Den,650,0,5,0
+655,Lifespring Cavern,650,0,5,0
+656,Lifespring Cavern,650,0,5,0
+657,Path of Huln,650,0,5,0
+658,Path of Huln,650,0,5,0
+659,Stonedark Grotto,650,0,5,0
+660,Feltotem Caverns,650,0,5,0
+661,Hellfire Citadel,534,0,4,0
+662,Hellfire Citadel,661,0,4,0
+663,Hellfire Citadel,661,0,4,0
+664,Hellfire Citadel,661,0,4,0
+665,Hellfire Citadel,661,0,4,0
+666,Hellfire Citadel,661,0,4,0
+667,Hellfire Citadel,661,0,4,0
+668,Hellfire Citadel,661,0,4,0
+669,Hellfire Citadel,661,0,4,0
+670,Hellfire Citadel,661,0,4,0
+671,The Cove of Nashal,619,0,6,0
+672,"Mardum, the Shattered Abyss",619,0,6,0
+673,Cryptic Hollow,672,0,5,0
+674,Soul Engine,672,0,5,0
+675,Soul Engine,672,0,5,0
+676,Broken Shore,619,0,6,2
+677,Vault of the Wardens,630,0,4,64
+678,Vault of the Wardens,630,0,4,64
+679,Vault of the Wardens,630,0,4,64
+680,Suramar,619,0,3,6
+681,The Arcway Vaults,680,0,5,0
+682,Felsoul Hold,680,0,5,0
+683,The Arcway Vaults,680,0,5,0
+684,Shattered Locus,680,0,5,0
+685,Shattered Locus,680,0,5,0
+686,Elor'shan,680,0,5,0
+687,Kel'balor,680,0,5,0
+688,Ley Station Anora,680,0,5,0
+689,Ley Station Moonfall,680,0,5,0
+690,Ley Station Aethenar,680,0,5,0
+691,Nyell's Workshop,680,0,5,0
+692,Falanaar Arcway,680,0,5,0
+693,Falanaar Arcway,680,0,5,0
+694,Helmouth Shallows,619,0,6,4130
+695,Skyhold,619,0,4,64
+696,Stormheim,619,0,6,0
+697,Azshara,76,0,6,0
+698,Icecrown Citadel,118,0,4,64
+699,Icecrown Citadel,118,0,4,64
+700,Icecrown Citadel,118,0,4,64
+701,Icecrown Citadel,118,0,4,64
+702,Netherlight Temple,619,0,4,64
+703,Halls of Valor,634,0,4,64
+704,Halls of Valor,703,0,4,64
+705,Halls of Valor,703,0,4,64
+706,Helmouth Cliffs,634,0,4,64
+707,Helmouth Cliffs,706,0,4,64
+708,Helmouth Cliffs,706,0,4,64
+709,The Wandering Isle,619,0,6,0
+710,Vault of the Wardens,630,0,4,64
+711,Vault of the Wardens,630,0,4,64
+712,Vault of the Wardens,630,0,4,64
+713,Eye of Azshara,630,0,6,64
+714,Niskara,619,0,6,0
+715,Emerald Dreamway,747,0,6,0
+716,Skywall,249,0,4,64
+717,Dreadscar Rift,619,0,6,0
+718,Dreadscar Rift,619,0,6,0
+719,"Mardum, the Shattered Abyss",619,0,4,64
+720,"Mardum, the Shattered Abyss",719,0,4,64
+721,"Mardum, the Shattered Abyss",719,0,4,64
+723,The Violet Hold,627,0,4,64
+725,The Maelstrom,948,0,6,0
+726,The Maelstrom,619,0,6,0
+728,Terrace of Endless Spring,433,0,6,0
+729,Crumbling Depths,207,0,5,0
+731,Neltharion's Lair,650,0,6,64
+732,Violet Hold,627,0,4,64
+733,Darkheart Thicket,641,0,6,64
+734,Hall of the Guardian,627,0,4,64
+735,Hall of the Guardian,627,0,4,64
+736,The Beyond,114,0,4,64
+737,The Vortex Pinnacle,249,0,4,64
+738,Firelands,198,0,6,0
+739,Trueshot Lodge,650,0,3,0
+740,Shadowgore Citadel,619,0,4,64
+741,Shadowgore Citadel,619,0,4,64
+742,Abyssal Maw,204,0,4,64
+743,Abyssal Maw,204,0,4,64
+744,Ulduar,120,0,4,64
+745,Ulduar,120,0,4,64
+746,Ulduar,120,0,4,64
+747,The Dreamgrove,641,0,6,0
+748,Niskara,619,0,6,0
+749,The Arcway,680,0,4,64
+750,Thunder Totem,650,0,6,0
+751,Black Rook Hold,641,0,4,64
+752,Black Rook Hold,641,0,4,64
+753,Black Rook Hold,641,0,4,64
+754,Black Rook Hold,641,0,4,64
+755,Black Rook Hold,641,0,4,64
+756,Black Rook Hold,641,0,4,64
+757,Ursoc's Lair,116,0,6,0
+758,Gloaming Reef,641,0,6,0
+759,Black Temple,104,0,4,64
+760,Malorne's Nightmare,198,0,6,0
+761,Court of Stars,680,0,4,64
+762,Court of Stars,761,0,4,64
+763,Court of Stars,761,0,4,64
+764,The Nighthold,680,0,4,64
+765,The Nighthold,680,0,4,64
+766,The Nighthold,680,0,4,64
+767,The Nighthold,680,0,4,64
+768,The Nighthold,680,0,4,64
+769,The Nighthold,680,0,4,64
+770,The Nighthold,680,0,4,64
+771,The Nighthold,680,0,4,64
+772,The Nighthold,680,0,4,64
+773,Tol Barad,13,0,6,0
+774,Tol Barad,244,0,4,64
+775,The Exodar,12,0,6,0
+776,Azuremyst Isle,12,0,6,2
+777,The Emerald Nightmare,641,0,4,64
+778,The Emerald Nightmare,641,0,4,64
+779,The Emerald Nightmare,641,0,4,64
+780,The Emerald Nightmare,641,0,4,64
+781,The Emerald Nightmare,641,0,4,64
+782,The Emerald Nightmare,12,0,4,64
+783,The Emerald Nightmare,13,0,4,64
+784,The Emerald Nightmare,13,0,4,64
+785,The Emerald Nightmare,12,0,4,64
+786,The Emerald Nightmare,641,0,4,64
+787,The Emerald Nightmare,641,0,4,64
+788,The Emerald Nightmare,641,0,4,64
+789,The Emerald Nightmare,641,0,4,64
+790,Eye of Azshara,619,0,3,6
+791,Temple of the Jade Serpent,371,0,4,64
+792,Temple of the Jade Serpent,371,0,4,64
+793,Black Rook Hold,641,0,6,0
+794,Karazhan,42,0,4,64
+795,Karazhan,42,0,4,64
+796,Karazhan,42,0,4,64
+797,Karazhan,42,0,4,64
+798,The Arcway,680,0,4,64
+799,The Oculus,114,0,6,0
+800,The Oculus,114,0,4,64
+801,The Oculus,114,0,4,64
+802,The Oculus,114,0,4,64
+803,The Oculus,114,0,4,64
+804,Scarlet Monastery,18,0,4,64
+805,Scarlet Monastery,18,0,4,64
+806,Trial of Valor,634,0,4,64
+807,Trial of Valor,806,0,4,64
+808,Trial of Valor,806,0,4,64
+809,Karazhan,42,0,4,64
+810,Karazhan,42,0,4,64
+811,Karazhan,42,0,4,64
+812,Karazhan,42,0,4,64
+813,Karazhan,42,0,4,64
+814,Karazhan,42,0,4,64
+815,Karazhan,42,0,4,64
+816,Karazhan,42,0,4,64
+817,Karazhan,42,0,4,64
+818,Karazhan,42,0,4,64
+819,Karazhan,42,0,4,64
+820,Karazhan,42,0,4,64
+821,Karazhan,42,0,4,64
+822,Karazhan,42,0,4,64
+823,Pit of Saron,118,0,6,0
+824,Islands,947,0,6,0
+825,Wailing Caverns,10,0,4,64
+826,Cave of the Bloodtotem,650,0,4,64
+827,Stratholme,22,0,4,64
+828,The Eye of Eternity,114,0,4,64
+829,Halls of Valor,634,0,4,64
+830,Krokuun,905,0,3,6
+831,The Vindicaar,830,0,5,0
+832,The Vindicaar,830,0,5,0
+833,Nath'raxas Spire,830,0,5,0
+834,Coldridge Valley,27,0,6,0
+835,The Deadmines,52,0,4,64
+836,The Deadmines,52,0,4,64
+837,Arathi Basin,14,0,6,0
+838,Battle for Blackrock Mountain,36,0,6,0
+839,The Maelstrom,948,0,4,64
+840,Gnomeregan,27,0,4,64
+841,Gnomeregan,27,0,4,64
+842,Gnomeregan,27,0,4,64
+843,Shado-Pan Showdown,379,0,6,0
+844,Arathi Basin,14,0,6,0
+845,Cathedral of Eternal Night,646,0,4,64
+846,Cathedral of Eternal Night,646,0,4,64
+847,Cathedral of Eternal Night,646,0,4,64
+848,Cathedral of Eternal Night,646,0,4,64
+849,Cathedral of Eternal Night,646,0,4,64
+850,Tomb of Sargeras,646,0,4,64
+851,Tomb of Sargeras,646,0,4,64
+852,Tomb of Sargeras,646,0,4,64
+853,Tomb of Sargeras,646,0,4,64
+854,Tomb of Sargeras,646,0,4,64
+855,Tomb of Sargeras,646,0,4,64
+856,Tomb of Sargeras,646,0,4,64
+857,Throne of the Four Winds,249,0,4,64
+858,Assault on Broken Shore,619,0,6,0
+859,Warsong Gulch,10,0,6,0
+860,The Ruby Sanctum,115,0,6,0
+861,"Mardum, the Shattered Abyss",672,0,6,0
+862,Zuldazar,875,0,3,6
+863,Nazmir,875,0,3,6
+864,Vol'dun,875,0,3,6
+865,Stormheim,634,0,4,64
+866,Stormheim,634,0,4,64
+867,Azsuna,630,0,4,64
+868,Val'sharah,641,0,4,64
+869,Highmountain,650,0,4,64
+870,Highmountain,650,0,4,64
+871,The Lost Glacier,113,0,6,0
+872,Stormstout Brewery,376,0,4,64
+873,Stormstout Brewery,376,0,4,64
+874,Stormstout Brewery,376,0,4,64
+875,Zandalar,947,0,2,0
+876,Kul Tiras,947,0,2,0
+877,Fields of the Eternal Hunt,634,0,6,0
+879,"Mardum, the Shattered Abyss",672,0,4,64
+880,"Mardum, the Shattered Abyss",672,0,4,64
+881,The Eye of Eternity,114,0,4,64
+882,Eredath,905,0,3,6
+883,The Vindicaar,882,0,5,0
+884,The Vindicaar,882,0,5,0
+885,Antoran Wastes,905,0,3,6
+886,The Vindicaar,885,0,5,0
+887,The Vindicaar,885,0,5,0
+888,Hall of Communion,119,0,4,64
+889,Arcatraz,109,0,4,64
+890,Arcatraz,109,0,4,64
+891,Azuremyst Isle,12,0,4,64
+892,Azuremyst Isle,891,0,4,64
+893,Azuremyst Isle,891,0,4,64
+894,Azuremyst Isle,891,0,4,64
+895,Tiragarde Sound,876,0,3,6
+896,Drustvar,876,0,3,6
+897,The Deaths of Chromie,113,0,4,64
+898,The Deaths of Chromie,897,0,4,64
+899,The Deaths of Chromie,897,0,4,64
+900,The Deaths of Chromie,897,0,4,64
+901,The Deaths of Chromie,897,0,4,64
+902,The Deaths of Chromie,897,0,4,64
+903,The Seat of the Triumvirate,882,0,6,64
+904,Silithus Brawl,81,0,6,0
+905,Argus,619,0,2,1024
+906,Arathi Highlands,13,0,6,0
+907,Seething Shore,12,0,6,0
+908,Ruins of Lordaeron,13,0,6,0
+909,"Antorus, the Burning Throne",885,0,4,64
+910,"Antorus, the Burning Throne",909,0,4,64
+911,"Antorus, the Burning Throne",909,0,4,64
+912,"Antorus, the Burning Throne",909,0,4,64
+913,"Antorus, the Burning Throne",909,0,4,64
+914,"Antorus, the Burning Throne",909,0,4,64
+915,"Antorus, the Burning Throne",909,0,4,64
+916,"Antorus, the Burning Throne",909,0,4,64
+917,"Antorus, the Burning Throne",909,0,4,64
+918,"Antorus, the Burning Throne",909,0,4,64
+919,"Antorus, the Burning Throne",909,0,4,64
+920,"Antorus, the Burning Throne",909,0,4,64
+921,Invasion Point: Aurinor,905,0,6,0
+922,Invasion Point: Bonich,905,0,6,0
+923,Invasion Point: Cen'gar,905,0,6,0
+924,Invasion Point: Naigtal,905,0,6,0
+925,Invasion Point: Sangua,905,0,6,0
+926,Invasion Point: Val,905,0,6,0
+927,Greater Invasion Point: Pit Lord Vilemus,905,0,6,0
+928,Greater Invasion Point: Mistress Alluradel,905,0,6,0
+929,Greater Invasion Point: Matron Folnuna,905,0,6,0
+930,Greater Invasion Point: Inquisitor Meto,905,0,6,0
+931,Greater Invasion Point: Sotanathor,905,0,6,0
+932,Greater Invasion Point: Occularus,905,0,6,0
+933,Forge of Aeons,572,0,6,0
+934,Atal'Dazar,862,0,4,64
+935,Atal'Dazar,862,0,4,64
+936,Freehold,895,0,4,64
+938,Gilneas Island,947,0,6,0
+939,Tropical Isle 8.0,947,0,6,0
+940,The Vindicaar,830,0,4,64
+941,The Vindicaar,830,0,4,64
+942,Stormsong Valley,876,0,3,6
+943,Arathi Highlands,13,0,6,2
+946,Cosmic,0,0,0,384
+947,Azeroth,946,0,1,4354
+948,The Maelstrom,947,0,2,0
+971,Telogrus Rift,619,0,6,4
+972,Telogrus Rift,619,0,6,4
+973,The Sunwell,335,0,4,64
+974,Tol Dagor,895,0,6,68
+975,Tol Dagor,895,0,4,64
+976,Tol Dagor,895,0,4,64
+977,Tol Dagor,895,0,4,64
+978,Tol Dagor,895,0,4,64
+979,Tol Dagor,895,0,4,64
+980,Tol Dagor,895,0,4,64
+981,Un'gol Ruins,947,0,6,4
+985,Eastern Kingdoms,0,1,2,4
+986,Kalimdor,0,1,2,4
+987,Outland,0,1,2,4
+988,Northrend,0,1,2,4
+989,Pandaria,0,1,2,4
+990,Draenor,0,1,2,4
+991,Zandalar,0,1,2,4
+992,Kul Tiras,0,1,2,4
+993,Broken Isles,0,2,2,6
+994,Argus,0,2,2,4
+997,Tirisfal Glades,0,0,3,0
+998,Undercity,908,0,3,6
+1004,Kings' Rest,862,0,4,64
+1009,Atul'Aman,864,0,5,0
+1010,The MOTHERLODE!!,194,0,3,64
+1011,Zandalar,0,2,2,4
+1012,Stormwind City,13,0,6,0
+1013,The Stockade,13,0,6,0
+1014,Kul Tiras,0,2,2,4
+1015,Waycrest Manor,896,0,4,64
+1016,Waycrest Manor,896,0,4,64
+1017,Waycrest Manor,896,0,4,64
+1018,Waycrest Manor,896,0,4,64
+1021,Chamber of Heart,81,0,4,64
+1022,Uncharted Island,0,0,3,0
+1029,Waycrest Manor,896,0,4,64
+1030,Greymane Manor,217,0,5,0
+1031,Greymane Manor,179,0,5,0
+1032,Skittering Hollow,0,0,3,0
+1033,The Rotting Mire,0,0,3,0
+1034,Verdant Wilds,0,0,3,0
+1035,Molten Cay,0,0,3,0
+1036,The Dread Chain,0,0,3,0
+1037,Whispering Reef,0,0,3,0
+1038,Temple of Sethraliss,864,0,4,64
+1039,Shrine of the Storm,942,0,3,64
+1040,Shrine of the Storm,942,0,4,64
+1041,The Underrot,863,0,3,64
+1042,The Underrot,863,0,4,64
+1043,Temple of Sethraliss,864,0,4,64
+1044,Arathi Highlands,13,0,6,2
+1045,"Thros, The Blighted Lands",896,0,4,64
+1148,Uldir,863,0,4,64
+1149,Uldir,863,0,4,64
+1150,Uldir,863,0,4,64
+1151,Uldir,863,0,4,64
+1152,Uldir,863,0,4,64
+1153,Uldir,863,0,4,64
+1154,Uldir,863,0,4,64
+1155,Uldir,863,0,4,64
+1156,The Great Sea,947,0,6,0
+1157,The Great Sea,947,0,6,0
+1158,Arathi Highlands,0,0,3,0
+1159,Blackrock Depths,32,0,4,64
+1160,Blackrock Depths,32,0,4,64
+1161,Boralus,895,0,3,4
+1162,Siege of Boralus,895,0,4,64
+1163,Dazar'alor,1165,0,5,0
+1164,Dazar'alor,1165,0,5,0
+1165,Dazar'alor,862,0,3,4
+1166,Zanchul,1165,0,4,64
+1167,Zanchul,1165,0,4,64
+1169,Tol Dagor,876,0,3,4
+1170,Gorgrond - Mag'har Scenario,0,0,3,0
+1171,Gol Thovas,895,0,5,0
+1172,Gol Thovas,895,0,5,0
+1173,Rastakhan's Might,862,0,5,0
+1174,Rastakhan's Might,862,0,5,0
+1176,Breath Of Pa'ku,862,0,5,0
+1177,Breath Of Pa'ku,862,0,4,64
+1179,Abyssal Melody,942,0,5,0
+1180,Abyssal Melody,942,0,5,0
+1181,Zuldazar,875,0,6,4098
+1182,Saltstone Mine,942,0,4,64
+1183,Thornheart,942,0,4,64
+1184,Winterchill Mine,895,0,5,0
+1185,Winterchill Mine,895,0,5,0
+1186,Blackrock Depths,32,0,4,64
+1187,Azsuna,993,2,3,0
+1188,Val'sharah,993,2,3,0
+1189,Highmountain,993,2,3,0
+1190,Stormheim,993,2,3,0
+1191,Suramar,993,2,3,0
+1192,Broken Shore,993,2,3,0
+1193,Zuldazar,1011,2,3,0
+1194,Nazmir,1011,2,3,0
+1195,Vol'dun,1011,2,3,0
+1196,Tiragarde Sound,1014,2,3,0
+1197,Drustvar,1014,2,3,0
+1198,Stormsong Valley,1014,2,3,0
+1203,Darkshore,12,0,6,0
+1208,Eastern Kingdoms,0,2,2,4
+1209,Kalimdor,0,2,2,4
+1244,Arathi Highlands,1208,2,3,0
+1245,Badlands,1208,2,3,0
+1246,Blasted Lands,1208,2,3,0
+1247,Tirisfal Glades,1208,2,3,0
+1248,Silverpine Forest,1208,2,3,0
+1249,Western Plaguelands,1208,2,3,0
+1250,Eastern Plaguelands,1208,2,3,0
+1251,Hillsbrad Foothills,1208,2,3,0
+1252,The Hinterlands,1208,2,3,0
+1253,Dun Morogh,1208,2,3,0
+1254,Searing Gorge,1208,2,3,0
+1255,Burning Steppes,1208,2,3,0
+1256,Elwynn Forest,1208,2,3,0
+1257,Deadwind Pass,1208,2,3,0
+1258,Duskwood,1208,2,3,0
+1259,Loch Modan,1208,2,3,0
+1260,Redridge Mountains,1208,2,3,0
+1261,Swamp of Sorrows,1208,2,3,0
+1262,Westfall,1208,2,3,0
+1263,Wetlands,1208,2,3,0
+1264,Stormwind City,1208,2,3,0
+1265,Ironforge,1208,2,3,0
+1266,Undercity,1208,2,3,0
+1267,Eversong Woods,1208,2,3,0
+1268,Ghostlands,1208,2,3,0
+1269,Silvermoon City,1208,2,3,0
+1270,Isle of Quel'Danas,1208,2,3,0
+1271,Gilneas,1208,2,3,0
+1272,Vashj'ir,1208,2,3,0
+1273,Ruins of Gilneas,1208,2,3,0
+1274,Stranglethorn Vale,1208,2,3,0
+1275,Twilight Highlands,1208,2,3,0
+1276,Tol Barad,1208,2,3,0
+1277,Tol Barad Peninsula,1208,2,3,0
+1305,Durotar,1209,2,3,0
+1306,Mulgore,1209,2,3,0
+1307,Northern Barrens,1209,2,3,0
+1308,Teldrassil,1209,2,3,0
+1309,Darkshore,1209,2,3,0
+1310,Ashenvale,1209,2,3,0
+1311,Thousand Needles,1209,2,3,0
+1312,Stonetalon Mountains,1209,2,3,0
+1313,Desolace,1209,2,3,0
+1314,Feralas,1209,2,3,0
+1315,Dustwallow Marsh,1209,2,3,0
+1316,Tanaris,1209,2,3,0
+1317,Azshara,1209,2,3,0
+1318,Felwood,1209,2,3,0
+1319,Un'Goro Crater,1209,2,3,0
+1320,Moonglade,1209,2,3,0
+1321,Silithus,1209,2,3,0
+1322,Winterspring,1209,2,3,0
+1323,Thunder Bluff,1209,2,3,0
+1324,Darnassus,1209,2,3,0
+1325,Azuremyst Isle,1209,2,3,0
+1326,The Exodar,1209,2,3,0
+1327,Bloodmyst Isle,1209,2,3,0
+1328,Mount Hyjal,1209,2,3,0
+1329,Southern Barrens,1209,2,3,0
+1330,Uldum,1209,2,3,0
+1331,The Exodar,1209,2,3,0
+1332,Darkshore,12,0,6,0
+1333,Darkshore,12,0,6,0
+1334,Wintergrasp,113,0,6,0
+1335,Cooking: Impossible,0,0,3,0
+1336,Havenswood,0,0,3,0
+1337,Jorundall,0,0,3,0
+1338,Darkshore,12,0,6,0
+1339,Warsong Gulch,10,0,3,0
+1343,8.1 Darkshore Outdoor Final Phase,0,0,6,0
+1345,Crucible of Storms,942,0,4,0
+1346,Crucible of Storms,942,0,4,0
+1347,Zandalari Treasury,0,0,3,0
+1348,Zandalari Treasury,862,0,4,0
+1349,Tol Dagor,895,0,6,68
+1350,Tol Dagor,895,0,4,64
+1351,Tol Dagor,895,0,4,64
+1352,Battle of Dazar'alor,862,0,4,0
+1353,Battle of Dazar'alor,862,0,4,0
+1354,Battle of Dazar'alor,862,0,4,0
+1355,Nazjatar,947,0,3,6
+1356,Battle of Dazar'alor,862,0,4,0
+1357,Battle of Dazar'alor,862,0,4,0
+1358,Battle of Dazar'alor,862,0,4,0
+1359,Icecrown Citadel,118,0,4,64
+1360,Icecrown Citadel,118,0,4,64
+1361,OldIronforge,87,0,4,0
+1362,Shrine of the Storm,0,0,3,0
+1363,Crucible of Storms,942,0,4,0
+1364,Battle of Dazar'alor,862,0,4,2
+1366,Arathi Basin,14,0,6,0
+1367,Battle of Dazar'alor,862,0,4,128
+1371,GnomereganA,27,0,4,0
+1372,GnomereganB,27,0,4,0
+1374,GnomereganD,27,0,4,0
+1375,Halls of Stone,120,0,4,0
+1379,8.3 Visions of N'Zoth - Prototype,0,0,3,0
+1380,GnomereganC,27,0,4,0
+1381,Uldir,863,0,4,0
+1382,Uldir,863,0,4,0
+1383,Arathi Basin,14,0,6,0
+1384,Northrend,0,2,2,4
+1396,Borean Tundra,1384,2,3,0
+1397,Dragonblight,1384,2,3,0
+1398,Grizzly Hills,1384,2,3,0
+1399,Howling Fjord,1384,2,3,0
+1400,Icecrown,1384,2,3,0
+1401,Sholazar Basin,1384,2,3,0
+1402,The Storm Peaks,1384,2,3,0
+1403,Zul'Drak,1384,2,3,0
+1404,Wintergrasp,1384,2,3,0
+1405,Crystalsong Forest,1384,2,3,0
+1406,Hrothgar's Landing,1384,2,3,0
+1407,Prison of Ink,896,0,4,0
+1408,Ashran,0,0,3,0
+1409,Exile's Reach,0,0,6,0
+1462,Mechagon Island,876,0,3,6
+1465,Scarlet Halls,18,0,4,0
+1467,Outland,0,2,2,4
+1468,The Dreamgrove,641,0,6,0
+1469,Vision of Orgrimmar,12,0,6,0
+1470,Vision of Stormwind,13,0,6,0
+1471,Emerald Dreamway,747,0,6,0
+1472,The Dragon's Spine,650,0,6,0
+1473,Chamber of Heart,81,0,4,64
+1474,The Maelstrom - Heart of Azeroth,948,0,6,0
+1475,The Emerald Dream,747,0,6,0
+1476,Twilight Highlands,13,0,6,0
+1478,Ashran,572,0,6,0
+1479,Baine Rescue,556,0,6,0
+1490,Mechagon,876,0,4,0
+1491,Mechagon,876,0,4,0
+1493,Mechagon,876,0,4,0
+1494,Mechagon,876,0,4,0
+1497,Mechagon,876,0,4,0
+1499,Zin-Azshari,1355,0,5,0
+1500,,1355,0,5,0
+1501,Crestfall,876,0,6,0
+1502,Snowblossom Village,424,0,6,0
+1504,Nazjatar,0,2,2,4
+1505,Stratholme,23,0,4,0
+1512,The Eternal Palace,1355,0,4,0
+1513,The Eternal Palace,1355,0,4,0
+1514,The Eternal Palace,1355,0,4,0
+1515,The Eternal Palace,1355,0,4,0
+1516,The Eternal Palace,1355,0,4,0
+1517,The Eternal Palace,1355,0,4,0
+1518,The Eternal Palace,1355,0,4,0
+1519,The Eternal Palace,1355,0,4,0
+1520,The Eternal Palace,1355,0,4,0
+1521,Karazhan Catacombs,0,0,6,0
+1522,Crumbling Cavern,1462,0,5,0
+1523,Solesa Naksu [DNT],0,0,3,0
+1524,,1355,0,5,0
+1525,Revendreth,1550,0,3,6
+1527,Uldum,12,0,3,326
+1528,Nazjatar,947,0,6,68
+1530,Vale of Eternal Blossoms,424,0,3,70
+1531,Crapopolis,194,0,6,64
+1532,Crapopolis,194,0,6,0
+1533,Bastion,1550,0,3,6
+1534,Orgrimmar,12,0,6,0
+1535,Durotar,12,0,6,0
+1536,Maldraxxus,1550,0,3,6
+1537,Alterac Valley,25,0,6,0
+1538,Blackwing Descent,36,0,4,0
+1539,Blackwing Descent,36,0,4,0
+1540,Halls of Origination,249,0,4,0
+1541,Halls of Origination,249,0,4,0
+1542,Halls of Origination,249,0,4,0
+1543,The Maw,1550,0,3,6
+1544,Mogu'shan Palace,390,0,4,0
+1545,Mogu'shan Palace,390,0,4,0
+1546,Mogu'shan Palace,390,0,4,0
+1547,Mogu'shan Vaults,390,0,4,0
+1548,Mogu'shan Vaults,390,0,4,0
+1549,Mogu'shan Vaults,390,0,4,0
+1550,The Shadowlands,946,0,2,2304
+1552,Caverns of Time,71,0,4,0
+1553,Caverns of Time,71,0,4,0
+1554,Serpentshrine Cavern,102,0,4,0
+1555,Tempest Keep,109,0,4,0
+1556,Hyjal Summit,198,0,6,0
+1557,Naxxramas,23,0,4,0
+1558,Icecrown Citadel,118,0,6,0
+1559,The Bastion of Twilight,241,0,6,0
+1560,Blackwing Lair,36,0,6,0
+1561,Firelands,367,0,6,0
+1563,Trial of the Crusader,118,0,6,0
+1565,Ardenweald,1550,0,3,6
+1569,Bastion,1647,2,3,16384
+1570,Vale of Eternal Blossoms,424,0,6,0
+1571,Uldum,12,0,6,70
+1573,Mechagon City,876,0,4,0
+1574,Mechagon City,876,0,4,0
+1576,Deepwind Gorge,376,0,6,0
+1577,Gilneas City,13,0,3,0
+1578,Blackrock Depths,32,0,4,0
+1579,Pools Of Power,1530,0,5,0
+1580,Ny'alotha,947,0,4,0
+1581,Ny'alotha,947,0,4,0
+1582,Ny'alotha,947,0,4,0
+1590,Ny'alotha,947,0,4,0
+1591,Ny'alotha,947,0,4,0
+1592,Ny'alotha,947,0,4,0
+1593,Ny'alotha,947,0,4,0
+1594,Ny'alotha,947,0,4,0
+1595,Ny'alotha,947,0,4,0
+1596,Ny'alotha,947,0,4,0
+1597,Ny'alotha,947,0,4,0
+1600,Vault of Y'Shaarj,1530,0,5,0
+1602,Icecrown Citadel,118,0,4,0
+1603,Ardenweald,1550,0,6,68
+1604,Chamber Of Heart,81,0,4,64
+1609,Darkmaul Citadel,1409,0,4,0
+1610,Darkmaul Citadel,1409,0,4,0
+1611,Dark Citadel,0,0,4,0
+1614,JT_New_A,0,0,4,0
+1615,TG10_Floor [Deprecated],1543,0,6,0
+1616,TG11_Floor [Deprecated],1543,0,6,0
+1617,TG12_Floor [Deprecated],1543,0,6,0
+1618,Torghast,1543,0,6,2
+1619,Torghast,1543,0,6,2
+1620,Torghast,1543,0,6,2
+1621,Torghast,1543,0,6,2
+1623,Torghast,1543,0,6,2
+1624,Torghast,1543,0,6,2
+1627,Torghast,1543,0,6,2
+1628,Torghast,1543,0,6,2
+1629,Torghast,1543,0,6,2
+1630,Torghast,1543,0,6,2
+1631,Torghast,1543,0,6,2
+1632,Torghast,1543,0,6,2
+1635,Torghast,1543,0,6,2
+1636,Torghast,1543,0,6,2
+1641,Torghast,1543,0,6,2
+1642,Val'sharah,619,0,6,0
+1643,Ardenweald,0,2,3,0
+1644,Ember Court,1525,0,6,0
+1645,Torghast,0,2,2,4
+1647,The Shadowlands,0,2,2,8192
+1648,The Maw,1550,0,6,70
+1649,Etheric Vault,1536,0,5,0
+1650,Sightless Hold,1536,0,5,0
+1651,Molten Forge,1536,0,5,0
+1652,Vault of Souls,1536,0,5,0
+1656,Torghast - Map Floor 10 [Deprecated],1550,0,6,0
+1658,Alpha_TG_R02,0,0,4,0
+1659,Alpha_TG_R03,1550,0,4,0
+1661,Alpha_TG_R05,1550,0,4,0
+1662,Queen's Conservatory,1565,0,6,0
+1663,Halls of Atonement,1525,0,4,0
+1664,Halls of Atonement,1525,0,4,0
+1665,Halls of Atonement,1525,0,4,0
+1666,The Necrotic Wake,1533,0,4,0
+1667,The Necrotic Wake,1533,0,4,128
+1668,The Necrotic Wake,1533,0,4,128
+1669,Mists of Tirna Scithe,1565,0,4,0
+1670,Oribos,1550,0,4,98304
+1671,Oribos,1550,0,4,65540
+1672,Oribos,1550,0,4,65536
+1673,Oribos,1550,0,4,65536
+1674,Plaguefall,1536,0,4,0
+1675,Sanguine Depths,1525,0,4,0
+1676,Sanguine Depths,1525,0,4,0
+1677,De Other Side,1565,0,4,0
+1678,De Other Side,1565,0,4,0
+1679,De Other Side,1565,0,4,0
+1680,De Other Side,1565,0,4,0
+1681,Icecrown Citadel,118,0,4,0
+1682,Icecrown Citadel,118,0,4,0
+1683,Theater of Pain,1536,0,4,0
+1684,Theater of Pain,1536,0,4,0
+1685,Theater of Pain,1536,0,4,0
+1686,Theater of Pain,1536,0,4,0
+1687,Theater of Pain,1536,0,4,0
+1688,Revendreth,1550,0,6,2
+1689,Maldraxxus,1550,0,6,4162
+1690,Aspirant's Quarters,1533,0,5,0
+1691,Shattered Grove,905,0,6,0
+1692,Spires Of Ascension,1533,0,4,0
+1693,Spires Of Ascension,1533,0,4,0
+1694,Spires Of Ascension,1533,0,4,0
+1695,Spires Of Ascension,1533,0,4,0
+1697,Plaguefall,1536,0,4,0
+1698,Seat of the Primus,1536,0,4,64
+1699,Sinfall,1525,0,4,68
+1700,Sinfall,1525,0,4,0
+1701,Heart of the Forest,1565,0,4,4
+1702,Heart of the Forest,1565,0,4,0
+1703,Heart of the Forest,1565,0,4,0
+1705,Torghast - Entrance,0,0,6,0
+1707,Elysian Hold,1533,0,4,4
+1708,Elysian Hold,1533,0,4,0
+1709,Ardenweald,1565,0,6,0
+1711,Ascension Coliseum,1533,0,6,0
+1712,Torghast,1543,0,6,2
+1713,Path of Wisdom,1533,0,5,0
+1714,Third Chamber of Kalliope,1533,0,5,0
+1715,Vestibule Of Eternity,905,0,6,0
+1716,Torghast - Map Floor 22,1543,3,6,2
+1717,Chill's Reach,905,0,6,0
+1720,Covenant_Ard_Torghast,1543,0,4,0
+1721,Torghast,1543,0,6,2
+1724,Vortrexxis,1536,0,4,0
+1726,The North Sea,0,0,6,128
+1727,The North Sea,0,0,6,128
+1728,The Runecarver,0,0,6,0
+1734,Revendreth,1550,2,6,128
+1735,Castle Nathria,1525,0,4,66
+1736,Torghast,1543,0,6,2
+1738,Revendreth,1647,2,6,0
+1739,Ardenweald,1647,2,6,0
+1740,Ardenweald,1647,2,3,16384
+1741,Maldraxxus,1647,2,3,16384
+1742,Revendreth,1647,2,3,16384
+1744,Castle Nathria,1525,0,4,64
+1745,Castle Nathria,1525,0,4,64
+1746,Castle Nathria,1525,0,4,64
+1747,Castle Nathria,1525,0,4,64
+1748,Castle Nathria,1525,0,4,64
+1749,Torghast,1543,0,6,2
+1750,Castle Nathria,1525,0,4,64
+1751,Torghast,1543,0,6,2
+1752,Torghast,1543,0,6,2
+1753,Torghast,1543,0,6,2
+1754,Torghast,1543,0,6,2
+1755,Castle Nathria,1525,0,6,0
+1756,Torghast,1543,0,6,2
+1757,Torghast,1543,0,6,2
+1758,Torghast,1543,0,6,2
+1759,Torghast,1543,0,6,2
+1760,Torghast,1543,0,6,2
+1761,Torghast,1543,0,6,2
+1762,"Torghast, Tower of the Damned",0,0,6,128
+1763,Torghast,1543,0,6,2
+1764,Torghast,1543,0,6,2
+1765,Torghast,1543,0,6,2
+1766,Torghast,1543,0,6,2
+1767,Torghast,1543,0,6,2
+1768,Torghast,1543,0,6,2
+1769,Torghast,1543,0,6,2
+1770,Torghast,1543,0,6,2
+1771,Torghast,1543,0,6,2
+1772,Torghast,1543,0,6,2
+1773,Torghast,1543,0,6,2
+1774,Torghast,1543,0,6,2
+1776,Torghast,1543,0,6,2
+1777,Torghast,1543,0,6,2
+1778,Torghast,1543,0,6,2
+1779,Torghast,1543,0,6,2
+1780,Torghast,1543,0,6,2
+1781,Torghast,1543,0,6,2
+1782,Torghast,1543,0,6,2
+1783,Torghast,1543,0,6,2
+1784,Torghast,1543,0,6,2
+1785,Torghast,1543,0,6,2
+1786,Torghast,1543,0,6,2
+1787,Torghast,1543,0,6,2
+1788,Torghast,1543,0,6,2
+1789,Torghast,1543,0,6,2
+1791,Torghast,1543,0,6,2
+1792,Torghast,1543,0,6,2
+1793,Torghast,1543,0,6,2
+1794,Torghast,1543,0,6,2
+1795,Torghast,1543,0,6,2
+1796,Torghast,1543,0,6,2
+1797,Torghast,1543,0,6,2
+1798,Torghast,1543,0,6,2
+1799,Torghast,1543,0,6,2
+1800,Torghast,1543,0,6,2
+1801,Torghast,1543,0,6,2
+1802,Torghast,1543,0,6,2
+1803,Torghast,1543,0,6,2
+1804,Torghast,1543,0,6,2
+1805,Torghast,1543,0,6,2
+1806,Torghast,1543,0,6,2
+1807,Torghast,1543,0,6,2
+1808,Torghast,1543,0,6,2
+1809,Torghast,1543,0,6,2
+1810,Torghast,1543,0,6,2
+1811,Torghast,1543,0,6,2
+1812,Torghast,1543,0,6,2
+1813,Bastion,1647,2,6,0
+1814,Maldraxxus,1647,2,6,0
+1816,Claw's Edge,1565,0,5,0
+1818,Tirna Vaal,1565,0,5,0
+1819,Fungal Terminus,1565,0,5,0
+1820,Pit of Anguish,1543,0,5,0
+1821,Pit of Anguish,1543,0,5,0
+1822,Extractor's Sanatorium,1543,0,5,0
+1823,Altar of Domination,1543,0,5,0
+1824,Matriarch's Den,1565,0,5,0
+1825,The Root Cellar,1565,0,5,0
+1826,The Root Cellar,1565,0,5,0
+1827,The Root Cellar,1565,0,5,0
+1829,,1565,0,5,0
+1833,Torghast,1543,3,6,2
+1834,Torghast - Map Floor 24,1543,3,6,2
+1835,Torghast - Map Floor 25,1543,3,6,2
+1836,Torghast - Map Floor 26,1543,3,6,2
+1837,Torghast - Map Floor 27,1543,3,6,2
+1838,Torghast - Map Floor 41,1543,3,6,2
+1839,Torghast - Map Floor 28,1543,3,6,2
+1840,Torghast - Map Floor 40,1543,3,6,2
+1841,Torghast - Map Floor 39,1543,3,6,2
+1842,Torghast - Map Floor 29,1543,3,6,2
+1843,Torghast - Map Floor 38,1543,3,6,2
+1844,Torghast - Map Floor 32,1543,3,6,2
+1845,Torghast - Map Floor 31,1543,3,6,2
+1846,Torghast - Map Floor 33,1543,3,6,2
+1847,Torghast - Map Floor 34,1543,3,6,2
+1848,Torghast - Map Floor 14,1543,3,6,2
+1849,Torghast - Map Floor 16,1543,3,6,2
+1850,Torghast - Map Floor 18,1543,3,6,2
+1851,Torghast - Map Floor 42,1543,3,6,2
+1852,Torghast - Map Floor 44,1543,3,6,2
+1853,Torghast - Map Floor 46,1543,3,6,2
+1854,Torghast - Map Floor 48,1543,3,6,2
+1855,Torghast - Map Floor 49,1543,3,6,2
+1856,Torghast - Map Floor 50,1543,3,6,2
+1857,Torghast - Map Floor 51,1543,3,6,2
+1858,Torghast - Map Floor 52,1543,3,6,2
+1859,Torghast - Map Floor 53,1543,3,6,2
+1860,Torghast - Map Floor 54,1543,3,6,2
+1861,Torghast - Map Floor 57,1543,3,6,2
+1862,Torghast - Map Floor 59,1543,3,6,2
+1863,Torghast - Map Floor 61,1543,3,6,2
+1864,Torghast - Map Floor 63,1543,3,6,2
+1865,Torghast - Map Floor 64,1543,3,6,2
+1867,Torghast - Map Floor 66,1543,3,6,2
+1868,Torghast - Map Floor 67,1543,3,6,2
+1869,Torghast - Map Floor 68,1543,3,6,2
+1870,Torghast - Map Floor 69,1543,3,6,2
+1871,Torghast - Map Floor 70,1543,3,6,2
+1872,Torghast - Map Floor 71,1543,3,6,2
+1873,Torghast - Map Floor 74,1543,3,6,2
+1874,Torghast - Map Floor 75,1543,3,6,2
+1875,Torghast - Map Floor 76,1543,3,6,2
+1876,Torghast - Map Floor 77,1543,3,6,2
+1877,Torghast - Map Floor 78,1543,3,6,2
+1878,Torghast - Map Floor 80,1543,3,6,2
+1879,Torghast - Map Floor 81,1543,3,6,2
+1880,Torghast - Map Floor 83,1543,3,6,2
+1881,Torghast - Map Floor 84,1543,3,6,2
+1882,Torghast - Map Floor 86,1543,3,6,2
+1883,Torghast - Map Floor 87,1543,3,6,2
+1884,Torghast - Map Floor 88,1543,3,6,2
+1885,Torghast - Map Floor 89,1543,3,6,2
+1886,Torghast - Map Floor 92,1543,3,6,2
+1887,Torghast - Map Floor 93,1543,3,6,2
+1888,Torghast - Map Floor 94,1543,3,6,2
+1889,Torghast - Map Floor 95,1543,3,6,2
+1890,Torghast - Map Floor 97,1543,3,6,2
+1891,Torghast - Map Floor 98,1543,3,6,2
+1892,Torghast - Map Floor 99,1543,3,6,2
+1893,Torghast - Map Floor 100,1543,3,6,2
+1894,Torghast - Map Floor 23,1543,3,6,2
+1895,Torghast - Map Floor 35,1543,3,6,2
+1896,Torghast - Map Floor 56,1543,3,6,2
+1897,Torghast - Map Floor 62,1543,3,6,2
+1898,Torghast - Map Floor 82,1543,3,6,2
+1899,Torghast - Map Floor 101,1543,3,6,2
+1900,Torghast - Map Floor 58,1543,3,6,2
+1901,Torghast - Map Floor 73,1543,3,6,2
+1902,Torghast - Map Floor 79,1543,3,6,2
+1903,Torghast - Map Floor 85,1543,3,6,2
+1904,Torghast - Map Floor 90,1543,3,6,2
+1905,Torghast - Map Floor 96,1543,3,6,2
+1907,Torghast - Map Floor 102,1543,3,6,2
+1908,Torghast - Map Floor 60,1543,3,6,2
+1909,Torghast - Map Floor 21,1543,3,6,2
+1910,Torghast - Map Floor 91,1543,3,6,2
+1911,Torghast - Entrance,1543,0,6,0
+1912,The Runecarver's Oubliette,1543,0,6,0
+1913,Torghast,1543,0,6,2
+1914,Torghast,1543,3,6,2
+1917,De Other Side,1565,0,6,0
+1920,Torghast,1543,0,6,2
+1921,Torghast,1543,3,6,2
+1922,Draenor,0,2,2,4
+1923,Pandaria,0,2,2,4
+1958,Firelands,198,0,4,0
+1959,Firelands,198,0,4,0
+1960,The Maw,1550,0,3,6
+1961,Korthia,1543,0,3,6
+1962,Torghast,1543,0,6,0
+1963,Torghast,1543,0,6,0
+1964,Torghast,1543,0,6,0
+1965,Torghast,1543,0,6,0
+1966,Torghast,1543,0,6,0
+1967,Torghast,1543,0,6,2
+1968,Torghast,1543,0,6,2
+1969,Torghast,1543,0,6,2
+1970,Zereth Mortis,1550,0,3,6
+1971,Skyhold,619,0,6,64
+1974,Torghast,1543,0,6,0
+1975,Torghast,1543,0,6,0
+1976,Torghast,1543,0,6,0
+1977,Torghast,1543,0,6,0
+1978,Dragon Isles,947,0,2,0
+1979,Torghast,1543,0,6,2
+1980,Torghast,1543,0,6,0
+1981,Torghast,1543,0,6,0
+1982,Torghast,1543,0,6,0
+1983,Torghast,1543,0,6,0
+1984,Torghast,1543,0,6,0
+1985,Torghast,1543,0,6,0
+1986,Torghast,1543,0,6,0
+1987,Torghast,1543,0,6,0
+1988,Torghast,1543,0,6,0
+1989,"Tazavesh, the Veiled Market",1550,0,4,0
+1990,"Tazavesh, the Veiled Market",1550,0,4,0
+1991,"Tazavesh, the Veiled Market",1550,0,4,0
+1992,"Tazavesh, the Veiled Market",1550,0,4,0
+1993,"Tazavesh, the Veiled Market",1550,0,4,0
+1995,"Tazavesh, the Veiled Market",1550,0,4,0
+1996,"Tazavesh, the Veiled Market",1550,0,4,0
+1997,"Tazavesh, the Veiled Market",1995,0,4,0
+1998,Sanctum of Domination,1543,0,4,0
+1999,Sanctum of Domination,1543,0,4,0
+2000,Sanctum of Domination,1543,0,4,0
+2001,Sanctum of Domination,1543,0,4,0
+2002,Sanctum of Domination,1543,0,4,0
+2003,Sanctum of Domination,1543,0,4,0
+2004,Sanctum of Domination,1543,0,4,0
+2005,Ardenweald,1550,0,6,4098
+2006,Cavern of Contemplation,1961,0,5,0
+2007,Gromit Hollow,1961,0,5,0
+2008,Chamber of the Sigil,1961,0,5,0
+2009,TG106_Floor_MM,1543,3,6,2
+2010,Torghast,1543,3,6,2
+2011,Torghast,1543,3,6,2
+2012,Torghast,1543,3,6,2
+2016,"Tazavesh, the Veiled Market",1550,0,6,4
+2017,Spires of Ascension,1533,0,6,0
+2018,Spires of Ascension,1533,0,6,0
+2019,Torghast,1543,3,6,0
+2022,The Waking Shores,1978,0,3,6
+2023,Ohn'ahran Plains,1978,0,3,6
+2024,The Azure Span,1978,0,3,6
+2025,Thaldraszus,1978,0,3,6
+2026,The Forbidden Reach Deprecated,0,0,6,0
+2027,Blooming Foundry,1970,0,5,0
+2028,Locrian Esper,1970,0,5,0
+2029,Gravid Repose,1970,0,5,0
+2030,Nexus of Actualization,1970,0,5,0
+2031,Crypts of the Eternal,1970,0,5,0
+2042,The Crucible,1670,0,4,0
+2046,Zereth Mortis,0,2,2,8196
+2047,Sepulcher of the First Ones,1970,0,4,0
+2048,Sepulcher of the First Ones,1970,0,4,0
+2049,Sepulcher of the First Ones,1970,0,4,0
+2050,Sepulcher of the First Ones,1970,0,4,0
+2051,Sepulcher of the First Ones,1970,0,4,0
+2052,Sepulcher of the First Ones,1970,0,4,0
+2055,Sepulcher of the First Ones,0,2,2,4
+2057,Dragon Isles,0,2,2,4
+2059,Resonant Peaks,2046,2,2,16388
+2061,Sepulcher of the First Ones,1970,0,4,0
+2063,Dragon Isles,0,0,3,0
+2066,Catalyst Wards,1970,0,5,0
+2070,Tirisfal Glades,13,0,3,4098
+2071,Uldaman: Legacy of Tyr,15,0,4,0
+2072,Uldaman: Legacy of Tyr,15,0,4,0
+2073,The Azure Vault,2024,0,4,0
+2074,The Azure Vault,2024,0,4,0
+2075,The Azure Vault,2024,0,4,0
+2076,The Azure Vault,2024,0,4,0
+2077,The Azure Vault,2024,0,4,0
+2080,Neltharus,2022,0,4,0
+2081,Neltharus,2022,0,4,0
+2082,Halls Of Infusion,2025,0,4,0
+2083,Halls Of Infusion,2025,0,4,0
+2084,The Emerald Dreamway,747,0,6,0
+2085,The Primalist Future,2025,0,6,0
+2088,Pandaren Revolution,424,0,6,0
+2089,The Black Empire,947,0,6,0
+2090,The Gnoll War,13,0,6,4098
+2091,War of the Shifting Sands,12,0,6,4098
+2092,Azmerloth,113,0,6,0
+2093,The Nokhud Offensive,1978,0,4,64
+2094,Ruby Life Pools,2022,0,4,64
+2095,Ruby Life Pools,2022,0,4,0
+2096,Brackenhide Hollow,2024,0,4,0
+2097,Algeth'ar Academy,2025,0,4,0
+2098,Algeth'ar Academy,2025,0,4,0
+2099,Algeth'ar Academy,2025,0,4,0
+2100,The Siege Creche,2151,0,5,0
+2101,The Support Creche,2151,0,5,0
+2102,The War Creche,2151,0,5,0
+2106,Brackenhide Hollow,2024,0,4,0
+2107,The Forbidden Reach,0,0,3,0
+2109,The War Creche,2118,0,5,0
+2110,The Support Creche,2118,0,5,0
+2111,The Siege Creche,2118,0,5,0
+2112,Valdrakken,2025,0,3,1048580
+2118,The Forbidden Reach,1978,0,3,6
+2119,Vault of the Incarnates,2025,0,4,0
+2120,Vault of the Incarnates,2025,0,4,0
+2121,Vault of the Incarnates,2025,0,4,0
+2122,Vault of the Incarnates,2025,0,4,0
+2123,Vault of the Incarnates,2025,0,4,0
+2124,Vault of the Incarnates,2025,0,4,0
+2125,Vault of the Incarnates,2025,0,4,0
+2126,Vault of the Incarnates,2025,0,4,0
+2127,The Waking Shores,2057,2,3,4
+2128,The Azure Span,2057,2,3,4
+2129,Ohn'ahran Plains,2057,2,3,4
+2130,Thaldraszus,2057,2,3,4
+2131,The Forbidden Reach,0,2,3,4
+2132,The Azure Span,2024,0,5,0
+2133,Zaralek Cavern,1978,0,3,6
+2134,Valdrakken,2130,2,3,4
+2135,Valdrakken,1978,0,6,0
+2146,The Eastern Glades,18,0,6,0
+2147,Azeroth,0,2,2,4
+2149,Ohn'ahran Plains,0,2,2,4
+2150,Dragonskull Island,2151,0,5,0
+2151,The Forbidden Reach,1978,0,3,6
+2154,Froststone Vault,2151,0,5,0
+2162,Alterac Valley,25,0,6,0
+2165,The Throughway,2133,0,3,0
+2166,"Aberrus, the Shadowed Crucible",2133,0,4,0
+2167,"Aberrus, the Shadowed Crucible",2133,0,4,0
+2168,"Aberrus, the Shadowed Crucible",2133,0,4,0
+2169,"Aberrus, the Shadowed Crucible",2133,0,4,0
+2170,"Aberrus, the Shadowed Crucible",2133,0,4,0
+2171,"Aberrus, the Shadowed Crucible",2133,0,4,0
+2172,"Aberrus, the Shadowed Crucible",2133,0,4,0
+2173,"Aberrus, the Shadowed Crucible",2133,0,4,0
+2174,"Aberrus, the Shadowed Crucible",2133,0,4,0
+2175,Zaralek Cavern,2057,2,3,131076
+2176,The Maelstrom,947,0,6,0
+2183,The Azure Vault,2024,0,6,0
+2184,Zaralek Cavern,2133,0,5,0
+2190,Sanctum of Chronology,2198,0,4,0
+2191,Millennia's Threshold,2198,0,4,0
+2192,Locus of Eternity,2198,0,4,0
+2193,Spoke of Endless Winter,2198,0,4,0
+2194,Crossroads of Fate,2198,0,4,0
+2195,Infinite Conflux,2198,0,4,0
+2196,Twisting Approach,2198,0,4,0
+2197,Immemorial Battlefield,2198,0,4,0
+2198,Dawn of the Infinite,2025,0,4,262272
+2199,Tyrhold Reservoir,2025,0,6,0
+2200,Emerald Dream,1978,0,3,6
+2201,Azq'roth,947,0,4,0
+2202,Azewrath,946,0,4,0
+2203,Azmourne,118,0,4,0
+2204,Azmerloth,2092,0,4,0
+2205,Ulderoth,905,0,4,0
+2206,A.Z.E.R.O.T.H.,1462,0,4,0
+2207,The Warlands,947,0,4,0
+2211,"Aberrus, the Shadowed Crucible",2133,0,6,0
+2213,City of Threads,2255,0,3,4
+2214,The Ringing Deeps,2274,0,3,6
+2215,Hallowfall,2274,0,3,6
+2216,City of Threads - Lower,2255,0,3,4
+2220,The Nighthold,680,0,4,0
+2221,The Nighthold,680,0,4,0
+2228,The Black Empire,947,0,4,0
+2230,Halls Of Valor,634,0,4,0
+2231,Halls Of Valor,634,0,4,0
+2232,Amirdrassil,2200,0,4,0
+2233,Amirdrassil,2200,0,4,0
+2234,Amirdrassil,2200,0,4,0
+2235,The Northern Boughs,2234,0,4,0
+2236,The Eastern Boughs,2234,0,4,0
+2237,The Southern Boughs,2234,0,4,0
+2238,Amirdrassil,2200,0,4,0
+2239,Amirdrassil,1978,0,3,4
+2240,Amirdrassil,2200,0,4,0
+2241,Emerald Dream,0,2,3,131076
+2244,Amirdrassil,2200,0,4,0
+2248,Isle of Dorn,2274,0,3,6
+2249,Fungal Folly,2248,0,4,0
+2250,Kriegval's Rest,2248,0,4,0
+2251,The Waterworks,2214,0,4,0
+2252,Dragon Isles,0,2,2,4
+2253,Sor'theril Barrow Den,2200,0,5,524288
+2254,Barrows of Reverie,2200,0,5,524288
+2255,Azj-Kahet,2274,0,3,6
+2256,Azj-Kahet - Lower,2274,0,3,6
+2257,Arathi Highlands,0,0,3,524288
+2259,Tak-Rethan Abyss,2255,0,4,0
+2262,Traitor's Rest,2024,0,6,0
+2266,Millenia's Threshold,2025,0,4,0
+2268,Amirdrassil,2057,2,3,4
+2269,Earthcrawl Mines,2248,0,4,0
+2270,Azj' Kahet,2276,2,3,524324
+2271,Isle of Dorn,2276,2,3,524324
+2272,The Ringing Deeps,2276,2,3,524324
+2273,Hallowfall,2276,2,3,524292
+2274,Khaz Algar,947,0,2,2097152
+2275,11.0 - Underground [Deprecated],0,0,6,0
+2276,Khaz Algar,0,2,2,655364
+2277,Nightfall Sanctum,2215,0,4,0
+2291,Nerub-ar Palace,2255,0,4,68
+2292,Nerub-ar Palace,2255,0,4,70
+2293,Nerub-ar Palace,2255,0,4,68
+2294,Nerub-ar Palace,2255,0,4,0
+2295,Nerub-ar Palace,2255,0,4,0
+2296,Nerub-ar Palace,2255,0,4,0
+2298,Nerub-ar Palace,0,2,3,131076
+2299,The Underkeep,2255,0,4,0
+2300,The Sinkhole,2215,0,4,0
+2301,The Sinkhole,2215,0,4,0
+2302,The Dread Pit,2214,0,4,0
+2303,Darkflame Cleft,2214,0,4,0
+2304,DarkFlame Cleft,2214,0,4,0
+2305,Dalaran,947,0,4,0
+2306,Dalaran,947,0,4,0
+2307,Dalaran,947,0,4,0
+2308,Priory of the Sacred Flame,2215,0,4,0
+2309,Priory of the Sacred Flame,2215,0,4,0
+2310,Skittering Breach,2215,0,4,0
+2311,11.0 -  Hallowfall - [Spreading the Light]- Disabled,2215,0,3,524292
+2312,Mycomancer Cavern,2215,0,4,0
+2313,The Spiral Weave,2255,0,4,0
+2314,Tak-Rethan Abyss,2255,0,4,0
+2315,The Rookery,2248,0,4,0
+2316,The Rookery,2248,0,4,0
+2317,The Rookery,2248,0,4,0
+2318,The Rookery,2248,0,4,0
+2319,The Rookery,2248,0,4,0
+2320,The Rookery,2248,0,4,0
+2321,Chamber of Heart,81,0,4,64
+2322,Hall of Awakening,2248,0,4,0
+2328,The Proscenium,2248,0,3,524292
+2330,Priory of the Sacred Flame,2215,0,6,0
+2335,Cinderbrew Meadery,2248,0,4,0
+2339,Dornogal,2248,0,3,1048580
+2341,The Stonevault,2214,0,4,0
+2343,City of Threads,2213,0,4,0
+2344,City of Threads,2213,0,4,0
+2345,Deephaul Ravine,2214,0,6,0
+2346,Undermine,2214,0,3,6
+2347,The Spiral Weave,2255,0,4,0
+2348,Zekvir's Lair,2255,0,4,0
+2351,Razorwind Shores,12,0,3,131076
+2352,Founder's Point,13,0,3,131076
+2354,Silithus,12,0,3,528390
+2357,City of Echoes,2255,0,4,0
+2358,City of Echoes,2255,0,4,0
+2359,The Dawnbreaker,2215,0,4,0
+2362,Blackrock Depths,32,0,4,0
+2363,Blackrock Depths,32,0,4,0
+2366,The Wandering Isle,947,0,3,528390
+2367,Vault of Memory,2248,0,4,524288
+2368,Hall of Awakening,2248,0,4,0
+2369,Siren Isle,2274,0,3,524292
+2371,K'aresh,2274,0,3,6
+2372,Arathi Highlands,13,0,3,524292
+2373,The War Creche,2118,0,4,4
+2374,Undermine,0,2,3,131076
+2375,The Forgotten Vault,2369,0,5,0
+2379,"Ny'alotha, the Waking City",947,0,4,0
+2381,"Ny'alotha, the Waking City",947,0,4,0
+2382,"Ny'alotha, the Waking City",947,0,4,0
+2383,"Ny'alotha, the Waking City",947,0,4,0
+2384,"Ny'alotha, the Waking City",947,0,4,0
+2387,Operation: Floodgate,2214,0,4,0
+2388,Operation: Floodgate,2214,0,4,0
+2393,Silvermoon City,2395,0,3,1048580
+2394,Labyrinth,12,0,4,0
+2395,Eversong Woods,2537,0,3,6
+2396,Excavation Site 9,2214,0,4,0
+2397,Slayer's Rise,0,0,3,0
+2398,K'aresh,0,2,3,655364
+2401,Alliance Housing District,0,2,3,131076
+2402,Horde Housing District,0,2,3,131076
+2403,Vision of Orgrimmar,12,0,3,524288
+2404,Vision of Stormwind,13,0,3,524292
+2405,Voidstorm,2537,0,3,6
+2406,Undermine,2214,0,4,0
+2407,Undermine,2214,0,4,0
+2408,Undermine,2214,0,4,0
+2409,Undermine,2214,0,4,0
+2411,Undermine,2214,0,4,0
+2413,Harandar,2537,0,3,6
+2418,Scarlet Halls,18,0,4,0
+2420,Sidestreet Sluice,2346,0,4,0
+2421,Sidestreet Sluice,2346,0,4,0
+2422,Sidestreet Sluice,2346,0,4,0
+2423,Sidestreet Sluice,2346,0,4,0
+2424,Isle of Quel'Danas,2537,0,3,6
+2425,Demolition Dome,2346,0,4,0
+2426,Demolition Dome,2346,0,4,0
+2427,Sporefall,2413,0,4,0
+2428,Undermine,2214,0,4,0
+2431,Minimap_RingingDeeps_Coreway,2214,3,6,2
+2432,Isle of Quel'Danas,2537,0,3,528390
+2433,Murder Row,2393,0,4,0
+2434,Augurs' Terrace,2433,0,4,0
+2435,The Illicit Rain,2433,0,4,0
+2437,Zul'Aman,2537,0,3,6
+2438,Scarlet Halls,18,0,4,0
+2443,Silvermoon City,0,0,3,0
+2444,Slayer's Rise,2405,0,3,4
+2447,Dastardly Dome,2346,0,3,524288
+2449,Eco-Dome Al'dani,2371,0,4,0
+2451,Arathi Highlands,13,0,3,528388
+2452,Archival Assault,2371,0,4,0
+2453,Archival Assault,2371,0,4,0
+2454,Archival Assault,2371,0,4,0
+2455,Archival Assault,2371,0,4,0
+2460,Manaforge Omega,2371,0,4,0
+2461,Manaforge Omega,2371,0,4,0
+2462,Manaforge Omega,2371,0,4,0
+2463,Manaforge Omega,2371,0,4,0
+2464,Manaforge Omega,2371,0,4,0
+2465,Manaforge Omega,2371,0,4,4160
+2466,Manaforge Omega,2371,0,4,0
+2467,Manaforge Omega,2371,0,4,0
+2468,Manaforge Omega,2371,0,4,0
+2469,Manaforge Omega,2371,0,4,0
+2470,Manaforge Omega,2371,0,4,0
+2471,Manaforge Omega,2371,0,4,0
+2472,Tazavesh,2371,0,3,0
+2476,Archival Assault,2371,0,4,0
+2477,Voidscar Cavern,2371,0,5,0
+2479,Voidstorm,0,2,3,131076
+2480,Harandar,0,2,3,135174
+2481,Eastern Kingdoms,0,2,2,131076
+2484,Voidrazor Sanctuary,2371,0,4,524288
+2492,Windrunner Spire,2395,0,4,0
+2493,Windrunner Spire,2395,0,4,0
+2494,Windrunner Spire,2395,0,4,0
+2496,Windrunner Spire,2395,0,4,0
+2497,Windrunner Spire,2395,0,4,0
+2498,Windrunner Spire,2395,0,4,0
+2499,Windrunner Spire,2395,0,4,0
+2500,The Blinding Vale,2413,0,4,0
+2501,Maisara Caverns,2437,0,4,0
+2502,Shadow Enclave,2395,0,4,524288
+2503,Twilight Crypts,2437,0,4,524288
+2504,Twilight Crypts,2437,0,4,524288
+2505,Gulf of Memory,2413,0,4,524288
+2506,Shadowguard Point,2405,0,4,524288
+2507,Torment's Rise,2405,0,4,524288
+2509,Vaults of Atal'Utek,2512,0,3,4
+2510,The Grudge Pit,2413,0,3,524288
+2511,Magisters' Terrace,2424,0,4,0
+2512,The Coiled Isle,2537,0,3,6
+2513,Den of Nalorakk,2437,0,4,0
+2514,Den of Nalorakk,2437,0,4,0
+2515,Magister's Terrace,2424,0,4,0
+2516,Magister's Terrace,2424,0,4,0
+2517,Magister's Terrace,2424,0,4,0
+2518,Magister's Terrace,2424,0,4,0
+2519,Magister's Terrace,2424,0,4,0
+2520,Magister's Terrace,2424,0,4,0
+2522,Abundant Grotto,2413,0,5,0
+2523,Abundant Grotto,2413,0,5,0
+2525,The Darkway,2393,0,4,0
+2526,Lair of Predaxas,2405,0,5,0
+2527,Lair of Predaxas,2405,0,5,0
+2528,Sunkiller Sanctum,2405,0,4,0
+2529,The Voidspire,2405,0,4,0
+2530,The Voidspire,2405,0,4,0
+2531,The Dreamrift,2413,0,4,0
+2532,The Dreamrift,2413,0,4,0
+2533,March on Quel'Danas,2537,0,4,0
+2534,March on Quel'Danas,2533,0,4,0
+2535,Atal'Aman,2437,0,4,0
+2536,Atal'Aman,2437,0,3,4
+2537,Quel'Thalas,13,0,2,258
+2540,Sunkiller Sanctum,0,2,6,4
+2541,Arcantina,2537,0,4,524288
+2545,Parhelion Plaza,2424,0,4,0
+2547,Collegiate Calamity,2393,0,4,0
+2556,Nexus Point Xenas,2405,0,4,0
+2557,Derelict Legion Vessel,646,0,4,0
+2558,Derelict Legion Vessel,646,0,4,0
+2561,Quel'Thalas,2481,2,2,921670
+2564,Den of Nalorakk,2437,0,4,0
+2565,Isle of Quel'Danas,2537,0,3,524292
+2566,Isle of Quel'Danas,2432,0,3,524288
+2567,Eversong Woods,2481,2,3,4102
+2568,Zul'Aman,2481,2,3,4102
+2569,Isle of Quel'Danas,2481,2,3,4102
+2571,Sunkiller Sanctum,2405,0,4,0
+2572,Voidscar Arena,2405,0,4,0
+2573,Voidscar Arena,2405,0,4,0
+2574,Voidscar Arena,2405,0,4,0
+2575,Gulf of Memory,2413,0,4,0
+2576,The Den,2413,0,5,0
+2577,Collegiate Calamity,2393,0,4,64
+2578,Collegiate Calamity,2393,0,4,64
+2579,Wartha'nan Crypts,2395,0,5,0
+2580,Loaknit Den,2437,0,5,0
+2581,Voidburrow,2405,0,5,0
+2582,Voidburrow,2405,0,5,0
+2583,Wit'Kalar Crypt,2437,0,5,0
+2584,Revantusk Sedge,2437,0,5,0
+2585,Zul'Aman,2437,0,3,524288
+2588,Altar of Fangs,2509,0,4,0
+2589,Altar of Fangs,2509,0,4,0
+2590,Altar of Fangs,2509,0,4,0
+2594,Eversong Woods,2395,0,3,524288
+2598,Ritual Site,0,0,3,0
+2599,Val,2405,0,3,524294
+2600,Naigtal,2405,0,3,524294
+2605,Silvermoon City,2395,0,3,1572868
+2606,The Venomous Abyss,2512,0,4,0
+2607,The Venomous Abyss,2512,0,4,0
+2608,The Venomous Abyss,2512,0,4,0
+2609,The Venomous Abyss,2512,0,4,0
+2610,The Venomous Abyss,2512,0,4,0
+2613,The Underbelly,2509,0,5,0
+2617,Void Acropolis,2599,0,4,0
+2618,Void Acropolis,2599,0,5,0
+2619,Void Acropolis,2599,0,5,0
+2620,Forgotten Depths,2599,0,5,0
+2621,Forgotten Depths,2599,0,5,0
+2622,Val,0,2,3,68
+2623,Naigtal,2405,2,3,524356
+2632,The Tidebound Grotto,2512,0,4,0
+2633,The Ring of Glory,2512,0,3,0
+2634,Venomfall Deeps,2512,0,4,0
+2635,Gnarldor Isle,2512,0,4,524288
+2636,Vault of Restless Bones,2509,0,4,0
+2637,Ruuk'Jar's Clutch,2509,0,5,0
+2638,Profaned Mausoleum,2509,0,5,0
+2639,Crypt of the Denied,2512,0,5,0
+2640,Infested Tomb,2512,0,5,0
+2641,Crypt of the Lost Warrior,2512,0,5,0
+2642,Tomb of the Lost Priest,2512,0,5,0
+2643,Crypt of the Lost Mason,2512,0,5,0
+2644,Crypt of the Disgraced,2512,0,5,0
+2645,Kin's Rest,2512,0,5,0
+2646,Vilaldoun,2600,0,5,524288
+2647,The Labyrinth of Kindo'jan,2395,0,4,2
+2648,The Labyrinth of Kindo'jan,2395,0,4,0
+2649,The Lycaneum,2424,0,5,0
+2668,The Great Sea,0,0,3,0
+2669,The Unbinding of Kith'ix,2613,0,4,0
+2670,The Unbinding of Kith'ix,2613,0,4,0
+2671,The Labyrinth of Kindo'jan,0,2,3,131076

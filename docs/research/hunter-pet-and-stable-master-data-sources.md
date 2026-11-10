@@ -1,5 +1,7 @@
 # Hunter Pet And Stable Master Data Sources Research
 
+> **Historical document (note added 2026-11-10).** This is the 2026-04-28 research, kept as written. Some of the code it describes has changed since: `SavedVars.lua` has been removed (saved-variable defaults live only in `Settings.lua`), the stable master data and pins it proposes now ship, and the pet and stable master data now come from the Wowhead pipeline plus Blizzard's map tables (`scrapper/area_map_resolver.py`). For the current state see `AGENTS.md` and `docs/research/data-refresh-runbook.md`.
+
 ## Questions
 
 1. Is there an existing library, addon, or database with updated hunter pet spawn data that GiuiceHunterPets can safely reuse or import?

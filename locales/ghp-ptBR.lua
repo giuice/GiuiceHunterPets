@@ -1,47 +1,86 @@
-local L = LibStub("AceLocale-3.0"):NewLocale("ghp", "ptBR")
+-- Brazilian Portuguese. Must define every key of ghp-enUS.lua (tests/locale_parity_test.lua).
+-- Wording follows the ptBR client: hunter pets are "ajudantes".
+local L = LibStub("AceLocale-3.0"):NewLocale("GiuiceHunterPets", "ptBR")
 if not L then return end
 
-L["NO FURTHER INFO YET..."] = "AINDA SEM INFORMAÇÕES...";
-L["Ghostcrawler_info"] = "Encontrado patrulhando uma grande parte das Profundezas Abissais em Vash'jir.  Ele bate forte, tenha nível de item 85 com equipamentos decentes ou você pode morrer antes de terminar de domesticá-lo.";
-L["Boros_info"] =  "Localizado na Fazenda dos Dabyrie, Planalto Arathi. Exatamente ao Norte da Fazenda dos Dabyrie."
-L["Cackle_info"] = "Localizado na Enseada de Faldir, Planalto Arathi. Em um pequeno pedaço de rocha erguida."
-L["Glint_info"] = "Localizado no Circulo da União Interna, Planalto Arathi. "
-L["Phalanax_info"] = "Localizado em Forte Punho de Pedra, Planalto Arathi. Dentro do oeste da caverna do Ogro" 
-L["Ripwing_info"] = "Ele percorre a parte mais alta da colina mostrada no mapa." 
-L["Saurix_info"] = "Localizado no Planalto Arathi. Exatamente ao Norte da Ponta do Refúgio"
-L["Snuffles_info"] = "Localizado na Casa Grande do Norte, Planalto Arathi. Em um pequeno galpão."
-L["Swee_info"] = "Localizado na Fazenda Go'Shek, Planalto Arathi. Na Fazenda Go'shek em alguns estábulos."
-L["Zorn_info"] = "Localizado na Serra do Machado, Planalto Arathi. Localizado no canto noroeste, entre a parede e as montanhas, na fase original da zona."
-L["-Ghostcrawler_info"] = "He can be found wandering the southwest corner of the Abyssal Depths along the Abandoned Reef."
+-- Stable window
+L["WINDOW_TITLE"] = "Visualizador de ajudantes de caçador do Giuice"
+L["SEARCH_OPTIONS"] = "Opções de busca"
+L["FAMILY"] = "Família"
+L["DIET"] = "Dieta"
+L["NORMAL"] = "Normal"
+L["STABLE_UNLOADED"] = "Os dados do estábulo não estão disponíveis no momento. Para ver todos os dados do estábulo, talvez seja preciso sair da instância ou falar com um mestre de estábulo."
+L["STABLE_EMPTY"] = "Nenhum ajudante do estábulo foi retornado para este caçador."
+L["ACTIVE_PETS_HINT"] = "Apenas seus ajudantes ativos estão listados abaixo."
+L["FAMILY_FILTER_ALL"] = "Todas as famílias"
+L["FAMILY_FILTER_COUNT"] = "%d famílias"
+L["NO_SEARCH_MATCH"] = "Nenhum ajudante corresponde à sua busca."
+L["NO_PET_TO_SHOW"] = "Nenhum ajudante para mostrar ainda. Os ajudantes aparecerão aqui assim que o jogo retornar seus ajudantes ativos ou do estábulo."
+L["LOADED_MESSAGE"] = "GiuiceHunterPets carregado com sucesso!"
 
---Pet Classes
+-- Main window views
+L["TAB_MY_PETS"] = "Meus ajudantes"
+L["TAB_PET_FINDER"] = "Localizador de ajudantes"
 
-L["RARE_PET"] = "Raro"
-L["RARE_ELITE_PET"] = "Elite Raro";
-L["ELITE_PET"]      = "Elite"     ;
-L["STABLE_MASTER"] = "Mestre de Estábulo";
-L["BOSS"]       = "Chefe"      ;
-L["WORLD_BOSS"] = "Chefe Mundial";
+-- Pet finder (wild pets from the addon data)
+L["FINDER_CLASSIFICATION"] = "Classificação"
+L["FINDER_CLASS_ALL"] = "Todos"
+L["FINDER_CLASS_RARE"] = "Raros"
+L["FINDER_CLASS_ELITE"] = "Elite"
+L["FINDER_CLASS_RARE_AND_ELITE"] = "Raros e elite"
+L["FINDER_RESULT_COUNT"] = "%d ajudantes encontrados"
+L["FINDER_NO_MATCH"] = "Nenhum ajudante selvagem corresponde à sua busca."
+L["FINDER_SELECT_HINT"] = "Selecione um ajudante na lista para ver os detalhes."
+L["FINDER_ZONE"] = "Zona: %s"
+L["FINDER_SHOW_ON_MAP"] = "Mostrar no mapa"
+L["UNKNOWN_LOCATION"] = "Local desconhecido"
+L["FINDER_INSTANCE_NO_MAP"] = "Dentro de uma instância - sem mapa"
+L["FINDER_MAP_IN_COMBAT"] = "O localizador de ajudantes não pode abrir o mapa-múndi durante o combate."
 
---PetLog
+-- Minimap button tooltip
+L["MINIMAP_LEFT_CLICK"] = "Clique esquerdo: mostrar/ocultar a janela de ajudantes"
+L["MINIMAP_RIGHT_CLICK"] = "Clique direito: abrir as configurações"
 
-L["TAMEABLE"] = "|cFF00FF00DOMÁVEL!|r"
-L["BM_ONLY"] = "|cFFFFFF00EXÓTICO: |cFFFFFFFFBM APENAS!"
-L["SPEC"] = "|cFFFFFF00Especialização: |cFFFFFFFF"
-L["TAMED_ABILITIES"] = "|cFFFFFF00Habilidades de domesticação:|cFFFFFFFF"
-L["ALREADY_TAMED"] = "|cFFFF0000Já domesticado!"
-L["PET_NAME"] = "|cFFFFFF00Nome do Pet: |cFFFFFFFF"
-L["FOUND_IN"] = "|cFFFFFF00Encontrado em: |cFFFFFFFF"
-L["PET_FAMILY"] = "|cFFFFFF00Família: |cFFFFFFFF"
-L["WILD_LEVEL"] = "|cFFFFFF00Nível Selvagem Máximo: |cFFFFFFFF"
-L["FEATHERMANE_CHECK"] = "|cFFFF0000Você não pode domesticar este PET porque não completou | r [Noite da selva]"
-L["CANNOT_TAME"] = "|cFFFF0000Não pode ser domado!"
-L["PET_LOGGED"] = "|cFF00FF00[Aspecto do caçador]:|r Pet domesticado e logado!"
-L["PET_ALREADY_LOGGED"] = "|cFFFF0000[Aspecto do caçador]:|r Pet ja domesticado!"
-L["FOUND"] = "PET ENCONTRADO"
-L["STABLE_SCAN"] = "Estábulos foram verificados!"
-L["ANIMAL_COMPANION_SLOT"] = "\n|cFFFFC300Talento de companheiro animal:\n|cFFFFFFFFColoque o PET que você deseja ver como seu Pet Secundário neste slot!"
+-- World-map pin tooltip
+L["PIN_LEVEL_RANGE"] = "Nível %d-%d"
+L["PIN_SPAWN_POINTS"] = "%d pontos de surgimento (exibidos ao passar o mouse)"
+L["PIN_CLICK_WAYPOINT"] = "Clique para pôr um marcador no mapa"
+L["PIN_WAYPOINT_INVALID_MAP"] = "Você não pode pôr um marcador neste mapa."
+L["PIN_ABILITIES"] = "Habilidades:"
 
-L["Tenacity"] = "Tenacidade";
-L["Cunning"]  =  "Astúcia";
-L["Ferocity"] = "Ferocidade";
+-- Pet family diet (food types)
+L["DIET_MEAT"] = "Carne"
+L["DIET_FISH"] = "Peixe"
+L["DIET_RAW_MEAT"] = "Carne crua"
+L["DIET_RAW_FISH"] = "Peixe cru"
+L["DIET_CHEESE"] = "Queijo"
+L["DIET_BREAD"] = "Pão"
+L["DIET_FUNGUS"] = "Fungo"
+L["DIET_FRUIT"] = "Fruta"
+
+-- Creature classification (labels with no matching Blizzard global string)
+L["CLASSIFICATION_TRIVIAL"] = "Trivial"
+L["CLASSIFICATION_MINOR"] = "Menor"
+
+-- Unit tooltip
+L["UNIT_TOOLTIP_HEADER"] = "Informações de ajudante de caçador:"
+L["UNIT_CLASSIFICATION"] = "Classificação: %s"
+L["UNIT_TAMEABLE"] = "Domável: %s"
+L["TAMEABLE_YES_REQUIRES_BM"] = "Sim - Requer Domínio das Feras"
+L["TAMEABLE_YES_EXOTIC"] = "Sim (Exótico)"
+L["CREATURE_ID"] = "ID da criatura: %s"
+
+-- Settings panel
+L["SETTING_STABLE_MASTER_PINS"] = "Mostrar marcadores de mestres de estábulo"
+L["SETTING_STABLE_MASTER_PINS_TOOLTIP"] = "Ativa ou desativa os marcadores de mestres de estábulo no mapa-múndi e no minimapa"
+L["SETTING_WORLD_MAP_PINS"] = "Mostrar marcadores de ajudantes no mapa-múndi"
+L["SETTING_WORLD_MAP_PINS_TOOLTIP"] = "Ativa ou desativa a exibição dos locais de ajudantes domáveis no mapa-múndi."
+L["SETTING_PINS_ALL"] = "Marcadores de todos os ajudantes"
+L["SETTING_PINS_RARE"] = "Marcadores de ajudantes raros"
+L["SETTING_PINS_ELITE"] = "Marcadores de ajudantes elite"
+L["SETTING_PINS_RARE_AND_ELITE"] = "Marcadores de ajudantes raros e elite"
+L["SETTING_PINS_DISABLED"] = "Desativar marcadores de ajudantes"
+L["SETTING_MINIMAP_PINS"] = "Mostrar marcadores de ajudantes no minimapa"
+L["SETTING_MINIMAP_PINS_TOOLTIP"] = "Ativa ou desativa a exibição de ajudantes domáveis próximos no minimapa"
+L["SETTING_UNIT_TOOLTIPS"] = "Mostrar informações de ajudante nas dicas de feras"
+L["SETTING_UNIT_TOOLTIPS_TOOLTIP"] = "Ativa ou desativa as linhas de ajudante de caçador (família, classificação, domável, ID da criatura) adicionadas às dicas de feras"

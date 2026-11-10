@@ -1,135 +1,87 @@
-local L = LibStub("AceLocale-3.0"):NewLocale("ghp", "enUS", true)
+-- Base locale (English). Every key used by the addon must be defined here;
+-- other locales fall back to these values for keys they do not define.
+-- Runtime code reads it with LibStub("AceLocale-3.0"):GetLocale("GiuiceHunterPets").
+local L = LibStub("AceLocale-3.0"):NewLocale("GiuiceHunterPets", "enUS", true)
 if not L then return end
 
+-- Stable window
+L["WINDOW_TITLE"] = "Giuice's hunter pets viewer"
+L["SEARCH_OPTIONS"] = "Search Options"
+L["FAMILY"] = "Family"
+L["DIET"] = "Diet"
+L["NORMAL"] = "Normal"
+L["STABLE_UNLOADED"] = "Stable data is not available right now. Full stable data may require leaving the instance or opening a stable master."
+L["STABLE_EMPTY"] = "No stable pets were returned for this hunter."
+L["ACTIVE_PETS_HINT"] = "Only your active pets are listed below."
+L["FAMILY_FILTER_ALL"] = "All families"
+L["FAMILY_FILTER_COUNT"] = "%d families"
+L["NO_SEARCH_MATCH"] = "No pets match your search."
+L["NO_PET_TO_SHOW"] = "No pet to show yet. Pets will appear here once the game returns your active or stabled pets."
+L["LOADED_MESSAGE"] = "GiuiceHunterPets loaded successfully!"
 
-L["NO FURTHER INFO YET..."] = "NO FURTHER INFO YET...";
-L["Ghostcrawler_info"] = "Found patrolling a large section of the Abyssal Depths in Vash'jir.  It hits hard, be 85+ with decent gear or you may die before you finish taming it.";
-L["Boros_info"] =  "Located in Dabyrie's Farmstead, Arathi Highlands. Due north of Dabyrie's Farmstead."
-L["Cackle_info"] = "Located in Faldir's Cove, Arathi Highlands. On a little patch of upraised rock."
-L["Glint_info"] = "Located in Circle Of Inner Binding, Arathi Highlands. "
-L["Phalanax_info"] = "Located in Boulderfist Hall, Arathi Highlands. Within the western ogre cave" 
-L["Ripwing_info"] = "He roams around the tallest part of the hill shown in the map." 
-L["Saurix_info"] = "Located in Arathi Highlands. Due north of Refuge Point"
-L["Snuffles_info"] = "Located in Northfold Manor, Arathi Highlands. In a small shed."
-L["Swee_info"] = "Located in Go'Shek Farm, Arathi Highlands. At Go'shek farm in some stables."
-L["Zorn_info"] = "Located in Thoradin's Wall, Arathi Highlands. Located in the very north-west corner, between the wall and mountains, in the original phase of the zone."
-L["-Ghostcrawler_info"] = "He can be found wandering the southwest corner of the Abyssal Depths along the Abandoned Reef."
+-- Main window views
+L["TAB_MY_PETS"] = "My pets"
+L["TAB_PET_FINDER"] = "Pet finder"
 
-L["RARE_PET"] = "Rare"
-L["RARE_ELITE_PET"] = "Rare_Elite";
-L["ELITE_PET"]      = "Elite"     ;
-L["NORMAL_PET"]    = "Normal";
-L["STABLE_MASTER"] = "Stable Master";
-L["BOSS"]       = "Boss"      ;
-L["WORLD_BOSS"] = "World Boss";
+-- Pet finder (wild pets from the addon data)
+L["FINDER_CLASSIFICATION"] = "Classification"
+L["FINDER_CLASS_ALL"] = "All"
+L["FINDER_CLASS_RARE"] = "Rare"
+L["FINDER_CLASS_ELITE"] = "Elite"
+L["FINDER_CLASS_RARE_AND_ELITE"] = "Rare and Elite"
+L["FINDER_RESULT_COUNT"] = "%d pets found"
+L["FINDER_NO_MATCH"] = "No wild pets match your search."
+L["FINDER_SELECT_HINT"] = "Select a pet in the list to see its details."
+L["FINDER_ZONE"] = "Zone: %s"
+L["FINDER_SHOW_ON_MAP"] = "Show on map"
+L["UNKNOWN_LOCATION"] = "Unknown location"
+L["FINDER_INSTANCE_NO_MAP"] = "Inside an instance - no map"
+L["FINDER_MAP_IN_COMBAT"] = "The pet finder can't open the world map during combat."
 
---PetLog
+-- Minimap button tooltip
+L["MINIMAP_LEFT_CLICK"] = "Left Click: Toggle pet window"
+L["MINIMAP_RIGHT_CLICK"] = "Right Click: Open settings"
 
-L["TAMEABLE"] = "|cFF00FF00TAMEABLE!|r"
-L["BM_ONLY"] = "|cFFFFFF00EXOTIC: |cFFFFFFFFBM ONLY!"
-L["SPEC"] = "|cFFFFFF00Specialization: |cFFFFFFFF"
-L["TAMED_ABILITIES"] = "|cFFFFFF00Tamed Abilities:|cFFFFFFFF"
-L["ALREADY_TAMED"] = "|cFFFF0000Already Tamed!"
-L["PET_NAME"] = "|cFFFFFF00Pet Name: |cFFFFFFFF"
-L["FOUND_IN"] = "|cFFFFFF00Found in: |cFFFFFFFF"
-L["PET_FAMILY"] = "|cFFFFFF00Family: |cFFFFFFFF"
-L["WILD_LEVEL"] = "|cFFFFFF00Max Wild Level: |cFFFFFFFF"
-L["FEATHERMANE_CHECK"] = "|cFFFF0000You Cannot Tame this pet because you\nhave not completed|r [Night of the Wilds]"
-L["CANNOT_TAME"] = "|cFFFF0000Cannot Be Tamed!"
-L["PET_LOGGED"] = "|cFF00FF00[Aspect Of The Hunter]:|r Pet tamed and logged!"
-L["PET_ALREADY_LOGGED"] = "|cFFFF0000[Aspect Of The Hunter]:|r Pet already tamed!"
-L["FOUND"] = "PET FOUND"
-L["STABLE_SCAN"] = "Stables have been scanned!"
-L["ANIMAL_COMPANION_SLOT"] = "\n|cFFFFC300Animal Companion Talent:\n|cFFFFFFFFPlace the pet you want to see as your second pet in this slot!"
+-- World-map pin tooltip
+L["PIN_LEVEL_RANGE"] = "Level %d-%d"
+L["PIN_SPAWN_POINTS"] = "%d spawn points (shown while hovering)"
+L["PIN_CLICK_WAYPOINT"] = "Click to set a waypoint"
+L["PIN_WAYPOINT_INVALID_MAP"] = "You can't place a waypoint on this map."
+L["PIN_ABILITIES"] = "Abilities:"
 
+-- Pet family diet (food types)
+L["DIET_MEAT"] = "Meat"
+L["DIET_FISH"] = "Fish"
+L["DIET_RAW_MEAT"] = "Raw Meat"
+L["DIET_RAW_FISH"] = "Raw Fish"
+L["DIET_CHEESE"] = "Cheese"
+L["DIET_BREAD"] = "Bread"
+L["DIET_FUNGUS"] = "Fungus"
+L["DIET_FRUIT"] = "Fruit"
 
--- specs
+-- Creature classification (labels with no matching Blizzard global string)
+L["CLASSIFICATION_TRIVIAL"] = "Trivial"
+L["CLASSIFICATION_MINOR"] = "Minor"
 
-L["Tenacity"] = true;
-L["Cunning"]  =  true;
-L["Ferocity"] = true;
+-- Unit tooltip
+L["UNIT_TOOLTIP_HEADER"] = "Hunter Pet Information:"
+L["UNIT_CLASSIFICATION"] = "Classification: %s"
+L["UNIT_TAMEABLE"] = "Tamable: %s"
+L["TAMEABLE_YES_REQUIRES_BM"] = "Yes - Requires Beast Mastery"
+L["TAMEABLE_YES_EXOTIC"] = "Yes (Exotic)"
+L["CREATURE_ID"] = "Creature ID: %s"
 
-L["Mechanical"] = true
-L["Gorilla"] = true
-L["Felhunter"] = true
-L["Serpent"] = true
-L["Crab"] = true
-L["Spider"] = true
-L["Bat"] = true
-L["Carrion Bird"] = true
-L["Boar"] = true
-L["Feathermane"] = true
-L["Raptor"] = true
-L["Wolf"] = true
-L["Bear"] = true
-L["Crocolisk"] = true
-L["Felguard"] = true
-L["Camel"] = true
-L["Water Strider"] = true
-L["Wasp"] = true
-L["Storm Elemental"] = true
-L["Remote Control"] = true
-L["Turtle"] = true
-L["Toad"] = true
-L["Warp Stalker"] = true
-L["Earth Elemental"] = true
-L["Devilsaur"] = true
-L["Abomination"] = true
-L["Hound"] = true
-L["Clefthoof"] = true
-L["Monkey"] = true
-L["Courser"] = true
-L["Hyena"] = true
-L["Worm"] = true
-L["Spirit Beast"] = true
-L["Water Elemental"] = true
-L["Rodent"] = true
-L["Scorpid"] = true
-L["Ravager"] = true
-L["Pterrordax"] = true
-L["Observer"] = true
-L["Gruffhorn"] = true
-L["Succubus"] = true
-L["Hydra"] = true
-L["Voidwalker"] = true
-L["Stone Hound"] = true
-L["Voidlord"] = true
-L["Crane"] = true
-L["Doomguard"] = true
-L["Fel Imp"] = true
-L["Direhorn"] = true
-L["Wrathguard"] = true
-L["Infernal"] = true
-L["Mammoth"] = true
-L["Oxen"] = true
-L["Blood Beast"] = true
-L["Wind Serpent"] = true
-L["Riverbeast"] = true
-L["Stag"] = true
-L["Aqiri"] = true
-L["Moth"] = true
-L["Beetle"] = true
-L["Abyssal"] = true
-L["Shale Beast"] = true
-L["Zombie"] = true
-L["Fox"] = true
-L["Fire Elemental"] = true
-L["Tallstrider"] = true
-L["Basilisk"] = true
-L["Chimaera"] = true
-L["Bird of Prey"] = true
-L["Imp"] = true
-L["Sporebat"] = true
-L["Core Hound"] = true
-L["Lizard"] = true
-L["Shivarra"] = true
-L["Dragonhawk"] = true
-L["Ghoul"] = true
-L["Cat"] = true
-L["Ray"] = true
-L["Scalehide"] = true
-L["Carapid"] = true
-L["Terrorguard"] = true
-
-
-
+-- Settings panel
+L["SETTING_STABLE_MASTER_PINS"] = "Show Stable Master Pins"
+L["SETTING_STABLE_MASTER_PINS_TOOLTIP"] = "Enable or disable showing stable master pins on the world map and minimap"
+L["SETTING_WORLD_MAP_PINS"] = "Show Pet Pins on World Map"
+L["SETTING_WORLD_MAP_PINS_TOOLTIP"] = "Enable or disable showing tameable pet locations on the world map."
+L["SETTING_PINS_ALL"] = "All Pet Pins"
+L["SETTING_PINS_RARE"] = "Rare Pet Pins"
+L["SETTING_PINS_ELITE"] = "Elite Pet Pins"
+L["SETTING_PINS_RARE_AND_ELITE"] = "Rare and Elite Pet Pins"
+L["SETTING_PINS_DISABLED"] = "Disable Pet Pins"
+L["SETTING_MINIMAP_PINS"] = "Show Pet Pins on Minimap"
+L["SETTING_MINIMAP_PINS_TOOLTIP"] = "Enable or disable showing nearby tameable pets on the minimap"
+L["SETTING_UNIT_TOOLTIPS"] = "Show Pet Info in Beast Tooltips"
+L["SETTING_UNIT_TOOLTIPS_TOOLTIP"] = "Enable or disable the hunter pet lines (family, classification, tamable, creature ID) added to beast tooltips"

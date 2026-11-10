@@ -3,9 +3,9 @@ type: lesson
 id: LESSON-001
 title: Data Refresh Pipeline Operations
 created: 2026-05-04
-updated: 2026-05-05
+updated: 2026-11-10
 tags: [lesson, cli]
-sources: [wiki/raw/specs/data-refresh-runbook.md]
+sources: [wiki/raw/specs/data-refresh-runbook.md, docs/research/data-refresh-runbook.md, scrapper/area_map_resolver.py, scrapper/existing_pet_data.py, scrapper/refresh_data.py]
 confidence: high
 contested: false
 contradictions: []
@@ -71,6 +71,23 @@ python3 -m scrapper.refresh_data_v_fast build-stable-masters --from-cache --outp
 
 No shipped baseline exists for stable masters — skip-and-continue per record, but no fallback.
 
+**Area resolution:**
+
+When Wowhead's `g_mapperData` has no `uiMapId`, the build falls back to the Wowhead location, an AreaTable ID, and leaves `zone_name` empty. Those IDs are not uiMapIDs, so the addon used to pin such records on an unrelated map or on none. `scrapper/area_map_resolver.py` maps them with Blizzard's UiMap, UiMapAssignment, AreaTable and Map tables (stored in `scrapper/reference/blizzard/`):
+
+- a playable open-world Zone or Orphan uiMap when one fits (for pets, when that map already holds placed records, one of the pet's points must lie near a spawn point of the same family there);
+- otherwise `zoneID = 0` and `zone_name` = the English Map name of the instance when the area lies in one (dungeon, raid, scenario);
+- otherwise `zoneID = 0` and `zone_name = ""` (location unknown).
+
+`build-pets` and `build-stable-masters` run it on every build (reports `pet-area-resolution.md` and `stable-master-area-resolution.md` in `scrapper/generated/`). It can also run on a shipped file:
+
+```bash
+python -m scrapper.area_map_resolver apply                       # Data.lua -> scrapper/generated/Data.area-resolved.candidate.lua
+python -m scrapper.area_map_resolver apply --kind stable-masters # StableMastersData.lua -> scrapper/generated/StableMastersData.area-resolved.candidate.lua
+```
+
+It only rewrites `zone_name`/`zoneID` of those records and refuses to overwrite its input. The 2026-11-10 promotion left `Data.lua` with 203 `zoneID = 0` records (158 instance-named, 45 unknown; 138 others resolved to a map) and `StableMastersData.lua` with 9 (4 instance-named, 5 unknown; 17 resolved).
+
 ### Promotion Checklist
 
 Replace `Data.lua` only when:
@@ -93,7 +110,9 @@ cp scrapper/generated/Data.candidate.lua Data.lua
 | Default backend | `refresh_data_v_fast` (FastFetcher with gzip + keep-alive) |
 | Fallback source | Shipped `Data.lua` is authority |
 | `wow_pets.db` | Auxiliary/comparison only |
-| Drop on load | Rows with `zoneID=0` or no coords are discarded |
+| Drop on load | Baseline entries without `NpcId`, without a `zoneID` field or without coords are discarded; `zoneID = 0` rows are kept |
+| `zoneID = 0` | No world map, never pinned: `zone_name` is the instance name (instance-only pet) or empty (location unknown); validators accept it for pets and stable masters |
+| Wowhead area ID (`zone_name` empty) | Resolved by `scrapper/area_map_resolver.py` in both builds and in `apply` |
 | Scraper vs baseline conflict | Scraper wins when scrape succeeds; diff logged |
 | Family (id, name) | Wowhead wins over baseline in fallback |
 | `g_mapperData` empty/missing | Treated as "no coords" (not fatal); manifest self-heals |
@@ -116,7 +135,8 @@ cp scrapper/generated/Data.candidate.lua Data.lua
 - **Cloudflare 403s**: increase `--delay` from 2 to 3 or 4; wait a few minutes before resuming
 - **`--reset-cache`**: almost never needed; only when cache key structure changes or forcing total re-collection
 - **Manifest self-healing**: pages marked `parse_error` that parse successfully in a subsequent build revert to `ok`
-- **Candidate has fewer records than original `Data.lua`**: expected — baseline parser discards ~1400 rows with `zoneID=0` that would fail validation
+- **Candidate record count differs from `Data.lua`**: explain it with the reports. The baseline parser no longer discards `zoneID = 0` rows (they are the resolver's no-map marker), so the old explanation ("~1400 rows with `zoneID=0` discarded") no longer applies
+- **Area resolver tests after a promotion**: `ShippedDataTest` and `ShippedStableMastersTest` in `tests/python/test_area_map_resolver.py` check the promoted root data files (record counts, no area-ID records left, resolver is a no-op); the resolution outcomes are tested on pre-resolution fixtures in `tests/python/fixtures/`. The shipped-data counts need new numbers after every data refresh
 - **Cache junk from old `agent-browser` runs**: 39-byte stubs marked `ok`; detect and clean with inline Python, then re-collect
 - **Stable master release checks**: after promoting `StableMastersData.lua`, verify [[stable-master-pins]] in-game on Horde and Alliance Hunters. Confirm world map pins, minimap pins, tooltip content, toggle refresh, faction filtering, pet pin isolation, and icon texture availability.
 

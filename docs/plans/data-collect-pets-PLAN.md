@@ -1,5 +1,7 @@
 # Plan — Resilient Refresh + Data.lua Baseline Fallback
 
+> **Historical document (note added 2026-11-10).** This plan describes the code as it was in 2026-05; line numbers and some rules no longer hold. In particular `zoneID = 0` is no longer rejected or dropped: since `scrapper/area_map_resolver.py` it marks a record with no world map (instance name in `zone_name`, or empty for an unknown location), and both the baseline loader and the validators accept it. For the current state see `AGENTS.md` and `docs/research/data-refresh-runbook.md`.
+
 ## Context
 
 The Wowhead refresh pipeline at `scrapper/refresh_data.py` aborts the build on the first per-pet failure (lines 362-366). User has 2,659+ cached HTML pages on disk, but at least one bad page (e.g. `npc=118244` with no `g_mapperData`) blocks the whole build.
