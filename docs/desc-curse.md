@@ -11,6 +11,7 @@ A pet companion for Hunters: see your own pets with a 3D model viewer, find any 
 ## What's New
 
 - 🆕 **Pet finder**: a new "Pet finder" tab searches every wild tameable beast in the database by name, family or zone, with a classification filter (Rare and Elite by default). Pick a pet and press **Show on map**: the world map opens on its zone and marks every spawn point, even when you are on the other side of the world.
+- 🆕 The pet finder shows a **large 3D model** you can rotate by dragging and zoom with the mouse wheel, framed like the one in "My pets".
 - 🆕 **One pin per pet** on the world map. Hover it to see that pet's other spawn points.
 - 🆕 **Click a pin to set a waypoint** — the game's own map pin and navigation arrow, no other addon needed.
 - 🆕 Map pin tooltips now show the **family's diet and abilities**, the number of spawn points, the exotic label, and a 3D model for more pets (the game is asked to load the model even when the database has no model ID for it).
@@ -51,9 +52,11 @@ Looking for a specific pet you don't have yet?
 
 - Search all 7,275 wild tameable beasts in the database by name, family or zone
 - Filter: All, Rare, Elite, or Rare and Elite (your choice is remembered)
-- See family, level, zone, exotic status, diet, abilities and a 3D model when the game can load one (drag to rotate, mouse wheel to zoom)
+- See family, level, zone, exotic status, diet, abilities and a large 3D model, shown the same way as in "My pets" (drag to rotate, mouse wheel to zoom)
 - **Show on map** opens the world map on the pet's zone with that pet's spawn points highlighted; click one to set a waypoint (not available during combat)
 - Pets that live only inside a dungeon, raid or scenario show the instance's name (search for it to list them all) and a note that there is no map for them
+
+![Pet finder](https://raw.githubusercontent.com/giuice/GiuiceHunterPets/main/docs/images/pet-finder.webp)
 
 ### Map Pins
 
