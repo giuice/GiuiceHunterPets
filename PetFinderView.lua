@@ -8,7 +8,7 @@ if (select(3, UnitClass("player")) ~= 3) then return end
 -- result rows are pooled by a ScrollBox, so only the visible rows exist as frames.
 local L = LibStub("AceLocale-3.0"):GetLocale("GiuiceHunterPets")
 
-local ROW_HEIGHT = 44
+local ROW_HEIGHT = 60
 local SEARCH_DELAY = 0.2 -- seconds of typing pause before the list is filtered again
 local PET_MODEL_SCENE_ID = 718 -- same scene as the stable detail and the pin tooltip
 -- The stable detail's backdrop for a pet without specialization; wild beasts have none.
@@ -24,15 +24,35 @@ local CLASS_LABEL_KEYS = {
     rareelite = "FINDER_CLASS_RARE_AND_ELITE",
 }
 
--- Names come from the data (English) on every client.
+-- Data names are shown in the selected database name language (English by default).
+local function GetRawFamilyName(record)
+    local family = type(record.family) == "table" and record.family or {}
+    return type(family[2]) == "string" and family[2] or UNKNOWN
+end
+
 local function GetFamilyName(record)
-    local family = record.family
-    return type(family) == "table" and type(family[2]) == "string" and family[2] or UNKNOWN
+    local family = type(record.family) == "table" and record.family or {}
+    local fallback = GetRawFamilyName(record)
+    if GHP.GetLocalizedFamilyName then
+        return GHP.GetLocalizedFamilyName(family[1], fallback)
+    end
+    return fallback
+end
+
+local function GetPetName(record)
+    if GHP.GetLocalizedCreatureName then
+        return GHP.GetLocalizedCreatureName(record.NpcId, record.name)
+    end
+    return record.name
 end
 
 local function GetZoneText(record)
-    if type(record.zone_name) == "string" and record.zone_name ~= "" then
-        return record.zone_name
+    local zoneName = record.zone_name
+    if GHP.GetLocalizedZoneName then
+        zoneName = GHP.GetLocalizedZoneName(record)
+    end
+    if type(zoneName) == "string" and zoneName ~= "" then
+        return zoneName
     end
     return L["UNKNOWN_LOCATION"]
 end
@@ -49,7 +69,7 @@ local function GetLevelText(record)
 end
 
 local function GetIconTexture(record)
-    return GHP.GetPetIconTexture and GHP.GetPetIconTexture(GetFamilyName(record)) or FALLBACK_PET_ICON
+    return GHP.GetPetIconTexture and GHP.GetPetIconTexture(GetRawFamilyName(record)) or FALLBACK_PET_ICON
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -258,7 +278,7 @@ local function ShowFinderDetail(detail, record)
         return
     end
 
-    detail.title:SetText(record.name)
+    detail.title:SetText(GetPetName(record))
 
     local familyInfo = GHP.FAMILY_DATA and type(record.family) == "table" and GHP.FAMILY_DATA[record.family[1]]
     local texts = {
@@ -388,7 +408,7 @@ function GHP.CreatePetFinderView(frame)
         end
         row.record = record
         row.Icon:SetTexture(GetIconTexture(record))
-        row.Name:SetText(record.name)
+        row.Name:SetText(GetPetName(record))
         row.Level:SetText(GetLevelText(record))
         row.Info:SetText(GetFamilyName(record) .. " - " .. GHP.GetClassificationLabel(record.class))
         row.Zone:SetText(GetZoneText(record))
@@ -409,6 +429,14 @@ function GHP.CreatePetFinderView(frame)
         countText:SetText(L["FINDER_RESULT_COUNT"]:format(#results))
         emptyText:SetShown(#results == 0)
         finder.needsRefresh = nil
+    end
+
+    finder.Refresh = Refresh
+    finder.RefreshForLanguage = function()
+        Refresh()
+        if selectedRecord then
+            ShowFinderDetail(detail, selectedRecord)
+        end
     end
 
     -- Typing is debounced: the list refreshes once the text has not changed for SEARCH_DELAY.

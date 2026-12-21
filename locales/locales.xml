@@ -2,5 +2,6 @@
 ..\FrameXML\UI.xsd">
     <Script file="ghp-enUS.lua"/>
 	<Script file="ghp-ptBR.lua"/>
+	<Script file="ghp-zhCN.lua"/>
 	<Script file="ghp-esES.lua"/>
 </Ui>

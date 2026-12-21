@@ -17,17 +17,21 @@ end
 
 dofile("locales/ghp-enUS.lua")
 dofile("locales/ghp-ptBR.lua")
+dofile("locales/ghp-zhCN.lua")
 
 local failures = {}
 local function fail(message)
     table.insert(failures, message)
 end
 
-local base, ptBR = tables.enUS, tables.ptBR
+local base = tables.enUS
 assert(base, "enUS table not registered")
-assert(ptBR, "ptBR table not registered")
+local translations = { ptBR = tables.ptBR, zhCN = tables.zhCN }
 if not defaults.enUS then fail("enUS must be registered as the default locale") end
-if defaults.ptBR then fail("ptBR must not be registered as the default locale") end
+for locale, translation in pairs(translations) do
+    assert(translation, locale .. " table not registered")
+    if defaults[locale] then fail(locale .. " must not be registered as the default locale") end
+end
 
 -- Format specifiers (%s, %d, ...) must match so string.format calls work in every locale.
 local function Specifiers(text)
@@ -44,17 +48,21 @@ for key, value in pairs(base) do
     if type(value) ~= "string" or value == "" then
         fail("enUS key has no text: " .. key)
     end
-    if ptBR[key] == nil then
-        fail("ptBR is missing key: " .. key)
-    elseif type(ptBR[key]) ~= "string" or ptBR[key] == "" then
-        fail("ptBR key has no text: " .. key)
-    elseif Specifiers(ptBR[key]) ~= Specifiers(value) then
-        fail(string.format("format specifiers differ for %s: enUS [%s] ptBR [%s]", key, Specifiers(value), Specifiers(ptBR[key])))
+    for locale, translation in pairs(translations) do
+        if translation[key] == nil then
+            fail(locale .. " is missing key: " .. key)
+        elseif type(translation[key]) ~= "string" or translation[key] == "" then
+            fail(locale .. " key has no text: " .. key)
+        elseif Specifiers(translation[key]) ~= Specifiers(value) then
+            fail(string.format("format specifiers differ for %s: enUS [%s] %s [%s]", key, Specifiers(value), locale, Specifiers(translation[key])))
+        end
     end
 end
-for key in pairs(ptBR) do
-    if base[key] == nil then
-        fail("ptBR key is not in the enUS base: " .. key)
+for locale, translation in pairs(translations) do
+    for key in pairs(translation) do
+        if base[key] == nil then
+            fail(locale .. " key is not in the enUS base: " .. key)
+        end
     end
 end
 
@@ -109,4 +117,4 @@ if #failures > 0 then
     error("locale_parity_test failed:\n  " .. table.concat(failures, "\n  "), 0)
 end
 
-print(string.format("PASS locale_parity_test: %d enUS keys present in ptBR, no extra ptBR keys, %d runtime files free of audited literals", baseCount, scannedFiles))
+print(string.format("PASS locale_parity_test: %d enUS keys present in ptBR and zhCN, no extra keys, %d runtime files free of audited literals", baseCount, scannedFiles))

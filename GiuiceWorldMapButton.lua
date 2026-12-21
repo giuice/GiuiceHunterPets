@@ -71,6 +71,21 @@ end
 -- Also used by the pet finder rows (PetFinderView.lua).
 GHP.GetPetIconTexture = GetPetIconTexture
 
+local function GetPetDisplayName(petData)
+    if GHP.GetLocalizedCreatureName then
+        return GHP.GetLocalizedCreatureName(petData.NpcId, petData.name)
+    end
+    return petData.name
+end
+
+local function GetFamilyDisplayName(petData)
+    local family = type(petData.family) == "table" and petData.family or {}
+    if GHP.GetLocalizedFamilyName then
+        return GHP.GetLocalizedFamilyName(family[1], family[2])
+    end
+    return family[2]
+end
+
 local function ClearHoverMarkers()
     hoveredPin = nil
     if hoverMarkersUsed > 0 then
@@ -310,7 +325,7 @@ local function WorldMapPin_OnEnter(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     -- Title with class color
     local classColor = (petData.class == "Elite" or petData.class == "Rare Elite") and "|cFFFFD100" or "|cFFFFFFFF"
-    GameTooltip:SetText(classColor .. petData.name .. " (" .. petData.family[2] .. ")|r")
+    GameTooltip:SetText(classColor .. GetPetDisplayName(petData) .. " (" .. GetFamilyDisplayName(petData) .. ")|r")
 
     -- Basic info
     GameTooltip:AddLine(string.format(L["PIN_LEVEL_RANGE"], petData.minlevel, petData.maxlevel), 1, 1, 1)
@@ -606,7 +621,7 @@ local function UpdateMinimapPins(force)
                         return
                     end
                     local pin = AcquireMinimapPin()
-                    pin.petName = petData.name
+                    pin.petName = GetPetDisplayName(petData)
                     pin.texture:SetTexture(texturePath)
                     -- World-coordinate version: no uiMapID, so pins stay visible inside caves and buildings (micro maps).
                     petPins:AddMinimapIconWorld(MINIMAP_PIN_KEY, pin, instanceID, x, y)
@@ -750,6 +765,11 @@ function GHP.OnMinimapPinsSettingChanged(setting, value)
     else
         ClearMinimapPins()
     end
+end
+
+-- Rebuild the minimap pins so their tooltips use the current database name language.
+function GHP.RefreshMinimapPins()
+    UpdateMinimapPins(true)
 end
 
 -- Initialize

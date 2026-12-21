@@ -85,6 +85,7 @@ assertEqual(GHP_SavedVars.worldMapPins, 1, "new install worldMapPins default")
 assertEqual(GHP_SavedVars.searchMode, "name", "new install searchMode default")
 -- AC-003: the pet finder classification filter defaults to Rare and Elite.
 assertEqual(GHP_SavedVars.finderClass, "rareelite", "new install finderClass default")
+assertEqual(GHP_SavedVars.nameLanguage, "auto", "new install nameLanguage default")
 
 -- AC-026: a table saved by 1.1 keeps its values; nothing is overwritten.
 local position = { "CENTER", "UIParent", "CENTER", 120, -40 }
@@ -109,6 +110,7 @@ assertEqual(GHP_SavedVars.stableMasterPins, true, "missing stableMasterPins defa
 assertEqual(GHP_SavedVars.minimap.hide, false, "missing minimap defaults to shown")
 assertEqual(GHP_SavedVars.searchMode, "name", "missing searchMode defaults to name")
 assertEqual(GHP_SavedVars.finderClass, "rareelite", "missing finderClass defaults to rareelite")
+assertEqual(GHP_SavedVars.nameLanguage, "auto", "missing nameLanguage defaults to auto")
 
 -- A saved finder filter survives a reload (unknown values are normalised where it is read).
 LoadSavedVars({ finderClass = "all" })
@@ -117,6 +119,10 @@ assertEqual(GHP_SavedVars.finderClass, "all", "saved finderClass kept")
 -- AC-014: a saved search mode survives a reload.
 LoadSavedVars({ searchMode = "family" })
 assertEqual(GHP_SavedVars.searchMode, "family", "saved searchMode kept")
+
+-- A saved database name language survives a reload.
+LoadSavedVars({ nameLanguage = "zhCN" })
+assertEqual(GHP_SavedVars.nameLanguage, "zhCN", "saved nameLanguage kept")
 
 -- The unit tooltip checkbox: boolean proxy setting, default on, registered as a checkbox.
 local tooltipSetting

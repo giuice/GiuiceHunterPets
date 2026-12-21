@@ -15,6 +15,7 @@ local defaults = {
     minimap = { hide = false },
     searchMode = "name", -- Stable window search mode: "name", "family" or "level"
     finderClass = "rareelite", -- Pet finder classification filter: "all", "rare", "elite" or "rareelite"
+    nameLanguage = "auto", -- Database names (pet, family, zone): "auto", "enUS" or "zhCN"
 }
 
 -- Fill keys missing from GHP_SavedVars (new install or a table saved by an older version)
@@ -194,6 +195,54 @@ do
 
     local tooltip = L["SETTING_UNIT_TOOLTIPS_TOOLTIP"]
     Settings.CreateCheckbox(category, setting, tooltip)
+end
+
+do
+    -- Database name language dropdown: English data names or generated Chinese names; "auto" follows the client.
+    local name = L["SETTING_NAME_LANGUAGE"]
+    local variable = "GHP_NameLanguage"
+    local defaultValue = "auto"
+    local tooltip = L["SETTING_NAME_LANGUAGE_TOOLTIP"]
+
+    local function GetOptions()
+        local container = Settings.CreateControlTextContainer()
+        container:Add("auto", L["SETTING_NAME_LANGUAGE_AUTO"])
+        container:Add("bilingual", L["SETTING_NAME_LANGUAGE_BILINGUAL"])
+        container:Add("bilingualPtBR", L["SETTING_NAME_LANGUAGE_BILINGUAL_PTBR"])
+        container:Add("enUS", L["SETTING_NAME_LANGUAGE_ENGLISH"])
+        container:Add("zhCN", L["SETTING_NAME_LANGUAGE_CHINESE"])
+        container:Add("ptBR", L["SETTING_NAME_LANGUAGE_PORTUGUESE"])
+        return container:GetData()
+    end
+
+    local function GetValue()
+        local value = GHP_SavedVars.nameLanguage
+        if value == "auto" or value == "bilingual" or value == "bilingualPtBR"
+            or value == "enUS" or value == "zhCN" or value == "ptBR" then
+            return value
+        end
+        return defaultValue
+    end
+
+    local function SetValue(value)
+        GHP_SavedVars.nameLanguage = value
+    end
+
+    local setting = Settings.RegisterProxySetting(category,
+        variable,
+        type(defaultValue),
+        name,
+        defaultValue,
+        GetValue,
+        SetValue
+    )
+
+    Settings.CreateDropdown(category, setting, GetOptions, tooltip)
+    setting:SetValueChangedCallback(function(setting, value)
+        if GHP.OnNameLanguageSettingChanged then
+            GHP.OnNameLanguageSettingChanged(setting, value)
+        end
+    end)
 end
 
 -- Register the category

@@ -17,7 +17,7 @@ A pet companion for Hunters: see your own pets with a 3D model viewer, find any 
 - 🆕 Map pin tooltips now show the **family's diet and abilities**, the number of spawn points, the exotic label, and a 3D model for more pets (the game is asked to load the model even when the database has no model ID for it).
 - 🆕 **My pets**: active pets are now part of the list (marked as active), every row shows the pet's **level**, a new **family filter** lets you pick one or more of your families, and the search mode (Name / Family / Level) is remembered.
 - 🆕 Beast tooltips show a readable classification ("Rare Elite" instead of "rareelite"), detect exotic families in every client language, and can be **turned off** in the settings.
-- 🆕 **Português (Brasil)** translation.
+- 🆕 **Português (Brasil)** and **简体中文** translations, plus a **Database Name Language** setting to show pet, family and zone names in English, Simplified Chinese, Portuguese (Brazil), or Chinese/Portuguese + English (bilingual); Chinese and Portuguese clients default to bilingual names.
 - 🆕 Entry in the minimap **addon compartment**.
 - 🔧 The "Rare" and "Elite" map filters now also include Rare Elite pets.
 - 🔧 **Better pet locations**: 138 pets whose Wowhead entry named an area instead of a map now sit on the right map (some used to show up on an unrelated zone), and 158 pets that live only inside a dungeon, raid or scenario now carry the instance's name in the pet finder.
@@ -105,10 +105,11 @@ Native WoW settings panel (Options > AddOns > Giuice Hunter Pets):
 - Show Pet Pins on World Map (All / Rare / Elite / Rare and Elite / Disabled)
 - Show Pet Pins on Minimap
 - Show Pet Info in Beast Tooltips
+- Database Name Language (Follow Client / Chinese + English (Bilingual) / Portuguese (Brazil) + English (Bilingual) / English / Chinese (Simplified) / Portuguese (Brazil))
 
 ### Languages
 
-English and Português (Brasil). Pet and zone names come from the database and stay in English.
+English, Português (Brasil) and 简体中文. Pet, family and zone names from the database can be shown in English, Simplified Chinese, Portuguese (Brazil), or Chinese/Portuguese + English (bilingual) through the Database Name Language setting; Simplified Chinese and Portuguese (Brazil) clients default to bilingual names.
 
 ---
 

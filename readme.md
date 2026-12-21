@@ -21,6 +21,7 @@ The addon only runs on Hunter characters. On other classes it stays listed in th
 - A second tab in the same window lists every wild tameable beast in the addon's database, whether you own one or not.
 - Search by name, family or zone; filter by classification (All, Rare, Elite, Rare and Elite; default Rare and Elite, remembered).
 - Selecting a pet shows family, classification, level, zone, exotic status, diet, abilities and a 3D model when the game client can load one; drag the model with the left mouse button to rotate it and use the mouse wheel to zoom.
+- Database names (pet, family and zone names) can be shown in English, Simplified Chinese, Portuguese (Brazil), or Chinese/Portuguese + English (bilingual) with the **Database Name Language** setting; the default follows the client (bilingual on Simplified Chinese and Portuguese clients, English elsewhere), and the search matches both English and localized names.
 - "Show on map" opens the world map on the pet's zone and highlights each of its spawn points, even when you are in another zone (the window closes to make room for the map). Click a marked spawn point to set a waypoint. The markers disappear when the map closes or shows another map. The map is not opened during combat.
 - Pets that live only inside a dungeon, raid or scenario show the instance's name as their zone (searching that name lists them) and "Inside an instance - no map" instead of the button, because the addon has no map for them. Pets whose location is not known show "Unknown location" instead.
 
@@ -38,7 +39,7 @@ Mouse over a beast to see the family, a readable classification (for example "Ra
 
 ### Language
 
-English and Portuguese (Brazil). Other clients use English. Pet, family and zone names that come from the addon's database are in English on every client.
+English, Portuguese (Brazil) and Simplified Chinese. Other clients use English. Pet, family and zone names that come from the addon's database can be shown in English, Simplified Chinese, Portuguese (Brazil), or Chinese/Portuguese + English (bilingual), chosen by the **Database Name Language** setting. The default follows the client: bilingual on Simplified Chinese and Portuguese (Brazil) clients, English elsewhere.
 
 ## Usage
 
@@ -49,6 +50,7 @@ English and Portuguese (Brazil). Other clients use English. Pet, family and zone
   - Show Pet Pins on World Map: All, Rare, Elite, Rare and Elite, or Disabled. Rare and Elite each include Rare Elite pets. This filter also applies to minimap pet pins, and Disabled hides them too.
   - Show Pet Pins on Minimap.
   - Show Pet Info in Beast Tooltips.
+  - Database Name Language: Follow Client (bilingual on zhCN and ptBR clients), Chinese + English (Bilingual), Portuguese (Brazil) + English (Bilingual), English, Chinese (Simplified), or Portuguese (Brazil).
 
 ## Installation
 
@@ -77,10 +79,11 @@ English and Portuguese (Brazil). Other clients use English. Pet, family and zone
 - `PetFinder.lua`, `PetFinderView.lua`: pet finder search logic and tab.
 - `GiuiceWorldMapButton.lua`, `MapPetIndex.lua`: pet pins, pin tooltip, waypoints, "Show on map".
 - `StableMastersData.lua`, `StableMasterIndex.lua`, `StableMasterPins.lua`: stable master pins.
+- `LocalizedNames.lua`, `LocalizedNamesData.lua`: database name language selection and generated zhCN names for pets, families, zones and instances.
 - `GiuiceTooltipEnhancement.lua`: beast tooltip lines.
 - `Settings.lua`: saved-variable defaults and the settings panel.
 - `Data.lua`: wild tameable pet records. `FamilyData.lua`: pet family diet, abilities and exotic flag.
-- `locales/`: English, Portuguese (Brazil) and an empty Spanish table.
+- `locales/`: English, Portuguese (Brazil), Simplified Chinese and an empty Spanish table.
 - `Libs/`: vendored libraries.
 
 ## Acknowledgments
