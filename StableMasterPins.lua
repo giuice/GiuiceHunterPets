@@ -74,11 +74,19 @@ end
 
 local function SetStableMasterTooltip(pin, stableMasterData)
     GameTooltip:SetOwner(pin, "ANCHOR_RIGHT")
-    GameTooltip:SetText(stableMasterData.name or MINIMAP_TRACKING_STABLEMASTER)
+    local stableMasterName = stableMasterData.name or MINIMAP_TRACKING_STABLEMASTER
+    if GHP.GetLocalizedCreatureName then
+        stableMasterName = GHP.GetLocalizedCreatureName(stableMasterData.npcID, stableMasterName)
+    end
+    GameTooltip:SetText(stableMasterName)
     GameTooltip:AddLine(MINIMAP_TRACKING_STABLEMASTER, 1, 1, 1)
 
     if stableMasterData.zone_name then
-        GameTooltip:AddLine(stableMasterData.zone_name, 0.7, 0.7, 0.7)
+        local zoneName = stableMasterData.zone_name
+        if GHP.GetLocalizedZoneName then
+            zoneName = GHP.GetLocalizedZoneName(stableMasterData)
+        end
+        GameTooltip:AddLine(zoneName, 0.7, 0.7, 0.7)
     end
 
     if stableMasterData.faction then

@@ -82,24 +82,57 @@ local function Lower(value)
     return type(value) == "string" and value:lower() or ""
 end
 
--- Builds the search index once: the records sorted by name, then zone (references, not copies),
--- and one lower-cased search key per record (name, family name and zone name, or
--- unknownZoneLabel for records without a zone, as the finder displays it).
+-- Displayed name, family name and zone name of a record in the active database name language.
+-- Without LocalizedNames.lua (pure tests) the English data names are used.
+local function DisplayParts(record)
+    if GHP.GetLocalizedRecordNames then
+        local name, family, zone = GHP.GetLocalizedRecordNames(record)
+        return name, family, zone
+    end
+    return record.name, type(record.family) == "table" and record.family[2] or nil, record.zone_name
+end
+
+-- Builds the search index once: the records sorted by displayed name, then displayed zone
+-- (references, not copies), and one lower-cased search key per record covering both the English
+-- data names and the displayed localized names (name, family and zone, or unknownZoneLabel for
+-- records without a zone, as the finder displays it).
 function GHP.BuildPetFinderIndex(records, unknownZoneLabel)
     local entries = {}
     for i, record in ipairs(records or {}) do
-        local family = type(record.family) == "table" and record.family[2] or nil
-        local zone = record.zone_name
-        if type(zone) ~= "string" or zone == "" then
-            zone = unknownZoneLabel
+        local rawFamily = type(record.family) == "table" and record.family[2] or nil
+        local rawZone = record.zone_name
+        if type(rawZone) ~= "string" or rawZone == "" then
+            rawZone = unknownZoneLabel
         end
+        local name, family, zone = DisplayParts(record)
+        if type(name) ~= "string" or name == "" then name = record.name end
+        if type(family) ~= "string" or family == "" then family = rawFamily end
+        if type(zone) ~= "string" or zone == "" then zone = rawZone end
+
+        local keyParts, seenParts = {}, {}
+        local function AddPart(value)
+            if type(value) == "string" and value ~= "" then
+                local lower = Lower(value)
+                if not seenParts[lower] then
+                    seenParts[lower] = true
+                    keyParts[#keyParts + 1] = lower
+                end
+            end
+        end
+        AddPart(record.name)
+        AddPart(rawFamily)
+        AddPart(rawZone)
+        AddPart(name)
+        AddPart(family)
+        AddPart(zone)
+
         entries[i] = {
             record = record,
-            name = Lower(record.name),
+            name = Lower(name),
             zone = Lower(zone),
             npcId = tonumber(record.NpcId) or 0,
             position = i,
-            key = Lower(record.name) .. "\n" .. Lower(family) .. "\n" .. Lower(zone),
+            key = table.concat(keyParts, "\n"),
         }
     end
 
@@ -147,15 +180,17 @@ function GHP.QueryPetFinder(index, text, classFilter)
 end
 
 -- Index over GHP.pet_by_zones, built on first use (Data.lua loads after most files) and rebuilt
--- only when that table is replaced. Returns nil while the data is not loaded.
+-- when that table or the active database name language changes. Returns nil while the data is not loaded.
 function GHP.GetPetFinderIndex(unknownZoneLabel)
     local records = GHP.pet_by_zones
     if not records then
         return nil
     end
-    if GHP.petFinderIndexSource ~= records then
+    local language = GHP.GetActiveNameLanguage and GHP.GetActiveNameLanguage() or nil
+    if GHP.petFinderIndexSource ~= records or GHP.petFinderIndexLanguage ~= language then
         GHP.petFinderIndex = GHP.BuildPetFinderIndex(records, unknownZoneLabel)
         GHP.petFinderIndexSource = records
+        GHP.petFinderIndexLanguage = language
     end
     return GHP.petFinderIndex
 end

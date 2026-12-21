@@ -18,6 +18,7 @@ _G.LibStub = function(name)
 end
 dofile("locales/ghp-enUS.lua")
 dofile("locales/ghp-ptBR.lua")
+dofile("locales/ghp-zhCN.lua")
 
 -- Blizzard global strings used by GHP.GetClassificationLabel (values checked in the 12.x GlobalStrings).
 local GLOBALS = {
@@ -25,6 +26,8 @@ local GLOBALS = {
              MAP_LEGEND_WORLDBOSS = "World Boss", UNKNOWN = "Unknown" },
     ptBR = { ELITE = "Elite", MAP_LEGEND_RARE = "Raro", MAP_LEGEND_RAREELITE = "Elite Raro",
              MAP_LEGEND_WORLDBOSS = "Chefe Mundial", UNKNOWN = "Desconhecido" },
+    zhCN = { ELITE = "精英", MAP_LEGEND_RARE = "稀有", MAP_LEGEND_RAREELITE = "稀有精英",
+             MAP_LEGEND_WORLDBOSS = "世界首领", UNKNOWN = "未知" },
 }
 local function UseLocale(locale)
     activeLocale = locale
@@ -104,18 +107,20 @@ for id, info in pairs(GHP.FAMILY_DATA) do
                 fail(label .. ": unexpected diet token " .. token)
             end
         end
-        -- enUS keeps the English names; every ptBR name differs, which proves each token is mapped.
+        -- enUS keeps the English names; every translated name differs, which proves each token is mapped.
         assertEqual(GHP.GetDietLabel(info.diet), info.diet, label .. " enUS diet label")
-        UseLocale("ptBR")
-        local translated = GHP.GetDietLabel(info.diet)
-        UseLocale("enUS")
         local englishTokens = {}
         for token in info.diet:gmatch("[^,]+") do
             englishTokens[token:match("^%s*(.-)%s*$")] = true
         end
-        for token in translated:gmatch("[^,]+") do
-            if englishTokens[token:match("^%s*(.-)%s*$")] then
-                fail(label .. ": diet token not translated in ptBR: " .. token)
+        for _, locale in ipairs({ "ptBR", "zhCN" }) do
+            UseLocale(locale)
+            local translated = GHP.GetDietLabel(info.diet)
+            UseLocale("enUS")
+            for token in translated:gmatch("[^,]+") do
+                if englishTokens[token:match("^%s*(.-)%s*$")] then
+                    fail(label .. ": diet token not translated in " .. locale .. ": " .. token)
+                end
             end
         end
     end
@@ -139,6 +144,9 @@ assertEqual(GHP.GetDietLabel("Meat, Grass"), "Meat, Grass", "unknown diet token 
 UseLocale("ptBR")
 assertEqual(GHP.GetDietLabel("Meat, Fish, Raw Meat, Raw Fish"), "Carne, Peixe, Carne crua, Peixe cru", "ptBR diet")
 assertEqual(GHP.GetDietLabel("Cheese, Bread, Fungus, Fruit"), "Queijo, Pão, Fungo, Fruta", "ptBR diet 2")
+UseLocale("zhCN")
+assertEqual(GHP.GetDietLabel("Meat, Fish, Raw Meat, Raw Fish"), "肉类, 鱼类, 生肉, 生鱼", "zhCN diet")
+assertEqual(GHP.GetDietLabel("Cheese, Bread, Fungus, Fruit"), "奶酪, 面包, 真菌, 水果", "zhCN diet 2")
 UseLocale("enUS")
 
 -- Classification labels: data classes and UnitClassification tokens.
@@ -153,8 +161,13 @@ local expected = {
         normal = "Normal", rare = "Raro", elite = "Elite", rareelite = "Elite Raro",
         worldboss = "Chefe Mundial", trivial = "Trivial", minus = "Menor",
     },
+    zhCN = {
+        Normal = "普通", Rare = "稀有", Elite = "精英", ["Rare Elite"] = "稀有精英",
+        normal = "普通", rare = "稀有", elite = "精英", rareelite = "稀有精英",
+        worldboss = "世界首领", trivial = "低等级", minus = "次级",
+    },
 }
-for _, locale in ipairs({ "enUS", "ptBR" }) do
+for _, locale in ipairs({ "enUS", "ptBR", "zhCN" }) do
     UseLocale(locale)
     for key, label in pairs(expected[locale]) do
         assertEqual(GHP.GetClassificationLabel(key), label, locale .. " classification " .. key)

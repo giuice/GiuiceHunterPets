@@ -25,6 +25,7 @@ _G.LibStub = function(name)
 end
 dofile("locales/ghp-enUS.lua")
 dofile("locales/ghp-ptBR.lua")
+dofile("locales/ghp-zhCN.lua")
 
 -- Blizzard global strings used by the tooltip (stub values).
 local GLOBALS = {
@@ -34,6 +35,9 @@ local GLOBALS = {
     ptBR = { ELITE = "Elite", MAP_LEGEND_RARE = "Raro", MAP_LEGEND_RAREELITE = "Elite Raro",
              MAP_LEGEND_WORLDBOSS = "Chefe Mundial", UNKNOWN = "Desconhecido", YES = "Sim", NO = "Não",
              STABLE_PET_INFO_FAMILY_LABEL = "Família: %s" },
+    zhCN = { ELITE = "精英", MAP_LEGEND_RARE = "稀有", MAP_LEGEND_RAREELITE = "稀有精英",
+             MAP_LEGEND_WORLDBOSS = "世界首领", UNKNOWN = "未知", YES = "是", NO = "否",
+             STABLE_PET_INFO_FAMILY_LABEL = "种类：%s" },
 }
 local function UseLocale(locale)
     activeLocale = locale
@@ -145,8 +149,10 @@ local classificationCases = {
              worldboss = "World Boss", somethingnew = "Unknown" },
     ptBR = { normal = "Normal", rare = "Raro", elite = "Elite", rareelite = "Elite Raro",
              worldboss = "Chefe Mundial", somethingnew = "Desconhecido" },
+    zhCN = { normal = "普通", rare = "稀有", elite = "精英", rareelite = "稀有精英",
+             worldboss = "世界首领", somethingnew = "未知" },
 }
-for _, locale in ipairs({ "enUS", "ptBR" }) do
+for _, locale in ipairs({ "enUS", "ptBR", "zhCN" }) do
     UseLocale(locale)
     for token, label in pairs(classificationCases[locale]) do
         local result = Hover(Beast(1001, "Wolf", 1, token))
@@ -188,6 +194,16 @@ assertEqual(Hover(Beast(1315, "Chicotecauda", 315, "normal"))[5], exoticYes, "pt
 assertEqual(Hover(Beast(1001, "Clefthoof", 1, "normal"))[5], TameableLine("|cFF00FF00Sim|r"), "name is ignored")
 -- Beasts missing from the data stay "No" (unchanged behaviour).
 assertEqual(Hover(Beast(9999, "Lobo", 1, "normal"))[5], TameableLine("|cFFFF0000Não|r"), "not in data")
+
+-- Chinese (zhCN) tooltip lines.
+UseLocale("zhCN")
+currentSpec = nil
+local zhResult = Hover(Beast(1043, "裂蹄牛", 43, "rareelite"))
+assertEqual(zhResult[2], "猎人宠物信息：", "zhCN header line")
+assertEqual(zhResult[3], "种类：裂蹄牛", "zhCN family line")
+assertEqual(zhResult[4], "分类：稀有精英", "zhCN classification line")
+assertEqual(zhResult[5], TameableLine("|cFFFFFF00" .. L("TAMEABLE_YES_REQUIRES_BM") .. "|r"), "zhCN Clefthoof no spec tameable line")
+assertEqual(zhResult[6], "生物 ID：1043", "zhCN creature ID line")
 UseLocale("enUS")
 currentSpec = nil
 
